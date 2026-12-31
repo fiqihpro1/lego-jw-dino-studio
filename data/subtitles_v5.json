@@ -1,0 +1,145 @@
+[
+  {
+    "shot_id": "S01_GateEstablish",
+    "speaker": "narrator",
+    "start_s": 0.04,
+    "end_s": 3.335,
+    "text": "DI BALIK GERBANG JURASSIC PARK...",
+    "highlight_words": [
+      "JURASSIC PARK..."
+    ],
+    "y_norm": 0.72
+  },
+  {
+    "shot_id": "S02_RexyHeroRoar",
+    "speaker": "narrator",
+    "start_s": 3.415,
+    "end_s": 6.335,
+    "text": "PREDATOR PALING DITAKUTI, SI REXY!",
+    "highlight_words": [
+      "SI REXY!"
+    ],
+    "y_norm": 0.72
+  },
+  {
+    "shot_id": "S03_WalkToApple",
+    "speaker": "narrator",
+    "start_s": 6.415,
+    "end_s": 9.418,
+    "text": "TARGETNYA CUMA SATU APEL MERAH!",
+    "highlight_words": [
+      "APEL MERAH!"
+    ],
+    "y_norm": 0.72
+  },
+  {
+    "shot_id": "S04_TinyArmsFail",
+    "speaker": "narrator",
+    "start_s": 9.498,
+    "end_s": 13.252,
+    "text": "LOH?! TANGANNYA CUMA DUA JARI?!",
+    "highlight_words": [
+      "DUA JARI?!"
+    ],
+    "y_norm": 0.72
+  },
+  {
+    "shot_id": "S05_BlueSneaksSteals",
+    "speaker": "narrator",
+    "start_s": 13.332,
+    "end_s": 16.377,
+    "text": "EH, MALAH DICOLONG RAPTOR BLUE!",
+    "highlight_words": [
+      "RAPTOR BLUE!"
+    ],
+    "y_norm": 0.72
+  },
+  {
+    "shot_id": "S06_BlueSnapSkate",
+    "speaker": "narrator",
+    "start_s": 16.457,
+    "end_s": 18.96,
+    "text": "BLUE LANGSUNG RAKIT SKATEBOARD!",
+    "highlight_words": [
+      "RAKIT SKATEBOARD!"
+    ],
+    "y_norm": 0.72
+  },
+  {
+    "shot_id": "S07_BlueShadesKickflip",
+    "speaker": "narrator",
+    "start_s": 19.04,
+    "end_s": 20.835,
+    "text": "PASANG KACAMATA, NGEBUT KABUR!",
+    "highlight_words": [
+      "NGEBUT KABUR!"
+    ],
+    "y_norm": 0.72
+  },
+  {
+    "shot_id": "S08_RexyEyePopChase",
+    "speaker": "narrator",
+    "start_s": 20.915,
+    "end_s": 22.668,
+    "text": "REXY MELOTOT NGAMUK MENGEJAR!",
+    "highlight_words": [
+      "MELOTOT NGAMUK"
+    ],
+    "y_norm": 0.72
+  },
+  {
+    "shot_id": "S09_MeteorSkyPanic",
+    "speaker": "narrator",
+    "start_s": 22.748,
+    "end_s": 24.043,
+    "text": "GAWAT! METEOR PUNAH—",
+    "highlight_words": [
+      "METEOR"
+    ],
+    "y_norm": 0.72
+  },
+  {
+    "shot_id": "S10_ImpactRangerCOD",
+    "speaker": "narrator",
+    "start_s": 24.123,
+    "end_s": 25.793,
+    "text": "EH, TERNYATA KURIR PAKET COD!",
+    "highlight_words": [
+      "PAKET COD!"
+    ],
+    "y_norm": 0.72
+  },
+  {
+    "shot_id": "S11_RobotClawsApple",
+    "speaker": "narrator",
+    "start_s": 25.873,
+    "end_s": 27.043,
+    "text": "SUIT-UP TANGAN CAPIT ROBOT!",
+    "highlight_words": [
+      "TANGAN CAPIT"
+    ],
+    "y_norm": 0.72
+  },
+  {
+    "shot_id": "S12_BukitRisesYawn",
+    "speaker": "narrator",
+    "start_s": 27.123,
+    "end_s": 28.918,
+    "text": "LAH... ITU BUKAN BUKIT?! HAAA...",
+    "highlight_words": [
+      "BUKAN BUKIT?!"
+    ],
+    "y_norm": 0.72
+  },
+  {
+    "shot_id": "S13_MegaSneezeFinale",
+    "speaker": "narrator",
+    "start_s": 28.998,
+    "end_s": 30.293,
+    "text": "HAAACHIIIM!!",
+    "highlight_words": [
+      "HAAACHIIIM!!"
+    ],
+    "y_norm": 0.72
+  }
+]

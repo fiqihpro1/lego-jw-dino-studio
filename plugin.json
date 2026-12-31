@@ -1,0 +1,11 @@
+{
+  "name": "lego-jw-dino-studio",
+  "version": "11.0.0",
+  "description": "Cross-device, multi-agent V11 LEGO Jurassic World-style 3D Dinosaur Shorts autopilot with curved-spine armatures, smooth free locomotion, adaptive Cycles rendering, and automated QA.",
+  "author": "fiqihpro1",
+  "license": "MIT",
+  "homepage": "https://github.com/fiqihpro1/lego-jw-dino-studio",
+  "skills": ["skills/lego-jw-dino-studio"],
+  "rules": ["rules/AGENTS.md"],
+  "compatibility": ["antigravity", "claude-code", "codex-gpt", "muse", "cursor", "gemini-cli"]
+}

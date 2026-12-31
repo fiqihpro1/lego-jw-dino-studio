@@ -1,0 +1,134 @@
+[
+  {
+    "shot_id": "A01",
+    "speaker": "narrator",
+    "start_s": 0.1,
+    "end_s": 4.882,
+    "text": "PREDATOR PALING DITAKUTI... SI T-REX!",
+    "highlight_words": [
+      "SI T-REX!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "A02",
+    "speaker": "narrator",
+    "start_s": 5.05,
+    "end_s": 9.533,
+    "text": "TARGETNYA SATU APEL MERAH, TAPI...",
+    "highlight_words": [
+      "APEL MERAH,"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "G01",
+    "speaker": "narrator",
+    "start_s": 9.6,
+    "end_s": 11.12,
+    "text": "TANGANNYA CUMA 2 STUD?!",
+    "highlight_words": [
+      "2 STUD?!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "A03",
+    "speaker": "narrator",
+    "start_s": 11.3,
+    "end_s": 14.598,
+    "text": "EH... MALAH DICOLONG AYAM GEPREK!",
+    "highlight_words": [
+      "AYAM GEPREK!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "A04",
+    "speaker": "narrator",
+    "start_s": 14.85,
+    "end_s": 16.907,
+    "text": "AYAMNYA LANGSUNG RAKIT SKATEBOARD!",
+    "highlight_words": [
+      "RAKIT SKATEBOARD!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "G02",
+    "speaker": "narrator",
+    "start_s": 17.02,
+    "end_s": 18.92,
+    "text": "WOI! KEJAR AYAMNYA!!",
+    "highlight_words": [
+      "KEJAR AYAMNYA!!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "A05",
+    "speaker": "narrator",
+    "start_s": 19.05,
+    "end_s": 21.544,
+    "text": "GAWAT! METEOR PUNAH—",
+    "highlight_words": [
+      "METEOR"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "G03",
+    "speaker": "narrator",
+    "start_s": 22.45,
+    "end_s": 24.35,
+    "text": "EH... TERNYATA PAKET COD!",
+    "highlight_words": [
+      "PAKET COD!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "G04",
+    "speaker": "narrator",
+    "start_s": 24.45,
+    "end_s": 26.38,
+    "text": "SUIT-UP TANGAN CAPIT!",
+    "highlight_words": [
+      "TANGAN CAPIT!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "A06",
+    "speaker": "narrator",
+    "start_s": 26.6,
+    "end_s": 28.161,
+    "text": "LAH... ITU BUKAN BUKIT?!",
+    "highlight_words": [
+      "BUKAN BUKIT?!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "G05",
+    "speaker": "narrator",
+    "start_s": 28.25,
+    "end_s": 29.55,
+    "text": "HAAA... HAAA...",
+    "highlight_words": [
+      "HAAA..."
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "G06",
+    "speaker": "narrator",
+    "start_s": 29.62,
+    "end_s": 31.42,
+    "text": "HAAACHIIIM!!",
+    "highlight_words": [
+      "HAAACHIIIM!!"
+    ],
+    "y_norm": 0.7
+  }
+]

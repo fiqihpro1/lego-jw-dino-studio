@@ -1,0 +1,30 @@
+{
+  "slug": "ep04_bakso_free_v11",
+  "title": "Aku T-Rex Gagal Beli Bakso",
+  "theme": "bakso",
+  "pinned_comment": "Kalau kamu jadi aku, pilih bakso biasa atau nekat coba Level 100?",
+  "tags": ["lego", "dinosaurus", "trex", "bakso", "lucu", "animasi3d", "storytelling"],
+  "opening_line": "Aku menghantam meja bakso sekuat tenaga, tapi Raptor Blue ngakak mengejek tanganku gagal angkat sendok!",
+  "frame0_desc": "Close-up of giant Rexy curving down toward a steaming bakso bowl while Raptor Blue smirks laughing right beside him",
+  "beats": [
+    {"id": "S01_HookSlam",      "text": "Aku menghantam meja bakso sekuat tenaga!", "hi": ["MENGHANTAM", "BAKSO"], "preset": "hook_wide", "pose": "slam_mock", "sfx": "boom"},
+    {"id": "S02_BlueMock",      "text": "Tapi Raptor Blue ngakak mengejek tangan pendekku!", "hi": ["NGAKAK", "MENGEJEK"], "preset": "blue_mcu", "pose": "blue_laugh", "sfx": "pop"},
+    {"id": "S03_RuleCart",      "text": "Aturannya simpel: mau makan, wajib pakai sendok!", "hi": ["WAJIB", "SENDOK!"], "preset": "bowl_cu", "pose": "rule_spoon", "sfx": "ding"},
+    {"id": "S04_TinyArms",      "text": "Masalahnya, tanganku cuma sejengkal!", "hi": ["SEJENGKAL!"], "preset": "rexy_cu_sad", "pose": "tiny_fail", "sfx": "boing"},
+    {"id": "S05_SpoonFly",      "text": "Sendoknya malah mental ke langit!", "hi": ["MENTAL"], "preset": "rexy_med_lunge", "pose": "spoon_fly", "sfx": "slide"},
+    {"id": "S06_Comeback",      "text": "Aku bilang, bro, kamu juga nggak punya siku panjang!", "hi": ["BRO,"], "preset": "ots_rexy_blue", "pose": "comeback", "sfx": "click"},
+    {"id": "S07_BlueFlex",      "text": "Eh, dia malah pamer pakai sumpit turbo!", "hi": ["SUMPIT", "TURBO!"], "preset": "blue_cu_flex", "pose": "chopstick_flex", "sfx": "clicks"},
+    {"id": "S08_HeroCrouch",    "text": "Oke, aku keluarkan senjata rahasia!", "hi": ["RAHASIA!"], "preset": "rexy_low_hero", "pose": "crouch_charge", "sfx": "whoosh"},
+    {"id": "S09_RobotClaws",    "text": "Capit robot hidrolik super panjang!", "hi": ["CAPIT", "ROBOT"], "preset": "claws_push", "pose": "equip_claws", "sfx": "mecha"},
+    {"id": "S10_LiftMeatball",  "text": "Satu bakso raksasa berhasil terangkat!", "hi": ["BAKSO", "RAKSASA"], "preset": "lift_cu", "pose": "lift_ball", "sfx": "whoosh"},
+    {"id": "S11_BlueShock",     "text": "Blue langsung diam melongo!", "hi": ["MELONGO!"], "preset": "blue_cu_shock", "pose": "blue_shock", "sfx": "pop"},
+    {"id": "S12_ChefSmirk",     "text": "Chef cuma senyum nunjuk botol merah.", "hi": ["BOTOL", "MERAH."], "preset": "chef_mcu", "pose": "chef_smirk", "sfx": "ding"},
+    {"id": "S13_Level100",      "text": "Cabai level seratus!", "hi": ["LEVEL", "SERATUS!"], "preset": "sambal_ecu", "pose": "sambal_reveal", "sfx": "vine_boom"},
+    {"id": "S14_SnapBite",      "text": "Hap!", "hi": ["HAP!"], "preset": "rexy_bite_cu", "pose": "bite_snap", "sfx": "pop"},
+    {"id": "S15_Countdown",     "text": "Tiga, dua, satu!", "hi": ["SATU!"], "preset": "rexy_steam_cu", "pose": "steam_build", "sfx": "steam"},
+    {"id": "S16_FireBlast",     "text": "BLAAAAR! Mulutku nyembur api naga!", "hi": ["BLAAAAR!", "API"], "preset": "fire_wide", "pose": "fire_blast", "sfx": "fire"},
+    {"id": "S17_BlueBurn",      "text": "Blue kabur sampai gosong ngebul!", "hi": ["GOSONG"], "preset": "blue_run_wide", "pose": "blue_flee", "sfx": "boom"},
+    {"id": "S18_BukitRise",     "text": "Tiba-tiba Bukit-Saurus bangun dan nanya,", "hi": ["BUKIT-SAURUS"], "preset": "bukit_pull", "pose": "bukit_rise", "sfx": "rumble"},
+    {"id": "S19_Punchline",     "text": "Bang, yang nggak pedes ada?", "hi": ["NGGAK", "PEDES"], "preset": "bukit_cu", "pose": "bukit_ask", "sfx": "pop"}
+  ]
+}

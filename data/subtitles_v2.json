@@ -1,0 +1,150 @@
+[
+  {
+    "shot_id": "V01",
+    "speaker": "narrator",
+    "start_s": 0.1,
+    "end_s": 4.942,
+    "text": "PREDATOR PALING DITAKUTI... SI T-REX!",
+    "highlight_words": [
+      "T-REX!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "V02",
+    "speaker": "narrator",
+    "start_s": 5.183,
+    "end_s": 9.726,
+    "text": "TARGETNYA SATU APEL MERAH, TAPI...",
+    "highlight_words": [
+      "APEL MERAH,"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "V03",
+    "speaker": "trex",
+    "start_s": 9.85,
+    "end_s": 11.976,
+    "text": "LAH?! KOK TANGAN GUE CUMA SEGINI?!",
+    "highlight_words": [
+      "TANGAN GUE",
+      "SEGINI?!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "V04",
+    "speaker": "narrator",
+    "start_s": 12.342,
+    "end_s": 15.699,
+    "text": "EH... MALAH DICOLONG AYAM GEPREK!",
+    "highlight_words": [
+      "AYAM GEPREK!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "V05",
+    "speaker": "narrator",
+    "start_s": 15.983,
+    "end_s": 18.101,
+    "text": "AYAMNYA LANGSUNG RAKIT SKATEBOARD!",
+    "highlight_words": [
+      "RAKIT SKATEBOARD!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "V06",
+    "speaker": "trex",
+    "start_s": 18.225,
+    "end_s": 20.457,
+    "text": "WOI AYAM! BALIKIN APEL GUE!!",
+    "highlight_words": [
+      "WOI AYAM!",
+      "APEL GUE!!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "V07",
+    "speaker": "narrator",
+    "start_s": 20.742,
+    "end_s": 23.296,
+    "text": "GAWAT! METEOR PUNAH—",
+    "highlight_words": [
+      "GAWAT!",
+      "METEOR"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "V08",
+    "speaker": "sfx",
+    "start_s": 23.488,
+    "end_s": 25.188,
+    "text": "*DUAAAR!!*",
+    "highlight_words": [
+      "*DUAAAR!!*"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "V09",
+    "speaker": "noob",
+    "start_s": 25.338,
+    "end_s": 27.321,
+    "text": "PERMISI BANG, PAKET COD!",
+    "highlight_words": [
+      "PAKET COD!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "V10",
+    "speaker": "trex",
+    "start_s": 27.888,
+    "end_s": 30.44,
+    "text": "AKHIRNYA! INI BARU RAJA—",
+    "highlight_words": [
+      "AKHIRNYA!",
+      "RAJA—"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "V11",
+    "speaker": "narrator",
+    "start_s": 30.85,
+    "end_s": 32.471,
+    "text": "LAH... ITU BUKAN BUKIT?!",
+    "highlight_words": [
+      "BUKAN BUKIT?!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "V12",
+    "speaker": "sfx",
+    "start_s": 33.072,
+    "end_s": 34.355,
+    "text": "HAAA... HAAA...",
+    "highlight_words": [
+      "HAAA..."
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "V13",
+    "speaker": "trex",
+    "start_s": 34.645,
+    "end_s": 37.151,
+    "text": "HAAACHIIIM!! ADUH, NASIB GUE!!",
+    "highlight_words": [
+      "HAAACHIIIM!!",
+      "NASIB GUE!!"
+    ],
+    "y_norm": 0.7
+  }
+]

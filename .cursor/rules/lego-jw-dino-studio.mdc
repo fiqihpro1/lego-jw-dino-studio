@@ -1,0 +1,10 @@
+---
+description: LEGO JW Dino Studio V11 cross-device Blender animation autopilot rules (Cursor / Muse compatible)
+globs: ["src/**/*.py", "stories/**/*.json", "tools/**/*.py", "skills/**/*"]
+alwaysApply: false
+---
+
+Follow `AGENTS.md` and `skills/lego-jw-dino-studio/SKILL.md`.
+- Run `python tools/detect_env.py` before rendering to pick the right Cycles backend (`OPTIX`/`CUDA`/`METAL`/`HIP`/`ONEAPI`/`CPU`) and samples/res-pct.
+- Always run `python src/dino_autopilot.py --spec stories/<slug>.json --stage2-only --device auto --samples auto --res-pct auto` first and verify all V11 regression gates pass (`claw_dot > +0.50`, Chef red cap hidden, locomotion spans, `spine_bend > 0.04m`, `CAM3D peaks <= 1`).
+- Keep Blender output redirected to `logs/*.log` and never commit rendered media or secrets.

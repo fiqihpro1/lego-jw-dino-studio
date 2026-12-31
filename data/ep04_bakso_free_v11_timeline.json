@@ -1,0 +1,307 @@
+{
+  "slug": "ep04_bakso_free_v11",
+  "fps": 24,
+  "total_frames": 895,
+  "total_duration_s": 37.2917,
+  "engine_used": "gemini_gemini-2.5-flash-preview-tts_charon",
+  "speech_coverage_ratio": 0.8799,
+  "max_internal_gap_s": 0.16,
+  "shots": [
+    {
+      "shot_id": "S01_HookSlam",
+      "text": "Aku menghantam meja bakso sekuat tenaga!",
+      "preset": "hook_wide",
+      "pose": "slam_mock",
+      "sfx": "boom",
+      "hi": [
+        "MENGHANTAM",
+        "BAKSO"
+      ],
+      "start_frame": 0,
+      "end_frame": 47,
+      "start_s": 0.0,
+      "end_s": 1.9583,
+      "duration_s": 1.9583
+    },
+    {
+      "shot_id": "S02_BlueMock",
+      "text": "Tapi Raptor Blue ngakak mengejek tangan pendekku!",
+      "preset": "blue_mcu",
+      "pose": "blue_laugh",
+      "sfx": "pop",
+      "hi": [
+        "NGAKAK",
+        "MENGEJEK"
+      ],
+      "start_frame": 47,
+      "end_frame": 129,
+      "start_s": 1.9583,
+      "end_s": 5.375,
+      "duration_s": 3.4167
+    },
+    {
+      "shot_id": "S03_RuleCart",
+      "text": "Aturannya simpel: mau makan, wajib pakai sendok!",
+      "preset": "bowl_cu",
+      "pose": "rule_spoon",
+      "sfx": "ding",
+      "hi": [
+        "WAJIB",
+        "SENDOK!"
+      ],
+      "start_frame": 129,
+      "end_frame": 197,
+      "start_s": 5.375,
+      "end_s": 8.2083,
+      "duration_s": 2.8333
+    },
+    {
+      "shot_id": "S04_TinyArms",
+      "text": "Masalahnya, tanganku cuma sejengkal!",
+      "preset": "rexy_cu_sad",
+      "pose": "tiny_fail",
+      "sfx": "boing",
+      "hi": [
+        "SEJENGKAL!"
+      ],
+      "start_frame": 197,
+      "end_frame": 250,
+      "start_s": 8.2083,
+      "end_s": 10.4167,
+      "duration_s": 2.2083
+    },
+    {
+      "shot_id": "S05_SpoonFly",
+      "text": "Sendoknya malah mental ke langit!",
+      "preset": "rexy_med_lunge",
+      "pose": "spoon_fly",
+      "sfx": "slide",
+      "hi": [
+        "MENTAL"
+      ],
+      "start_frame": 250,
+      "end_frame": 285,
+      "start_s": 10.4167,
+      "end_s": 11.875,
+      "duration_s": 1.4583
+    },
+    {
+      "shot_id": "S06_Comeback",
+      "text": "Aku bilang, bro, kamu juga nggak punya siku panjang!",
+      "preset": "ots_rexy_blue",
+      "pose": "comeback",
+      "sfx": "click",
+      "hi": [
+        "BRO,"
+      ],
+      "start_frame": 285,
+      "end_frame": 351,
+      "start_s": 11.875,
+      "end_s": 14.625,
+      "duration_s": 2.75
+    },
+    {
+      "shot_id": "S07_BlueFlex",
+      "text": "Eh, dia malah pamer pakai sumpit turbo!",
+      "preset": "blue_cu_flex",
+      "pose": "chopstick_flex",
+      "sfx": "clicks",
+      "hi": [
+        "SUMPIT",
+        "TURBO!"
+      ],
+      "start_frame": 351,
+      "end_frame": 417,
+      "start_s": 14.625,
+      "end_s": 17.375,
+      "duration_s": 2.75
+    },
+    {
+      "shot_id": "S08_HeroCrouch",
+      "text": "Oke, aku keluarkan senjata rahasia!",
+      "preset": "rexy_low_hero",
+      "pose": "crouch_charge",
+      "sfx": "whoosh",
+      "hi": [
+        "RAHASIA!"
+      ],
+      "start_frame": 417,
+      "end_frame": 463,
+      "start_s": 17.375,
+      "end_s": 19.2917,
+      "duration_s": 1.9167
+    },
+    {
+      "shot_id": "S09_RobotClaws",
+      "text": "Capit robot hidrolik super panjang!",
+      "preset": "claws_push",
+      "pose": "equip_claws",
+      "sfx": "mecha",
+      "hi": [
+        "CAPIT",
+        "ROBOT"
+      ],
+      "start_frame": 463,
+      "end_frame": 512,
+      "start_s": 19.2917,
+      "end_s": 21.3333,
+      "duration_s": 2.0417
+    },
+    {
+      "shot_id": "S10_LiftMeatball",
+      "text": "Satu bakso raksasa berhasil terangkat!",
+      "preset": "lift_cu",
+      "pose": "lift_ball",
+      "sfx": "whoosh",
+      "hi": [
+        "BAKSO",
+        "RAKSASA"
+      ],
+      "start_frame": 512,
+      "end_frame": 571,
+      "start_s": 21.3333,
+      "end_s": 23.7917,
+      "duration_s": 2.4583
+    },
+    {
+      "shot_id": "S11_BlueShock",
+      "text": "Blue langsung diam melongo!",
+      "preset": "blue_cu_shock",
+      "pose": "blue_shock",
+      "sfx": "pop",
+      "hi": [
+        "MELONGO!"
+      ],
+      "start_frame": 571,
+      "end_frame": 603,
+      "start_s": 23.7917,
+      "end_s": 25.125,
+      "duration_s": 1.3333
+    },
+    {
+      "shot_id": "S12_ChefSmirk",
+      "text": "Chef cuma senyum nunjuk botol merah.",
+      "preset": "chef_mcu",
+      "pose": "chef_smirk",
+      "sfx": "ding",
+      "hi": [
+        "BOTOL",
+        "MERAH."
+      ],
+      "start_frame": 603,
+      "end_frame": 648,
+      "start_s": 25.125,
+      "end_s": 27.0,
+      "duration_s": 1.875
+    },
+    {
+      "shot_id": "S13_Level100",
+      "text": "Cabai level seratus!",
+      "preset": "sambal_ecu",
+      "pose": "sambal_reveal",
+      "sfx": "vine_boom",
+      "hi": [
+        "LEVEL",
+        "SERATUS!"
+      ],
+      "start_frame": 648,
+      "end_frame": 684,
+      "start_s": 27.0,
+      "end_s": 28.5,
+      "duration_s": 1.5
+    },
+    {
+      "shot_id": "S14_SnapBite",
+      "text": "Hap!",
+      "preset": "rexy_bite_cu",
+      "pose": "bite_snap",
+      "sfx": "pop",
+      "hi": [
+        "HAP!"
+      ],
+      "start_frame": 684,
+      "end_frame": 702,
+      "start_s": 28.5,
+      "end_s": 29.25,
+      "duration_s": 0.75
+    },
+    {
+      "shot_id": "S15_Countdown",
+      "text": "Tiga, dua, satu!",
+      "preset": "rexy_steam_cu",
+      "pose": "steam_build",
+      "sfx": "steam",
+      "hi": [
+        "SATU!"
+      ],
+      "start_frame": 702,
+      "end_frame": 720,
+      "start_s": 29.25,
+      "end_s": 30.0,
+      "duration_s": 0.75
+    },
+    {
+      "shot_id": "S16_FireBlast",
+      "text": "BLAAAAR! Mulutku nyembur api naga!",
+      "preset": "fire_wide",
+      "pose": "fire_blast",
+      "sfx": "fire",
+      "hi": [
+        "BLAAAAR!",
+        "API"
+      ],
+      "start_frame": 720,
+      "end_frame": 763,
+      "start_s": 30.0,
+      "end_s": 31.7917,
+      "duration_s": 1.7917
+    },
+    {
+      "shot_id": "S17_BlueBurn",
+      "text": "Blue kabur sampai gosong ngebul!",
+      "preset": "blue_run_wide",
+      "pose": "blue_flee",
+      "sfx": "boom",
+      "hi": [
+        "GOSONG"
+      ],
+      "start_frame": 763,
+      "end_frame": 795,
+      "start_s": 31.7917,
+      "end_s": 33.125,
+      "duration_s": 1.3333
+    },
+    {
+      "shot_id": "S18_BukitRise",
+      "text": "Tiba-tiba Bukit-Saurus bangun dan nanya,",
+      "preset": "bukit_pull",
+      "pose": "bukit_rise",
+      "sfx": "rumble",
+      "hi": [
+        "BUKIT-SAURUS"
+      ],
+      "start_frame": 795,
+      "end_frame": 865,
+      "start_s": 33.125,
+      "end_s": 36.0417,
+      "duration_s": 2.9167
+    },
+    {
+      "shot_id": "S19_Punchline",
+      "text": "Bang, yang nggak pedes ada?",
+      "preset": "bukit_cu",
+      "pose": "bukit_ask",
+      "sfx": "pop",
+      "hi": [
+        "NGGAK",
+        "PEDES"
+      ],
+      "start_frame": 865,
+      "end_frame": 895,
+      "start_s": 36.0417,
+      "end_s": 37.2917,
+      "duration_s": 1.25
+    }
+  ],
+  "audio_wav": "C:\\Users\\WINDOWS 11\\Downloads\\Praktikum Database\\lego-roblox-dino-short\\audio\\ep04_bakso_free_v11_master.wav"
+}

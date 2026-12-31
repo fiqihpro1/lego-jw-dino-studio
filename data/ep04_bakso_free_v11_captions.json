@@ -1,0 +1,584 @@
+[
+  {
+    "text": "AKU",
+    "f0": 0,
+    "f1": 4,
+    "is_hi": false
+  },
+  {
+    "text": "MENGHANTAM",
+    "f0": 4,
+    "f1": 18,
+    "is_hi": true
+  },
+  {
+    "text": "MEJA",
+    "f0": 18,
+    "f1": 24,
+    "is_hi": false
+  },
+  {
+    "text": "BAKSO",
+    "f0": 24,
+    "f1": 31,
+    "is_hi": true
+  },
+  {
+    "text": "SEKUAT",
+    "f0": 31,
+    "f1": 39,
+    "is_hi": false
+  },
+  {
+    "text": "TENAGA!",
+    "f0": 39,
+    "f1": 47,
+    "is_hi": false
+  },
+  {
+    "text": "TAPI",
+    "f0": 47,
+    "f1": 55,
+    "is_hi": false
+  },
+  {
+    "text": "RAPTOR",
+    "f0": 55,
+    "f1": 67,
+    "is_hi": false
+  },
+  {
+    "text": "BLUE",
+    "f0": 67,
+    "f1": 75,
+    "is_hi": false
+  },
+  {
+    "text": "NGAKAK",
+    "f0": 75,
+    "f1": 87,
+    "is_hi": true
+  },
+  {
+    "text": "MENGEJEK",
+    "f0": 87,
+    "f1": 103,
+    "is_hi": true
+  },
+  {
+    "text": "TANGAN",
+    "f0": 103,
+    "f1": 115,
+    "is_hi": false
+  },
+  {
+    "text": "PENDEKKU!",
+    "f0": 115,
+    "f1": 129,
+    "is_hi": false
+  },
+  {
+    "text": "ATURANNYA",
+    "f0": 129,
+    "f1": 145,
+    "is_hi": false
+  },
+  {
+    "text": "SIMPEL:",
+    "f0": 145,
+    "f1": 155,
+    "is_hi": false
+  },
+  {
+    "text": "MAU",
+    "f0": 155,
+    "f1": 160,
+    "is_hi": false
+  },
+  {
+    "text": "MAKAN,",
+    "f0": 160,
+    "f1": 169,
+    "is_hi": false
+  },
+  {
+    "text": "WAJIB",
+    "f0": 169,
+    "f1": 178,
+    "is_hi": true
+  },
+  {
+    "text": "PAKAI",
+    "f0": 178,
+    "f1": 187,
+    "is_hi": false
+  },
+  {
+    "text": "SENDOK!",
+    "f0": 187,
+    "f1": 197,
+    "is_hi": true
+  },
+  {
+    "text": "MASALAHNYA,",
+    "f0": 197,
+    "f1": 214,
+    "is_hi": false
+  },
+  {
+    "text": "TANGANKU",
+    "f0": 214,
+    "f1": 228,
+    "is_hi": false
+  },
+  {
+    "text": "CUMA",
+    "f0": 228,
+    "f1": 235,
+    "is_hi": false
+  },
+  {
+    "text": "SEJENGKAL!",
+    "f0": 235,
+    "f1": 250,
+    "is_hi": true
+  },
+  {
+    "text": "SENDOKNYA",
+    "f0": 250,
+    "f1": 261,
+    "is_hi": false
+  },
+  {
+    "text": "MALAH",
+    "f0": 261,
+    "f1": 267,
+    "is_hi": false
+  },
+  {
+    "text": "MENTAL",
+    "f0": 267,
+    "f1": 275,
+    "is_hi": true
+  },
+  {
+    "text": "KE",
+    "f0": 275,
+    "f1": 279,
+    "is_hi": false
+  },
+  {
+    "text": "LANGIT!",
+    "f0": 279,
+    "f1": 285,
+    "is_hi": false
+  },
+  {
+    "text": "AKU",
+    "f0": 285,
+    "f1": 290,
+    "is_hi": false
+  },
+  {
+    "text": "BILANG,",
+    "f0": 290,
+    "f1": 300,
+    "is_hi": false
+  },
+  {
+    "text": "BRO,",
+    "f0": 300,
+    "f1": 305,
+    "is_hi": true
+  },
+  {
+    "text": "KAMU",
+    "f0": 305,
+    "f1": 311,
+    "is_hi": false
+  },
+  {
+    "text": "JUGA",
+    "f0": 311,
+    "f1": 317,
+    "is_hi": false
+  },
+  {
+    "text": "NGGAK",
+    "f0": 317,
+    "f1": 325,
+    "is_hi": false
+  },
+  {
+    "text": "PUNYA",
+    "f0": 325,
+    "f1": 333,
+    "is_hi": false
+  },
+  {
+    "text": "SIKU",
+    "f0": 333,
+    "f1": 339,
+    "is_hi": false
+  },
+  {
+    "text": "PANJANG!",
+    "f0": 339,
+    "f1": 351,
+    "is_hi": false
+  },
+  {
+    "text": "EH,",
+    "f0": 351,
+    "f1": 355,
+    "is_hi": false
+  },
+  {
+    "text": "DIA",
+    "f0": 355,
+    "f1": 361,
+    "is_hi": false
+  },
+  {
+    "text": "MALAH",
+    "f0": 361,
+    "f1": 372,
+    "is_hi": false
+  },
+  {
+    "text": "PAMER",
+    "f0": 372,
+    "f1": 383,
+    "is_hi": false
+  },
+  {
+    "text": "PAKAI",
+    "f0": 383,
+    "f1": 394,
+    "is_hi": false
+  },
+  {
+    "text": "SUMPIT",
+    "f0": 394,
+    "f1": 407,
+    "is_hi": true
+  },
+  {
+    "text": "TURBO!",
+    "f0": 407,
+    "f1": 417,
+    "is_hi": true
+  },
+  {
+    "text": "OKE,",
+    "f0": 417,
+    "f1": 422,
+    "is_hi": false
+  },
+  {
+    "text": "AKU",
+    "f0": 422,
+    "f1": 427,
+    "is_hi": false
+  },
+  {
+    "text": "KELUARKAN",
+    "f0": 427,
+    "f1": 441,
+    "is_hi": false
+  },
+  {
+    "text": "SENJATA",
+    "f0": 441,
+    "f1": 452,
+    "is_hi": false
+  },
+  {
+    "text": "RAHASIA!",
+    "f0": 452,
+    "f1": 463,
+    "is_hi": true
+  },
+  {
+    "text": "CAPIT",
+    "f0": 463,
+    "f1": 471,
+    "is_hi": true
+  },
+  {
+    "text": "ROBOT",
+    "f0": 471,
+    "f1": 479,
+    "is_hi": true
+  },
+  {
+    "text": "HIDROLIK",
+    "f0": 479,
+    "f1": 492,
+    "is_hi": false
+  },
+  {
+    "text": "SUPER",
+    "f0": 492,
+    "f1": 500,
+    "is_hi": false
+  },
+  {
+    "text": "PANJANG!",
+    "f0": 500,
+    "f1": 512,
+    "is_hi": false
+  },
+  {
+    "text": "SATU",
+    "f0": 512,
+    "f1": 519,
+    "is_hi": false
+  },
+  {
+    "text": "BAKSO",
+    "f0": 519,
+    "f1": 528,
+    "is_hi": true
+  },
+  {
+    "text": "RAKSASA",
+    "f0": 528,
+    "f1": 541,
+    "is_hi": true
+  },
+  {
+    "text": "BERHASIL",
+    "f0": 541,
+    "f1": 555,
+    "is_hi": false
+  },
+  {
+    "text": "TERANGKAT!",
+    "f0": 555,
+    "f1": 571,
+    "is_hi": false
+  },
+  {
+    "text": "BLUE",
+    "f0": 571,
+    "f1": 577,
+    "is_hi": false
+  },
+  {
+    "text": "LANGSUNG",
+    "f0": 577,
+    "f1": 588,
+    "is_hi": false
+  },
+  {
+    "text": "DIAM",
+    "f0": 588,
+    "f1": 594,
+    "is_hi": false
+  },
+  {
+    "text": "MELONGO!",
+    "f0": 594,
+    "f1": 603,
+    "is_hi": true
+  },
+  {
+    "text": "CHEF",
+    "f0": 603,
+    "f1": 609,
+    "is_hi": false
+  },
+  {
+    "text": "CUMA",
+    "f0": 609,
+    "f1": 615,
+    "is_hi": false
+  },
+  {
+    "text": "SENYUM",
+    "f0": 615,
+    "f1": 624,
+    "is_hi": false
+  },
+  {
+    "text": "NUNJUK",
+    "f0": 624,
+    "f1": 633,
+    "is_hi": false
+  },
+  {
+    "text": "BOTOL",
+    "f0": 633,
+    "f1": 641,
+    "is_hi": true
+  },
+  {
+    "text": "MERAH.",
+    "f0": 641,
+    "f1": 648,
+    "is_hi": true
+  },
+  {
+    "text": "CABAI",
+    "f0": 648,
+    "f1": 659,
+    "is_hi": false
+  },
+  {
+    "text": "LEVEL",
+    "f0": 659,
+    "f1": 670,
+    "is_hi": true
+  },
+  {
+    "text": "SERATUS!",
+    "f0": 670,
+    "f1": 684,
+    "is_hi": true
+  },
+  {
+    "text": "HAP!",
+    "f0": 684,
+    "f1": 702,
+    "is_hi": true
+  },
+  {
+    "text": "TIGA,",
+    "f0": 702,
+    "f1": 709,
+    "is_hi": false
+  },
+  {
+    "text": "DUA,",
+    "f0": 709,
+    "f1": 714,
+    "is_hi": false
+  },
+  {
+    "text": "SATU!",
+    "f0": 714,
+    "f1": 720,
+    "is_hi": true
+  },
+  {
+    "text": "BLAAAAR!",
+    "f0": 720,
+    "f1": 731,
+    "is_hi": true
+  },
+  {
+    "text": "MULUTKU",
+    "f0": 731,
+    "f1": 742,
+    "is_hi": false
+  },
+  {
+    "text": "NYEMBUR",
+    "f0": 742,
+    "f1": 753,
+    "is_hi": false
+  },
+  {
+    "text": "API",
+    "f0": 753,
+    "f1": 758,
+    "is_hi": true
+  },
+  {
+    "text": "NAGA!",
+    "f0": 758,
+    "f1": 763,
+    "is_hi": false
+  },
+  {
+    "text": "BLUE",
+    "f0": 763,
+    "f1": 768,
+    "is_hi": false
+  },
+  {
+    "text": "KABUR",
+    "f0": 768,
+    "f1": 774,
+    "is_hi": false
+  },
+  {
+    "text": "SAMPAI",
+    "f0": 774,
+    "f1": 781,
+    "is_hi": false
+  },
+  {
+    "text": "GOSONG",
+    "f0": 781,
+    "f1": 788,
+    "is_hi": true
+  },
+  {
+    "text": "NGEBUL!",
+    "f0": 788,
+    "f1": 795,
+    "is_hi": false
+  },
+  {
+    "text": "TIBA-TIBA",
+    "f0": 795,
+    "f1": 812,
+    "is_hi": false
+  },
+  {
+    "text": "BUKIT-SAURUS",
+    "f0": 812,
+    "f1": 835,
+    "is_hi": true
+  },
+  {
+    "text": "BANGUN",
+    "f0": 835,
+    "f1": 848,
+    "is_hi": false
+  },
+  {
+    "text": "DAN",
+    "f0": 848,
+    "f1": 854,
+    "is_hi": false
+  },
+  {
+    "text": "NANYA,",
+    "f0": 854,
+    "f1": 865,
+    "is_hi": false
+  },
+  {
+    "text": "BANG,",
+    "f0": 865,
+    "f1": 871,
+    "is_hi": false
+  },
+  {
+    "text": "YANG",
+    "f0": 871,
+    "f1": 877,
+    "is_hi": false
+  },
+  {
+    "text": "NGGAK",
+    "f0": 877,
+    "f1": 884,
+    "is_hi": true
+  },
+  {
+    "text": "PEDES",
+    "f0": 884,
+    "f1": 891,
+    "is_hi": true
+  },
+  {
+    "text": "ADA?",
+    "f0": 891,
+    "f1": 895,
+    "is_hi": false
+  }
+]

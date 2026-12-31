@@ -1,0 +1,1179 @@
+[
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "REXY",
+    "f0": 0,
+    "f1": 6,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "NEKAT",
+    "f0": 6,
+    "f1": 12,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "MEMBANTING",
+    "f0": 12,
+    "f1": 23,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "GEROBAK",
+    "f0": 23,
+    "f1": 31,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "BAKSO",
+    "f0": 31,
+    "f1": 37,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "DEMI",
+    "f0": 37,
+    "f1": 43,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "SEMANGKUK",
+    "f0": 43,
+    "f1": 53,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "PANAS,",
+    "f0": 53,
+    "f1": 60,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "SEMENTARA",
+    "f0": 60,
+    "f1": 70,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "RAPTOR",
+    "f0": 70,
+    "f1": 77,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "BLUE",
+    "f0": 77,
+    "f1": 83,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "KETAWA",
+    "f0": 83,
+    "f1": 90,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "MENGEJEK",
+    "f0": 90,
+    "f1": 99,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "TANGAN",
+    "f0": 99,
+    "f1": 106,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S01_SlamCartMock",
+    "text": "MUNGILNYA!",
+    "f0": 106,
+    "f1": 109,
+    "hi_tokens": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ]
+  },
+  {
+    "shot_id": "S02_SpoonFailBounce",
+    "text": "BEGITU",
+    "f0": 109,
+    "f1": 116,
+    "hi_tokens": [
+      "SENDOK",
+      "MENTAL!"
+    ]
+  },
+  {
+    "shot_id": "S02_SpoonFailBounce",
+    "text": "MAU MENYERUPUT",
+    "f0": 116,
+    "f1": 130,
+    "hi_tokens": [
+      "SENDOK",
+      "MENTAL!"
+    ]
+  },
+  {
+    "shot_id": "S02_SpoonFailBounce",
+    "text": "KUAHNYA,",
+    "f0": 130,
+    "f1": 139,
+    "hi_tokens": [
+      "SENDOK",
+      "MENTAL!"
+    ]
+  },
+  {
+    "shot_id": "S02_SpoonFailBounce",
+    "text": "LOH, TANGANNYA",
+    "f0": 139,
+    "f1": 153,
+    "hi_tokens": [
+      "SENDOK",
+      "MENTAL!"
+    ]
+  },
+  {
+    "shot_id": "S02_SpoonFailBounce",
+    "text": "TERLALU",
+    "f0": 153,
+    "f1": 161,
+    "hi_tokens": [
+      "SENDOK",
+      "MENTAL!"
+    ]
+  },
+  {
+    "shot_id": "S02_SpoonFailBounce",
+    "text": "PENDEK",
+    "f0": 161,
+    "f1": 168,
+    "hi_tokens": [
+      "SENDOK",
+      "MENTAL!"
+    ]
+  },
+  {
+    "shot_id": "S02_SpoonFailBounce",
+    "text": "SAMPAI",
+    "f0": 168,
+    "f1": 175,
+    "hi_tokens": [
+      "SENDOK",
+      "MENTAL!"
+    ]
+  },
+  {
+    "shot_id": "S02_SpoonFailBounce",
+    "text": "SENDOK",
+    "f0": 175,
+    "f1": 182,
+    "hi_tokens": [
+      "SENDOK",
+      "MENTAL!"
+    ]
+  },
+  {
+    "shot_id": "S02_SpoonFailBounce",
+    "text": "PUN LEPAS",
+    "f0": 182,
+    "f1": 191,
+    "hi_tokens": [
+      "SENDOK",
+      "MENTAL!"
+    ]
+  },
+  {
+    "shot_id": "S02_SpoonFailBounce",
+    "text": "MENTAL!",
+    "f0": 191,
+    "f1": 197,
+    "hi_tokens": [
+      "SENDOK",
+      "MENTAL!"
+    ]
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "text": "SI BLUE",
+    "f0": 197,
+    "f1": 205,
+    "hi_tokens": [
+      "SUMPIT",
+      "TURBO!"
+    ]
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "text": "MALAH",
+    "f0": 205,
+    "f1": 212,
+    "hi_tokens": [
+      "SUMPIT",
+      "TURBO!"
+    ]
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "text": "NYENGIR",
+    "f0": 212,
+    "f1": 221,
+    "hi_tokens": [
+      "SUMPIT",
+      "TURBO!"
+    ]
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "text": "SOMBONG,",
+    "f0": 221,
+    "f1": 232,
+    "hi_tokens": [
+      "SUMPIT",
+      "TURBO!"
+    ]
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "text": "LANGSUNG",
+    "f0": 232,
+    "f1": 243,
+    "hi_tokens": [
+      "SUMPIT",
+      "TURBO!"
+    ]
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "text": "PASANG",
+    "f0": 243,
+    "f1": 251,
+    "hi_tokens": [
+      "SUMPIT",
+      "TURBO!"
+    ]
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "text": "KACAMATA",
+    "f0": 251,
+    "f1": 262,
+    "hi_tokens": [
+      "SUMPIT",
+      "TURBO!"
+    ]
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "text": "HITAM",
+    "f0": 262,
+    "f1": 269,
+    "hi_tokens": [
+      "SUMPIT",
+      "TURBO!"
+    ]
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "text": "DAN NGE-FLEX",
+    "f0": 269,
+    "f1": 284,
+    "hi_tokens": [
+      "SUMPIT",
+      "TURBO!"
+    ]
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "text": "PAKAI",
+    "f0": 284,
+    "f1": 291,
+    "hi_tokens": [
+      "SUMPIT",
+      "TURBO!"
+    ]
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "text": "SUMPIT",
+    "f0": 291,
+    "f1": 299,
+    "hi_tokens": [
+      "SUMPIT",
+      "TURBO!"
+    ]
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "text": "TURBO!",
+    "f0": 299,
+    "f1": 306,
+    "hi_tokens": [
+      "SUMPIT",
+      "TURBO!"
+    ]
+  },
+  {
+    "shot_id": "S04_ChefSecretOffer",
+    "text": "GENGSI",
+    "f0": 306,
+    "f1": 312,
+    "hi_tokens": [
+      "PAKET",
+      "RAHASIA!"
+    ]
+  },
+  {
+    "shot_id": "S04_ChefSecretOffer",
+    "text": "NGGAK",
+    "f0": 312,
+    "f1": 318,
+    "hi_tokens": [
+      "PAKET",
+      "RAHASIA!"
+    ]
+  },
+  {
+    "shot_id": "S04_ChefSecretOffer",
+    "text": "MAU KALAH,",
+    "f0": 318,
+    "f1": 325,
+    "hi_tokens": [
+      "PAKET",
+      "RAHASIA!"
+    ]
+  },
+  {
+    "shot_id": "S04_ChefSecretOffer",
+    "text": "CHEF",
+    "f0": 325,
+    "f1": 331,
+    "hi_tokens": [
+      "PAKET",
+      "RAHASIA!"
+    ]
+  },
+  {
+    "shot_id": "S04_ChefSecretOffer",
+    "text": "MINIFIG",
+    "f0": 331,
+    "f1": 337,
+    "hi_tokens": [
+      "PAKET",
+      "RAHASIA!"
+    ]
+  },
+  {
+    "shot_id": "S04_ChefSecretOffer",
+    "text": "LANGSUNG",
+    "f0": 337,
+    "f1": 343,
+    "hi_tokens": [
+      "PAKET",
+      "RAHASIA!"
+    ]
+  },
+  {
+    "shot_id": "S04_ChefSecretOffer",
+    "text": "TURUN",
+    "f0": 343,
+    "f1": 349,
+    "hi_tokens": [
+      "PAKET",
+      "RAHASIA!"
+    ]
+  },
+  {
+    "shot_id": "S04_ChefSecretOffer",
+    "text": "TANGAN",
+    "f0": 349,
+    "f1": 355,
+    "hi_tokens": [
+      "PAKET",
+      "RAHASIA!"
+    ]
+  },
+  {
+    "shot_id": "S04_ChefSecretOffer",
+    "text": "MENAWARKAN",
+    "f0": 355,
+    "f1": 363,
+    "hi_tokens": [
+      "PAKET",
+      "RAHASIA!"
+    ]
+  },
+  {
+    "shot_id": "S04_ChefSecretOffer",
+    "text": "PAKET",
+    "f0": 363,
+    "f1": 364,
+    "hi_tokens": [
+      "PAKET",
+      "RAHASIA!"
+    ]
+  },
+  {
+    "shot_id": "S04_ChefSecretOffer",
+    "text": "RAHASIA!",
+    "f0": 364,
+    "f1": 364,
+    "hi_tokens": [
+      "PAKET",
+      "RAHASIA!"
+    ]
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "text": "REXY",
+    "f0": 364,
+    "f1": 370,
+    "hi_tokens": [
+      "CAPIT",
+      "ROBOT"
+    ]
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "text": "LANGSUNG",
+    "f0": 370,
+    "f1": 379,
+    "hi_tokens": [
+      "CAPIT",
+      "ROBOT"
+    ]
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "text": "PASANG",
+    "f0": 379,
+    "f1": 386,
+    "hi_tokens": [
+      "CAPIT",
+      "ROBOT"
+    ]
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "text": "TANGAN",
+    "f0": 386,
+    "f1": 393,
+    "hi_tokens": [
+      "CAPIT",
+      "ROBOT"
+    ]
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "text": "CAPIT",
+    "f0": 393,
+    "f1": 399,
+    "hi_tokens": [
+      "CAPIT",
+      "ROBOT"
+    ]
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "text": "ROBOT",
+    "f0": 399,
+    "f1": 405,
+    "hi_tokens": [
+      "CAPIT",
+      "ROBOT"
+    ]
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "text": "HIDROLIK",
+    "f0": 405,
+    "f1": 414,
+    "hi_tokens": [
+      "CAPIT",
+      "ROBOT"
+    ]
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "text": "SUPER",
+    "f0": 414,
+    "f1": 420,
+    "hi_tokens": [
+      "CAPIT",
+      "ROBOT"
+    ]
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "text": "PANJANG",
+    "f0": 420,
+    "f1": 428,
+    "hi_tokens": [
+      "CAPIT",
+      "ROBOT"
+    ]
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "text": "BIAR",
+    "f0": 428,
+    "f1": 434,
+    "hi_tokens": [
+      "CAPIT",
+      "ROBOT"
+    ]
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "text": "BISA MENYENDOK",
+    "f0": 434,
+    "f1": 448,
+    "hi_tokens": [
+      "CAPIT",
+      "ROBOT"
+    ]
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "text": "SENDIRI!",
+    "f0": 448,
+    "f1": 450,
+    "hi_tokens": [
+      "CAPIT",
+      "ROBOT"
+    ]
+  },
+  {
+    "shot_id": "S06_MeatballLiftTension",
+    "text": "BAKSO",
+    "f0": 450,
+    "f1": 457,
+    "hi_tokens": [
+      "BAKSO",
+      "RAKSASA"
+    ]
+  },
+  {
+    "shot_id": "S06_MeatballLiftTension",
+    "text": "RAKSASA",
+    "f0": 457,
+    "f1": 467,
+    "hi_tokens": [
+      "BAKSO",
+      "RAKSASA"
+    ]
+  },
+  {
+    "shot_id": "S06_MeatballLiftTension",
+    "text": "ITU AKHIRNYA",
+    "f0": 467,
+    "f1": 482,
+    "hi_tokens": [
+      "BAKSO",
+      "RAKSASA"
+    ]
+  },
+  {
+    "shot_id": "S06_MeatballLiftTension",
+    "text": "TERANGKAT",
+    "f0": 482,
+    "f1": 495,
+    "hi_tokens": [
+      "BAKSO",
+      "RAKSASA"
+    ]
+  },
+  {
+    "shot_id": "S06_MeatballLiftTension",
+    "text": "MULUS,",
+    "f0": 495,
+    "f1": 503,
+    "hi_tokens": [
+      "BAKSO",
+      "RAKSASA"
+    ]
+  },
+  {
+    "shot_id": "S06_MeatballLiftTension",
+    "text": "DAN SEMUA",
+    "f0": 503,
+    "f1": 514,
+    "hi_tokens": [
+      "BAKSO",
+      "RAKSASA"
+    ]
+  },
+  {
+    "shot_id": "S06_MeatballLiftTension",
+    "text": "PENONTON",
+    "f0": 514,
+    "f1": 525,
+    "hi_tokens": [
+      "BAKSO",
+      "RAKSASA"
+    ]
+  },
+  {
+    "shot_id": "S06_MeatballLiftTension",
+    "text": "IKUT MENAHAN",
+    "f0": 525,
+    "f1": 540,
+    "hi_tokens": [
+      "BAKSO",
+      "RAKSASA"
+    ]
+  },
+  {
+    "shot_id": "S06_MeatballLiftTension",
+    "text": "NAPAS!",
+    "f0": 540,
+    "f1": 550,
+    "hi_tokens": [
+      "BAKSO",
+      "RAKSASA"
+    ]
+  },
+  {
+    "shot_id": "S07_Level100Twist",
+    "text": "TAPI TUNGGU",
+    "f0": 550,
+    "f1": 559,
+    "hi_tokens": [
+      "LEVEL",
+      "100!"
+    ]
+  },
+  {
+    "shot_id": "S07_Level100Twist",
+    "text": "DULU,",
+    "f0": 559,
+    "f1": 565,
+    "hi_tokens": [
+      "LEVEL",
+      "100!"
+    ]
+  },
+  {
+    "shot_id": "S07_Level100Twist",
+    "text": "TERNYATA",
+    "f0": 565,
+    "f1": 573,
+    "hi_tokens": [
+      "LEVEL",
+      "100!"
+    ]
+  },
+  {
+    "shot_id": "S07_Level100Twist",
+    "text": "DI BOTOL",
+    "f0": 573,
+    "f1": 580,
+    "hi_tokens": [
+      "LEVEL",
+      "100!"
+    ]
+  },
+  {
+    "shot_id": "S07_Level100Twist",
+    "text": "MERAH",
+    "f0": 580,
+    "f1": 586,
+    "hi_tokens": [
+      "LEVEL",
+      "100!"
+    ]
+  },
+  {
+    "shot_id": "S07_Level100Twist",
+    "text": "ITU ADA",
+    "f0": 586,
+    "f1": 592,
+    "hi_tokens": [
+      "LEVEL",
+      "100!"
+    ]
+  },
+  {
+    "shot_id": "S07_Level100Twist",
+    "text": "STIKER",
+    "f0": 592,
+    "f1": 598,
+    "hi_tokens": [
+      "LEVEL",
+      "100!"
+    ]
+  },
+  {
+    "shot_id": "S07_Level100Twist",
+    "text": "RAHASIA",
+    "f0": 598,
+    "f1": 605,
+    "hi_tokens": [
+      "LEVEL",
+      "100!"
+    ]
+  },
+  {
+    "shot_id": "S07_Level100Twist",
+    "text": "CABAI",
+    "f0": 605,
+    "f1": 611,
+    "hi_tokens": [
+      "LEVEL",
+      "100!"
+    ]
+  },
+  {
+    "shot_id": "S07_Level100Twist",
+    "text": "LEVEL",
+    "f0": 611,
+    "f1": 617,
+    "hi_tokens": [
+      "LEVEL",
+      "100!"
+    ]
+  },
+  {
+    "shot_id": "S07_Level100Twist",
+    "text": "SERATUS!",
+    "f0": 617,
+    "f1": 618,
+    "hi_tokens": [
+      "LEVEL",
+      "100!"
+    ]
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "text": "BARU",
+    "f0": 618,
+    "f1": 624,
+    "hi_tokens": [
+      "PANAS,",
+      "ASAP!"
+    ]
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "text": "SATU",
+    "f0": 624,
+    "f1": 630,
+    "hi_tokens": [
+      "PANAS,",
+      "ASAP!"
+    ]
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "text": "GIGITAN",
+    "f0": 630,
+    "f1": 639,
+    "hi_tokens": [
+      "PANAS,",
+      "ASAP!"
+    ]
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "text": "MASUK",
+    "f0": 639,
+    "f1": 646,
+    "hi_tokens": [
+      "PANAS,",
+      "ASAP!"
+    ]
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "text": "MULUT,",
+    "f0": 646,
+    "f1": 654,
+    "hi_tokens": [
+      "PANAS,",
+      "ASAP!"
+    ]
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "text": "TELINGA",
+    "f0": 654,
+    "f1": 663,
+    "hi_tokens": [
+      "PANAS,",
+      "ASAP!"
+    ]
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "text": "REXY",
+    "f0": 663,
+    "f1": 669,
+    "hi_tokens": [
+      "PANAS,",
+      "ASAP!"
+    ]
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "text": "LANGSUNG",
+    "f0": 669,
+    "f1": 679,
+    "hi_tokens": [
+      "PANAS,",
+      "ASAP!"
+    ]
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "text": "MEMERAH",
+    "f0": 679,
+    "f1": 688,
+    "hi_tokens": [
+      "PANAS,",
+      "ASAP!"
+    ]
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "text": "DAN KELUAR",
+    "f0": 688,
+    "f1": 700,
+    "hi_tokens": [
+      "PANAS,",
+      "ASAP!"
+    ]
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "text": "ASAP",
+    "f0": 700,
+    "f1": 706,
+    "hi_tokens": [
+      "PANAS,",
+      "ASAP!"
+    ]
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "text": "PANAS!",
+    "f0": 706,
+    "f1": 711,
+    "hi_tokens": [
+      "PANAS,",
+      "ASAP!"
+    ]
+  },
+  {
+    "shot_id": "S09_DragonFireBlast",
+    "text": "BLAAAAR!",
+    "f0": 711,
+    "f1": 719,
+    "hi_tokens": [
+      "BLAAAAR!",
+      "API",
+      "NAGA!"
+    ]
+  },
+  {
+    "shot_id": "S09_DragonFireBlast",
+    "text": "MULUTNYA",
+    "f0": 719,
+    "f1": 727,
+    "hi_tokens": [
+      "BLAAAAR!",
+      "API",
+      "NAGA!"
+    ]
+  },
+  {
+    "shot_id": "S09_DragonFireBlast",
+    "text": "NYEMBUR",
+    "f0": 727,
+    "f1": 734,
+    "hi_tokens": [
+      "BLAAAAR!",
+      "API",
+      "NAGA!"
+    ]
+  },
+  {
+    "shot_id": "S09_DragonFireBlast",
+    "text": "API",
+    "f0": 734,
+    "f1": 740,
+    "hi_tokens": [
+      "BLAAAAR!",
+      "API",
+      "NAGA!"
+    ]
+  },
+  {
+    "shot_id": "S09_DragonFireBlast",
+    "text": "KAYAK",
+    "f0": 740,
+    "f1": 746,
+    "hi_tokens": [
+      "BLAAAAR!",
+      "API",
+      "NAGA!"
+    ]
+  },
+  {
+    "shot_id": "S09_DragonFireBlast",
+    "text": "NAGA",
+    "f0": 746,
+    "f1": 752,
+    "hi_tokens": [
+      "BLAAAAR!",
+      "API",
+      "NAGA!"
+    ]
+  },
+  {
+    "shot_id": "S09_DragonFireBlast",
+    "text": "SAMPAI",
+    "f0": 752,
+    "f1": 758,
+    "hi_tokens": [
+      "BLAAAAR!",
+      "API",
+      "NAGA!"
+    ]
+  },
+  {
+    "shot_id": "S09_DragonFireBlast",
+    "text": "GEROBAK",
+    "f0": 758,
+    "f1": 765,
+    "hi_tokens": [
+      "BLAAAAR!",
+      "API",
+      "NAGA!"
+    ]
+  },
+  {
+    "shot_id": "S09_DragonFireBlast",
+    "text": "DAN BLUE",
+    "f0": 765,
+    "f1": 772,
+    "hi_tokens": [
+      "BLAAAAR!",
+      "API",
+      "NAGA!"
+    ]
+  },
+  {
+    "shot_id": "S09_DragonFireBlast",
+    "text": "GOSONG",
+    "f0": 772,
+    "f1": 778,
+    "hi_tokens": [
+      "BLAAAAR!",
+      "API",
+      "NAGA!"
+    ]
+  },
+  {
+    "shot_id": "S09_DragonFireBlast",
+    "text": "KONYOL!",
+    "f0": 778,
+    "f1": 779,
+    "hi_tokens": [
+      "BLAAAAR!",
+      "API",
+      "NAGA!"
+    ]
+  },
+  {
+    "shot_id": "S10_BukitPunchlineLoop",
+    "text": "EH,",
+    "f0": 779,
+    "f1": 785,
+    "hi_tokens": [
+      "NGGAK",
+      "PEDES",
+      "ADA?"
+    ]
+  },
+  {
+    "shot_id": "S10_BukitPunchlineLoop",
+    "text": "BUKIT-SAURUS",
+    "f0": 785,
+    "f1": 799,
+    "hi_tokens": [
+      "NGGAK",
+      "PEDES",
+      "ADA?"
+    ]
+  },
+  {
+    "shot_id": "S10_BukitPunchlineLoop",
+    "text": "TIBA-TIBA",
+    "f0": 799,
+    "f1": 810,
+    "hi_tokens": [
+      "NGGAK",
+      "PEDES",
+      "ADA?"
+    ]
+  },
+  {
+    "shot_id": "S10_BukitPunchlineLoop",
+    "text": "NONGOL",
+    "f0": 810,
+    "f1": 817,
+    "hi_tokens": [
+      "NGGAK",
+      "PEDES",
+      "ADA?"
+    ]
+  },
+  {
+    "shot_id": "S10_BukitPunchlineLoop",
+    "text": "SANTAI",
+    "f0": 817,
+    "f1": 824,
+    "hi_tokens": [
+      "NGGAK",
+      "PEDES",
+      "ADA?"
+    ]
+  },
+  {
+    "shot_id": "S10_BukitPunchlineLoop",
+    "text": "LALU",
+    "f0": 824,
+    "f1": 830,
+    "hi_tokens": [
+      "NGGAK",
+      "PEDES",
+      "ADA?"
+    ]
+  },
+  {
+    "shot_id": "S10_BukitPunchlineLoop",
+    "text": "NANYA,",
+    "f0": 830,
+    "f1": 837,
+    "hi_tokens": [
+      "NGGAK",
+      "PEDES",
+      "ADA?"
+    ]
+  },
+  {
+    "shot_id": "S10_BukitPunchlineLoop",
+    "text": "BANG, YANG",
+    "f0": 837,
+    "f1": 848,
+    "hi_tokens": [
+      "NGGAK",
+      "PEDES",
+      "ADA?"
+    ]
+  },
+  {
+    "shot_id": "S10_BukitPunchlineLoop",
+    "text": "NGGAK",
+    "f0": 848,
+    "f1": 854,
+    "hi_tokens": [
+      "NGGAK",
+      "PEDES",
+      "ADA?"
+    ]
+  },
+  {
+    "shot_id": "S10_BukitPunchlineLoop",
+    "text": "PEDES",
+    "f0": 854,
+    "f1": 860,
+    "hi_tokens": [
+      "NGGAK",
+      "PEDES",
+      "ADA?"
+    ]
+  },
+  {
+    "shot_id": "S10_BukitPunchlineLoop",
+    "text": "ADA?",
+    "f0": 860,
+    "f1": 862,
+    "hi_tokens": [
+      "NGGAK",
+      "PEDES",
+      "ADA?"
+    ]
+  }
+]

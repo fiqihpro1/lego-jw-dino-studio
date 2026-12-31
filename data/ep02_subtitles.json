@@ -1,0 +1,125 @@
+[
+  {
+    "shot_id": "S01_SlamCartMock",
+    "speaker": "narrator",
+    "start_s": 0.04,
+    "end_s": 4.502,
+    "text": "REXY BANTING GEROBAK, BLUE MALAH NGEJEK!",
+    "highlight_words": [
+      "BANTING",
+      "GEROBAK,",
+      "NGEJEK!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "S02_SpoonFailBounce",
+    "speaker": "narrator",
+    "start_s": 4.582,
+    "end_s": 8.168,
+    "text": "TANGAN PENDEK, SENDOK MENTAL!",
+    "highlight_words": [
+      "SENDOK",
+      "MENTAL!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "S03_BlueChopstickFlex",
+    "speaker": "narrator",
+    "start_s": 8.248,
+    "end_s": 12.71,
+    "text": "BLUE NGE-FLEX SUMPIT TURBO!",
+    "highlight_words": [
+      "SUMPIT",
+      "TURBO!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "S04_ChefSecretOffer",
+    "speaker": "narrator",
+    "start_s": 12.79,
+    "end_s": 15.127,
+    "text": "CHEF KASIH PAKET RAHASIA!",
+    "highlight_words": [
+      "PAKET",
+      "RAHASIA!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "S05_RobotClawEquip",
+    "speaker": "narrator",
+    "start_s": 15.207,
+    "end_s": 18.71,
+    "text": "PASANG CAPIT ROBOT HIDROLIK!",
+    "highlight_words": [
+      "CAPIT",
+      "ROBOT"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "S06_MeatballLiftTension",
+    "speaker": "narrator",
+    "start_s": 18.79,
+    "end_s": 22.877,
+    "text": "BAKSO RAKSASA TERANGKAT MULUS!",
+    "highlight_words": [
+      "BAKSO",
+      "RAKSASA"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "S07_Level100Twist",
+    "speaker": "narrator",
+    "start_s": 22.957,
+    "end_s": 25.71,
+    "text": "STIKER RAHASIA: LEVEL 100!",
+    "highlight_words": [
+      "LEVEL",
+      "100!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "S08_SteamEarsPanic",
+    "speaker": "narrator",
+    "start_s": 25.79,
+    "end_s": 29.585,
+    "text": "MULUT PANAS, KELUAR ASAP!",
+    "highlight_words": [
+      "PANAS,",
+      "ASAP!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "S09_DragonFireBlast",
+    "speaker": "narrator",
+    "start_s": 29.665,
+    "end_s": 32.418,
+    "text": "BLAAAAR! NYEMBUR API NAGA!",
+    "highlight_words": [
+      "BLAAAAR!",
+      "API",
+      "NAGA!"
+    ],
+    "y_norm": 0.7
+  },
+  {
+    "shot_id": "S10_BukitPunchlineLoop",
+    "speaker": "narrator",
+    "start_s": 32.498,
+    "end_s": 35.877,
+    "text": "BANG, YANG NGGAK PEDES ADA?",
+    "highlight_words": [
+      "NGGAK",
+      "PEDES",
+      "ADA?"
+    ],
+    "y_norm": 0.7
+  }
+]
