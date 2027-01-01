@@ -268,7 +268,12 @@ class FX:
             vals = [v0] + [int(round((v0 + (v1 - v0) * k ** 2.2) / (10 if v1 > 500 else 1)) * (10 if v1 > 500 else 1)) for k in ks[1:]]
             vals[-1] = v1
             ts = [0] + list(np.linspace(t0, t1, 12)) + [T]
-            return [(fmt(v), v, ts[i], ts[i + 1]) for i, v in enumerate(vals)]
+            for i, v in enumerate(vals):
+                if out and out[-1][0] == fmt(v):                                # same picture: keep showing it
+                    out[-1] = (*out[-1][:3], ts[i + 1])
+                else:
+                    out.append((fmt(v), v, ts[i], ts[i + 1]))
+            return out
         for i, (t0, v) in enumerate(seq):
             out.append((fmt(v), v, float(t0), float(seq[i + 1][0]) if i + 1 < len(seq) else T))
         return out

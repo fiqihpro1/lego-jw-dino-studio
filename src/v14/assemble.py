@@ -71,7 +71,7 @@ def subtitle_track(story, tl):
             cur.append(w)
             end = i == len(ws) - 1
             if end or len(cur) >= 7 or re.search(r"[.!?,]$", w["w"]) and len(cur) >= 3:
-                out.append((q["t0"] + cur[0]["t0"], q["t0"] + (cur[-1]["t1"] + .25 if end else ws[i + 1]["t0"]), " ".join(x["w"] for x in cur), NAMES.get(s.get("siapa", "piko"), "#FFFFFF")))
+                out.append((q["t0"] + cur[0]["t0"], q["t0"] + (cur[-1]["t1"] + .25 if end else ws[i + 1]["t0"]), " ".join(x["w"] for x in cur), "#FFFFFF"))
                 cur = []
     return out
 
@@ -80,7 +80,7 @@ def subtitle_track(story, tl):
 def line_image(text, px, col):
     f = ImageFont.truetype(TEXT_FONT, px)
     l, t, r, b = f.getbbox(text)
-    o, pad = max(2, int(px * .07)), int(px * .35)
+    o, pad = max(3, int(px * .13)), int(px * .45)
     im = Image.new("L", (r - l + 2 * pad, int(px * 1.3) + 2 * pad), 0)
     ImageDraw.Draw(im).text((pad - l, pad), text, font=f, fill=255, stroke_width=o, stroke_fill=255)
     a = np.asarray(im, np.float32) / 255
@@ -183,7 +183,7 @@ def render_video(story, plan, tl, frames_dir, audio, dst, crf=17, preset="medium
     caps = caption_track(story, tl, plan) if short else subtitle_track(story, tl)
     flash = _flashes(plan)
     chap = [] if short else chapter_track(story, tl)
-    px = int(W * (.118 if short else .030))
+    px = int(W * (.118 if short else .033))
     cap_y = {n: s["teks_y"] for s in plan["shots"] if s.get("teks_y") for n in range(s["f0"], s["f1"] + 1)}
     fd = Path(frames_dir)
 

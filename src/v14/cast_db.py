@@ -53,8 +53,8 @@ DINOS = {
 }
 
 DINOS["momokecil"] = {**DINOS["momo"], "nama": "Momo", "size": 0.86}
-DINOS["ibu"] = {**DINOS["leher"], "nama": "Ibu Kuning", "size": 11.0, "angka": 1000000000, "top": "#E2A322", "top2": "#A8670F", "belly": "#FFF0C8", "stripe": "#7A3A0C",
-                "eye": "#37C8B8", "brow_col": "#7A3A0C", "pattern": "stripe", "slit": 1.8}
+DINOS["ibu"] = {**DINOS["momo"], "nama": "Ibu Kuning", "size": 12.0, "angka": 1000000000, "top": "#E2A322", "top2": "#A8670F", "belly": "#FFF0C8", "stripe": "#B5400C",
+                "plate": "#F2641F", "eye": "#37C8B8", "brow_col": "#6B2E08"}
 
 RAPTOR_HEAD = dict(L=0.66, W=0.150, H=0.205, snout=1.0, eye_r=0.072, eye_y=0.30, eye_z=0.64, fwd=36, jaw=0.085, smile=0.35,
                    teeth=8, tooth=0.026, brow=1.0)

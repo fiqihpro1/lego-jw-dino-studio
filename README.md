@@ -57,7 +57,9 @@ Render bisa dihentikan dan dilanjutkan kapan saja. Kalau cerita diubah, hanya sh
 ## Cerita contoh
 
 - **`piko_angka_satu.json`** (short, 67 detik, 47 shot). Piko berangka 1 dikejar monster berangka 1000, sampai ia sadar monster itu cuma bayi yang ketakutan.
-- **`piko_telur_sejuta.json`** (panjang, 2 menit 21 detik, 61 shot, 6 bab). Dua maling kabur membawa telur berangka satu juta, dan tim penyelamat mengejarnya sampai dermaga.
+- **`piko_telur_sejuta.json`** (panjang, 2 menit 22 detik, 61 shot, 6 bab). Dua maling kabur membawa telur berangka satu juta, dan tim penyelamat mengejarnya sampai dermaga.
+
+![Semua shot dari episode panjang contoh](docs/v14/preview_long.jpg)
 
 Buat cerita sendiri dengan `python studio.py baru nama_cerita --format short`, lalu ikuti [panduan format cerita](docs/v14/FORMAT_CERITA.md). Cerita bisa ditulis sendiri atau oleh AI; `cek` menolak naskah yang salah dan menjelaskan letak kesalahannya.
 

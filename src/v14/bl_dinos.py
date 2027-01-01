@@ -415,7 +415,7 @@ def build_dino(cid, tx, coll_parent=None):
         for x, z in fr[1:-1:2]:
             rig.part("frilldot", soup_mesh("frilldot", s_sphere(.055, 16, 10, 1, .4, 1)), M.plastic("#F7C548", .28, .35), "head", Vector((0, .06 * L, H * .42)) + (lean @ Vector((x * .74, .052, .20 + (z - .20) * .74))), (.42, 0, 0))
     if kind in ("stego", "hibrida"):
-        pm = M.plastic("#F29A2E" if kind == "stego" else "#F03C96", .28, .4)
+        pm = M.plastic(d.get("plate", "#F29A2E" if kind == "stego" else "#F03C96"), .28, .4)
         n = 9 if kind == "stego" else 8
         for i, ri in enumerate(np.linspace(1.6, sp["neck"][0] + .2, n)):
             k = math.sin(math.pi * (i + .9) / (n + .8))
