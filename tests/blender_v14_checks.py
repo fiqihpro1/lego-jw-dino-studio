@@ -113,6 +113,16 @@ def everybody():
             ok(len(dino(c).rig.parts) > 40, f"dino {c} terbangun")
 
 
+def solids():
+    """The audit notices an actor standing inside furniture, and only then."""
+    from src.v14.bl_build import Solids
+    S = build_set("lab", tx, "malam")
+    bpy.context.view_layer.update()
+    sol = Solids(S.coll)
+    ok(sol.hit(np.array([3.5, 2.5, .5])) is not None, "titik di dalam meja konsol terdeteksi")
+    ok(all(sol.hit(np.array(p)) is None for p in ([0, 0, 1.0], [5.1, 2.9, 1.0], [-2.7, 1.2, 1.2], [0, 4.0, 2.0])), "titik di ruang kosong tidak dituduh menembus")
+
+
 def places():
     for n in SETS:
         C.reset_scene(); M.clear()
@@ -123,7 +133,7 @@ def places():
 
 
 if __name__ == "__main__":
-    for f in (gait, acting, cuts, everybody, places):
+    for f in (gait, acting, cuts, everybody, solids, places):
         print(f.__name__.upper())
         C.reset_scene(); M.clear()
         f()

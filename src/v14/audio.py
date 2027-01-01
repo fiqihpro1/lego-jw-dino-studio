@@ -15,7 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
+from scipy.signal import butter, fftconvolve, lfilter, resample_poly, sosfilt
 
 SR = 48000
 TAU = math.tau
@@ -29,7 +29,7 @@ VOICES = {
         "jaga1": ("en-AU-WilliamMultilingualNeural", "+14%", "-6Hz", 1.0, 0), "dodo": ("id-ID-GadisNeural", "+12%", "+30Hz", 1.10, 0), "_": ("id-ID-GadisNeural", "+12%", "+10Hz", 1.0, 0)},
     "en": {
         "piko": ("en-US-AndrewMultilingualNeural", "+5%", "+18Hz", 1.12, 0), "raka": ("en-US-BrianMultilingualNeural", "+8%", "+0Hz", 1.0, 0), "sinta": ("en-US-AvaMultilingualNeural", "+8%", "+0Hz", 1.0, 0),
-        "bram": ("en-GB-RyanNeural", "+6%", "-12Hz", .97, 0), "wibi": ("en-AU-WilliamMultilingualNeural", "+12%", "+20Hz", 1.04, 0), "nana": ("en-US-EmmaMultilingualNeural", "+8%", "+6Hz", 1.0, 0),
+        "bram": ("en-GB-OliverNeural", "+6%", "-12Hz", .97, 0), "wibi": ("en-AU-WilliamMultilingualNeural", "+12%", "+20Hz", 1.04, 0), "nana": ("en-US-EmmaMultilingualNeural", "+8%", "+6Hz", 1.0, 0),
         "kumis": ("en-US-ChristopherNeural", "+6%", "-10Hz", .96, 0), "boncel": ("en-US-EricNeural", "+6%", "+20Hz", 1.06, 0), "_": ("en-US-EmmaMultilingualNeural", "+8%", "+0Hz", 1.0, 0)},
 }
 
@@ -751,10 +751,9 @@ def limiter(x, ceil=.86):
 
 
 def lufs(x):
-    """Integrated loudness, BS.1770 gating."""
-    b = butter(2, 38, "high", fs=SR, output="sos")
-    y = sosfilt(b, x, axis=0)
-    y = y + .585 * sosfilt(butter(1, 1500, "high", fs=SR, output="sos"), y, axis=0)       # +4 dB shelf approximation
+    """Integrated loudness after ITU-R BS.1770-4 (K weighting for 48 kHz, two stage gating)."""
+    y = lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, .73248077421585], x, axis=0)
+    y = lfilter([1.0, -2.0, 1.0], [1, -1.99004745483398, .99007225036621], y, axis=0)
     w, h = int(.4 * SR), int(.1 * SR)
     c = np.cumsum(np.vstack([np.zeros((1, 2)), y ** 2]), 0)
     i = np.arange(0, max(1, len(y) - w), h)

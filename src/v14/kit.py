@@ -38,6 +38,6 @@ def write(story, plan, tl, wd, frames_dir):
     sh = next((s for s in plan["shots"] if s["id"] == cov.get("shot")), plan["shots"][0])
     n = int(sh["f0"] + (sh["f1"] - sh["f0"]) * float(cov.get("posisi", .5)))
     if (Path(frames_dir) / f"f_{n:05d}.jpg").exists():
-        assemble.thumbnail(frames_dir, plan, n, cov.get("teks", story["judul"]), d / "sampul.jpg")
+        assemble.thumbnail(frames_dir, plan, n, cov.get("teks", story["judul"]), d / "sampul.jpg", cov.get("y"))
     (d / "info.json").write_text(json.dumps(dict(durasi=round(plan["frames"] / plan["fps"], 1), format=plan["format"], ukuran=[plan["w"], plan["h"]], shot=len(plan["shots"]), tokoh=who), ensure_ascii=False, indent=1), encoding="utf-8")
     return d

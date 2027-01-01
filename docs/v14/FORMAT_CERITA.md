@@ -46,6 +46,7 @@ Satu adegan = satu kalimat yang diucapkan, dengan satu shot atau lebih.
 | `props` | benda di tangan: `{"bebek": "raka.dua_tangan>piko.mulut@bebek"}` artinya berpindah tangan saat kata "bebek" |
 | `sfx` | efek suara tambahan: `"wahwah@0.6"`, `"ting@seribu:0.3"` (angka terakhir = keras suara) |
 | `kwek`, `guncang`, `air_mata`, `terang` | bunyi bebek, guncangan kamera, tokoh yang menangis, pengali lampu tokoh |
+| `teks_y` | posisi teks di layar untuk shot ini, 0 atas sampai 1 bawah (bawaan 0,715) |
 
 Semua waktu boleh ditulis sebagai detik sejak shot mulai, atau sebagai kata dalam kalimat. `"bebek+0.3"` artinya 0,3 detik setelah kata itu.
 
@@ -77,6 +78,17 @@ Tokoh tanpa aksi pun tetap bernapas, melirik, berkedip, dan memindahkan berat ba
 | `kunci_sudut` | `true` = jangan biarkan sistem menggeser sudut untuk menghindari benda |
 
 Kamera selalu bergerak. Kalau sudut yang diminta tertutup tembok atau tokoh lain, sistem mencari sudut terdekat yang bersih.
+
+## Arti catatan dari `cek`
+
+| catatan | perbaikan |
+|---|---|
+| `kamera diam` | beri `amt` lebih besar atau ganti `move` |
+| `keluar bingkai` | ganti `size` ke yang lebih lebar, atau dekatkan tokohnya |
+| `tertutup zona teks` | naikkan tokoh dengan `sy`, atau pindahkan teks dengan `teks_y` |
+| `berdempetan` | beri jarak antar-tokoh, atau `"boleh_tembus": true` kalau memang berpelukan |
+| `menembus meja` dan sejenisnya | geser `at` tokoh itu |
+| `pandangan kamera terhalang` | ubah `az` atau `el`, atau `"kunci_sudut": true` kalau memang disengaja |
 
 ## Lokasi dan tandanya
 

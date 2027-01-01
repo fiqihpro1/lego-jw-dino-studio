@@ -164,6 +164,8 @@ class Sound(unittest.TestCase):
         x = np.stack([np.sin(2 * np.pi * 440 * t)] * 2, 1) * 1.8
         self.assertLessEqual(float(np.abs(audio.limiter(x)).max()), .90)
         self.assertAlmostEqual(audio.lufs(x * .1) - audio.lufs(x * .05), 6.02, delta=.1)
+        ref = np.stack([np.sin(2 * np.pi * 997 * np.arange(audio.SR * 5) / audio.SR)] * 2, 1) * 10 ** (-23 / 20)
+        self.assertAlmostEqual(audio.lufs(ref), -23.0, delta=.1)       # EBU Tech 3341 style reference tone
 
 
 class Captions(unittest.TestCase):

@@ -123,8 +123,8 @@ def check(wd, plan, workers=3):
     return bad
 
 
-def tasks(plan, frames_dir, chunk=260):
-    """(set key, first frame, last frame, missing frames), biggest locations first."""
+def tasks(plan, frames_dir, chunk=150):
+    """(set key, first frame, last frame, missing frames), biggest locations first. Short chunks keep memory low."""
     out = []
     for k in set_keys(plan):
         mine = [f for s in plan["shots"] if f"{s['set']}@{s['waktu']}" == k for f in range(s["f0"], s["f1"] + 1)]
@@ -136,7 +136,9 @@ def tasks(plan, frames_dir, chunk=260):
 
 
 def render_frames(wd, plan, frames_dir, workers=2, log=print, **opt):
-    """Render all missing frames with a small pool of Blender processes. Safe to stop and resume."""
+    """Render all missing frames with a small pool of Blender processes. Safe to stop and resume.
+
+    A chunk that dies (usually out of memory) is tried again with one process before giving up."""
     jobs = tasks(plan, frames_dir)
     total = sum(j[3] for j in jobs)
     if not total:
@@ -149,13 +151,22 @@ def render_frames(wd, plan, frames_dir, workers=2, log=print, **opt):
         r = blender_job(wd, k, "frames", frames_dir, suffix=f"_{a}", range=[a, b], **opt)
         done = total - sum(t[3] for t in tasks(plan, frames_dir))
         el = time.time() - t0
-        log(f"  {k} {a}-{b} selesai | {done}/{total} frame | sisa sekitar {el / max(1, done) * (total - done) / 60:.0f} menit")
+        word = "selesai" if r[1] == 0 else "TERHENTI, akan diulang"
+        log(f"  {k} {a}-{b} {word} | {done}/{total} frame | sisa sekitar {el / max(1, done) * (total - done) / 60:.0f} menit")
         return r
-    with ThreadPoolExecutor(workers) as ex:
-        for key, rc, lg in ex.map(one, jobs):
-            if rc != 0 or any(l.startswith("Traceback") for l in lg):
-                raise RuntimeError(f"{key} gagal:\n" + "\n".join(lg))
-    return total
+    left = total
+    for attempt in range(4):
+        with ThreadPoolExecutor(workers) as ex:
+            res = list(ex.map(one, jobs))
+        jobs = tasks(plan, frames_dir)
+        now = sum(j[3] for j in jobs)
+        if not jobs:
+            return total
+        bad = next((r for r in res if r[1] != 0 or any(l.startswith("Traceback") for l in r[2])), res[-1])
+        if now == left or attempt == 3:
+            raise RuntimeError(f"{bad[0]} gagal, {now} frame belum jadi:\n" + "\n".join(bad[2]))
+        log(f"ULANG {now} frame yang belum jadi, sekarang satu proses saja")
+        left, workers = now, 1
 
 
 QUALITY = {"kilat": dict(samples=12, scale=40, noise=.08, blur=False), "preview": dict(samples=20, scale=67, noise=.05), "tinggi": dict(samples=24, scale=75, noise=.045), "maks": dict(samples=40, scale=100, noise=.03)}

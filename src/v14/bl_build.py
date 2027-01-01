@@ -19,6 +19,8 @@ if str(ROOT) not in sys.path:
 
 import bpy
 import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 from src.v14 import bl_core as C
 from src.v14 import bl_mats as M
@@ -91,6 +93,41 @@ def heading_to(a, b):
     return np.arctan2(-d[..., 0], d[..., 1])
 
 
+# set pieces an actor may overlap: plants, glass, backdrops, loose plates
+SOFT = ("terrain", "mountains", "bt", "sc", "lt", "lf", "banner", "glass", "gelas", "tabung", "cairan", "gelembung", "liquid", "bubble", "semak", "potplant", "plates", "outside",
+        "nightback", "card", "face", "win", "wb", "kabel")
+
+
+class Solids:
+    """Answers one question: is this point inside a solid piece of the set?"""
+
+    def __init__(self, coll, reach=14.0):
+        self.items = []
+        for o in coll.objects:
+            nm = o.name.lower()
+            if o.type != "MESH" or nm.startswith(SOFT) or any(k in nm for k in ("glass", "liquid", "bubble")):
+                continue
+            bb = np.array([list(o.matrix_world @ Vector(c)) for c in o.bound_box])
+            lo, hi = bb.min(0), bb.max(0)
+            if lo[0] > reach or hi[0] < -reach or len(o.data.polygons) < 5:
+                continue
+            bm = BVHTree.FromPolygons([v.co[:] for v in o.data.vertices], [p.vertices[:] for p in o.data.polygons])
+            self.items.append((o.name.split(".")[0], lo, hi, o.matrix_world.inverted(), bm))
+
+    def hit(self, p):
+        """Name of the piece that encloses ``p`` or None: rays leaving a solid meet its faces from behind."""
+        for nm, lo, hi, inv, bm in self.items:
+            if (p < lo).any() or (p > hi).any():
+                continue
+            q, back = inv @ Vector(p), 0
+            for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+                _, n, _, _ = bm.ray_cast(q, Vector(d))
+                back += n is not None and n.dot(Vector(d)) > 0
+            if back >= 5:
+                return nm
+        return None
+
+
 class Maker:
     def __init__(self, plan, key, cache):
         self.plan, self.fps = plan, plan["fps"]
@@ -101,6 +138,8 @@ class Maker:
         self.tx = lambda kind, k: f"{cache}/{kind}_{k}.png"
         t0 = time.time()
         self.S = build_set(self.set_name, self.tx, self.waktu)
+        bpy.context.view_layer.update()                          # world matrices before measuring
+        self.solids = Solids(self.S.coll)
         self.shots = [s for s in plan["shots"] if s["set"] == self.set_name and s["waktu"] == self.waktu]
         ids = []
         for s in self.shots:
@@ -333,10 +372,17 @@ class Maker:
                 x, y = xy[0]
                 if z[0] <= 0 or not (.02 < x < .98 and .02 < y < .92):
                     q["masalah"].append(f"{s} keluar bingkai di {lab} ({x:.2f},{y:.2f})")
-                elif asp < 1 and y > .66 and lab == "tengah":
+                elif asp < 1 and lab == "tengah" and (y > .80 or abs(y - sh.get("teks_y", .715)) < .06):
                     q["masalah"].append(f"wajah {s} tertutup zona teks ({y:.2f})")
             if (sh.get("cam") or {}).get("move") == "sambar":
                 q["masalah"] = [m for m in q["masalah"] if "awal" not in m]
+        for cid, tr in tracks.items():
+            if cid not in vis or tr.a.kind == "telur" or sh["cast"][cid].get("boleh_tembus"):
+                continue
+            parts = (("head", (0, .05, .2)), ("torso", (0, 0, .30)), ("hips", (0, 0, -.05))) if tr.a.kind == "orang" else (("head", (0, .2, .1)), ("neck1", (0, 0, 0)), ("chest", (0, 0, 0)), ("root", (0, 0, 0)))
+            hits = {self.solids.hit(tr.fk(j, o)[0][i]) for j, o in parts for i in (0, n // 2, n - 1)} - {None}
+            if hits:
+                q["masalah"].append(f"{cid} menembus {', '.join(sorted(hits))}")
         ids = list(tracks)
         for a in range(len(ids)):
             for b in range(a + 1, len(ids)):
@@ -349,7 +395,7 @@ class Maker:
                 d = np.linalg.norm((pa - pb)[:, :2], axis=1).min()
                 if d < (ra + rb) * .85 and ids[a] in vis and ids[b] in vis:
                     q["masalah"].append(f"{ids[a]} x {ids[b]} berdempetan ({d:.2f} < {ra + rb:.2f})")
-        if cam["score"] > 1.2:
+        if cam["score"] > 1.2 and not (sh.get("cam") or {}).get("kunci_sudut"):
             q["masalah"].append(f"pandangan kamera terhalang (skor {cam['score']:.1f})")
         self.qa.append(q)
 

@@ -4,7 +4,7 @@
   "format": "short",
   "bahasa": "id",
   "kata_kunci": ["satu", "seribu", "seratus", "lepas", "angka", "monster", "bayi", "bebek", "keberanian", "telur", "juta", "nangis", "merah"],
-  "youtube": {"judul_lain": ["Angkaku Cuma Satu, Dia Seribu!", "Raptor Terkecil di Pulau Brik"], "deskripsi": "Di Pulau Brik, tiap dinosaurus punya angka di atas kepalanya. Angka Piko cuma satu. Malam ini, yang mengejarnya berangka seribu.", "komentar": "Kalau kalian jadi dino di Pulau Brik, angka kalian berapa?", "tag": ["dinosaurus", "animasi 3d", "cerita dinosaurus", "pulau brik", "raptor", "t-rex", "cerita pendek", "animasi lucu", "dino kecil"], "sampul": {"shot": "h2a", "posisi": 0.5, "teks": "ANGKAKU 1|DIA 1000!"}},
+  "youtube": {"judul_lain": ["Angkaku Cuma Satu, Dia Seribu!", "Raptor Terkecil di Pulau Brik"], "deskripsi": "Di Pulau Brik, tiap dinosaurus punya angka di atas kepalanya. Angka Piko cuma satu. Malam ini, yang mengejarnya berangka seribu.", "komentar": "Kalau kalian jadi dino di Pulau Brik, angka kalian berapa?", "tag": ["dinosaurus", "animasi 3d", "cerita dinosaurus", "pulau brik", "raptor", "t-rex", "cerita pendek", "animasi lucu", "dino kecil"], "sampul": {"shot": "h2a", "posisi": 0.62, "teks": "ANGKAKU 1|DIA 1000!", "y": 0.46}},
   "adegan": [
     {"id": "h1", "siapa": "piko", "kata": "Angkaku cuma satu.", "musik": "kejar", "set": "jalan@malam", "shot": [
       {"cam": {"on": "piko", "size": "MS", "az": 16, "el": -4, "move": "ikut", "amt": 0.22, "roll": [2, -3]}, "cast": {"piko": {"at": [0.1, 9], "dir": 180, "speed": 4.4, "mood": "takut"}, "momo": {"at": [-1.5, 17.0], "dir": 180, "speed": 4.7, "mood": "marah", "angka": false}}}]},

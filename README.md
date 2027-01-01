@@ -2,7 +2,9 @@
 
 Mesin pembuat video cerita dinosaurus 3D bergaya mainan brik. Satu file cerita menjadi video jadi: narasi, banyak karakter, banyak lokasi, kamera yang terus bergerak, musik, efek suara, teks, dan kit YouTube. Bisa **short 9:16** dan **video panjang 16:9**, gratis, di komputer sendiri.
 
-![Lembar preview short](docs/v14/preview_short.jpg)
+<img src="docs/v14/preview_short.webp" width="288" alt="Cuplikan short Piko dan Momo">
+
+![Semua shot dari short contoh](docs/v14/preview_short.jpg)
 
 ## Yang baru di V14
 

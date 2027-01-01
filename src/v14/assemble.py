@@ -107,6 +107,26 @@ def _stamp(fr, img, cx, cy, k=1.0, fade=1.0):
     fr[y0:y1, x0:x1] = fr[y0:y1, x0:x1] * (1 - al) + rgb[sl] * fade
 
 
+def chapter_track(story, tl):
+    """Long form: [(t0, t1, 'BAB 1', title)] shown in the corner when a chapter starts."""
+    out = []
+    for s in story["adegan"]:
+        if s.get("bab"):
+            t = tl["scenes"][s["id"]]["t0"] + .25
+            out.append((t, t + 2.7, f"BAB {len(out) + 1}", s["bab"].upper()))
+    return out
+
+
+def _chapter(f, c, t, W, H):
+    """Slide in from the left, hold, slide out."""
+    u, v = t - c[0], c[1] - t
+    k = 1 - max(0.0, 1 - u / .28) ** 3 if u < .28 else 1 - max(0.0, 1 - v / .22) ** 3 if v < .22 else 1.0
+    a, b = word_image(c[2], int(H * .036), "#FFD93B"), word_image(c[3], int(H * .066))
+    x0 = W * .045 - (1 - k) * W * .10
+    _stamp(f, a, x0 + a[1].shape[1] / 2, H * .085, 1.0, k)
+    _stamp(f, b, x0 + b[1].shape[1] / 2, H * .150, 1.0, k)
+
+
 # ------------------------------------------------------------------ picture finish
 @lru_cache(4)
 def _vignette(w, h):
@@ -162,6 +182,7 @@ def render_video(story, plan, tl, frames_dir, audio, dst, crf=17, preset="medium
     short = plan["format"] == "short"
     caps = caption_track(story, tl, plan) if short else subtitle_track(story, tl)
     flash = _flashes(plan)
+    chap = [] if short else chapter_track(story, tl)
     px = int(W * (.118 if short else .030))
     cap_y = {n: s["teks_y"] for s in plan["shots"] if s.get("teks_y") for n in range(s["f0"], s["f1"] + 1)}
     fd = Path(frames_dir)
@@ -178,6 +199,9 @@ def render_video(story, plan, tl, frames_dir, audio, dst, crf=17, preset="medium
         f = finish(im)
         if n in flash:
             f += (255 - f) * flash[n]
+        for c in chap:
+            if c[0] <= (n - .5) / fps < c[1]:
+                _chapter(f, c, (n - .5) / fps, W, H)
         if captions:
             t = (n - .5) / fps
             for c in caps:
@@ -251,11 +275,13 @@ def check_frames(frames_dir, plan, f0=1, f1=None):
     return bad
 
 
-def thumbnail(frames_dir, plan, n, text, dst):
-    """Cover picture from a rendered frame plus a short headline."""
+def thumbnail(frames_dir, plan, n, text, dst, y=None):
+    """Cover picture from a rendered frame plus a short headline. ``y`` places the first line (0 top, 1 bottom)."""
     W, H = plan["w"], plan["h"]
     im = cv2.imdecode(np.fromfile(Path(frames_dir) / f"f_{n:05d}.jpg", np.uint8), cv2.IMREAD_COLOR)
     f = finish(cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4), 1.22, .24)
+    f = 255 * np.clip(f / 255, 0, 1) ** .80                         # covers are seen tiny, so lift the midtones
+    y = y or (.74 if W < H else .72)
     lines = text.upper().split("|")
     px = int(W * (.185 if W < H else .105))
     for i, ln in enumerate(lines):
@@ -264,7 +290,7 @@ def thumbnail(frames_dir, plan, n, text, dst):
         while img[1].shape[1] > W * .95:
             size = int(size * .92)
             img = word_image(ln, size, "#FFD93B" if i % 2 else "#FFFFFF")
-        _stamp(f, img, W / 2, H * (.74 if W < H else .72) + i * size * 1.02)
+        _stamp(f, img, W / 2, H * y + i * size * 1.02)
     cv2.imencode(".jpg", np.clip(f, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])[1].tofile(str(dst))
     return dst
 
