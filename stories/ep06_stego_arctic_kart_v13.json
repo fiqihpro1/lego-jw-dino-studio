@@ -1,0 +1,211 @@
+{
+  "version": "13.0",
+  "engine": "v12",
+  "slug": "ep06_stego_arctic_kart_v13",
+  "title": "Stego Balapan Liar di Gletser!",
+  "thumb_text": "LICIN PARAH!",
+  "story_archetype": "sports_commentary_race",
+  "voice_persona": "hype_announcer",
+  "voice_style_prompt": "Bacakan cepat penuh semangat seperti komentator balapan seru dan heboh, ritme naik-turun hidup, tanpa jeda diam panjang:",
+  "tts_rate": "+14%",
+  "bgm_mood": "arcade_race",
+  "lead_dino": "stego",
+  "rival_dino": "ankylo",
+  "side_char": "scientist",
+  "environment": "arctic_glacier",
+  "prop_theme": "racing_kart",
+  "opening_device": "rule_break_dare",
+  "topic_keywords": [
+    "stego",
+    "balapan",
+    "gletser",
+    "es",
+    "ankylo",
+    "scientist",
+    "kart"
+  ],
+  "pinned_comment": "Siapa juara sejati: Stego pemakai jalur es atau Ankylo si drift berat?",
+  "tags": [
+    "lego",
+    "dinosaurus",
+    "animasi3d",
+    "storytelling",
+    "komedi",
+    "shorts",
+    "stego",
+    "ankylo",
+    "balapan",
+    "gletser",
+    "es"
+  ],
+  "opening_line": "Aku tabrak palang es demi balapan, sementara Ankylo ketawa mengejek banku yang pecah membeku!",
+  "frame0_desc": "Close-up of Stegosaurus straining against frozen racing tires on bright glacier ice while Ankylosaurus smirks laughing beside him",
+  "beats": [
+    {
+      "id": "S01_FalseStart",
+      "text": "Belum juga aba-aba hijau, banku sudah membeku!",
+      "hi": [
+        "MEMBEKU!"
+      ],
+      "preset": "hook_wide",
+      "pose": "hook_slam",
+      "sfx": "boom"
+    },
+    {
+      "id": "S02_AnkyloSmirk",
+      "text": "Ankylo ngakak di garis samping, yakin menang mudah!",
+      "hi": [
+        "MENANG",
+        "MUDAH!"
+      ],
+      "preset": "rival_mcu",
+      "pose": "rival_laugh",
+      "sfx": "pop"
+    },
+    {
+      "id": "S03_NitroGear",
+      "text": "Ilmuwan pasang botol turbo biru di meja pit.",
+      "hi": [
+        "TURBO",
+        "BIRU!"
+      ],
+      "preset": "prop_ecu",
+      "pose": "prop_show",
+      "sfx": "ding"
+    },
+    {
+      "id": "S04_WheelSpin",
+      "text": "Aku gas kencang, cuma esnya doang yang mencair!",
+      "hi": [
+        "MENCAIR!"
+      ],
+      "preset": "lead_cu",
+      "pose": "lead_panic",
+      "sfx": "boing"
+    },
+    {
+      "id": "S05_SignLaunch",
+      "text": "Rambu finisnya malah mental diterjang angin kutub!",
+      "hi": [
+        "MENTAL!"
+      ],
+      "preset": "mid_action",
+      "pose": "prop_launch",
+      "sfx": "slide"
+    },
+    {
+      "id": "S06_PitCall",
+      "text": "Dengar ya Ankylo, kura-kura baja rawan selip!",
+      "hi": [
+        "RAWAN",
+        "SELIP!"
+      ],
+      "preset": "ots_showdown",
+      "pose": "lead_taunt",
+      "sfx": "click"
+    },
+    {
+      "id": "S07_ClubDrift",
+      "text": "Dia nekat menyapu salju pakai gada ekornya!",
+      "hi": [
+        "GADA",
+        "EKORNYA!"
+      ],
+      "preset": "low_hero",
+      "pose": "rival_charge",
+      "sfx": "stomp"
+    },
+    {
+      "id": "S08_SciBoost",
+      "text": "Ilmuwan menekan tuas pendorong dingin maksimum.",
+      "hi": [
+        "MAKSIMUM."
+      ],
+      "preset": "side_mcu",
+      "pose": "side_help",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "S09_PlateCut",
+      "text": "Pelat punggungku membelah angin secepat peluru!",
+      "hi": [
+        "PELURU!"
+      ],
+      "preset": "hero_push",
+      "pose": "lead_power",
+      "sfx": "mecha"
+    },
+    {
+      "id": "S10_IceJump",
+      "text": "Lintasan melengkung menembus sela gunung es!",
+      "hi": [
+        "GUNUNG",
+        "ES!"
+      ],
+      "preset": "bird_high",
+      "pose": "prop_lift",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "S11_RivalSlip",
+      "text": "Giliran Ankylo mengerem, badannya malah meluncur balik!",
+      "hi": [
+        "MELUNCUR!"
+      ],
+      "preset": "rival_shock_cu",
+      "pose": "rival_shock",
+      "sfx": "pop"
+    },
+    {
+      "id": "S12_SciWave",
+      "text": "Ilmuwan hanya melambaikan bendera kuning bingung.",
+      "hi": [
+        "BENDERA."
+      ],
+      "preset": "side_react",
+      "pose": "side_smirk",
+      "sfx": "ding"
+    },
+    {
+      "id": "S13_FinishPop",
+      "text": "Garis finisnya ternyata tepat di atas balok rapuh!",
+      "hi": [
+        "RAPUH!"
+      ],
+      "preset": "prop_ecu_tight",
+      "pose": "magma_pop",
+      "sfx": "vine_boom"
+    },
+    {
+      "id": "S14_SnowSplash",
+      "text": "BLESS! Seluruh lintasan berubah jadi kolam badai salju!",
+      "hi": [
+        "BADAI",
+        "SALJU!"
+      ],
+      "preset": "action_wide",
+      "pose": "lava_blast",
+      "sfx": "fire"
+    },
+    {
+      "id": "S15_ChaseLine",
+      "text": "Kami berdua seluncur bebas melewati semua papan.",
+      "hi": [
+        "SELUNCUR!"
+      ],
+      "preset": "chase_track",
+      "pose": "rival_flee",
+      "sfx": "boom"
+    },
+    {
+      "id": "S16_TrophyJoke",
+      "text": "Pialanya hilang, tapi juara seluncur tercepat jelas aku!",
+      "hi": [
+        "TERCEPAT!"
+      ],
+      "preset": "dutch_finale",
+      "pose": "finale_ask",
+      "sfx": "pop"
+    }
+  ]
+}

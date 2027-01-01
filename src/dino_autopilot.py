@@ -86,7 +86,7 @@ def _ensure_bakso_menu_texture() -> None:
 
 
 def _ensure_v12_sign_textures() -> None:
-    """Pre-render ALL V12 prop station signboard PNGs on host Python (so Blender never needs Pillow!)."""
+    """Pre-render ALL V12/V13 prop station signboard PNGs on host Python (so Blender never needs Pillow!)."""
     out = PROJECT_ROOT / "textures_v12"
     out.mkdir(parents=True, exist_ok=True)
     specs = {
@@ -105,6 +105,67 @@ def _ensure_v12_sign_textures() -> None:
         d.line([(96, 186), (928, 186)], fill=bdr, width=6)
         d.text((512, 250), bot_t, fill=bdr, font=_load_font(44), anchor="mm")
         im.save(p)
+
+
+def _ensure_v13_uniform_textures() -> None:
+    """Pre-render crisp printed LEGO Minifigure uniform textures (`textures_v13/uniform_<role>.png`)."""
+    out = PROJECT_ROOT / "textures_v13"
+    out.mkdir(parents=True, exist_ok=True)
+    # 1. Mechanic (cobalt jumpsuit + collar + zipper + chest pockets + badge + oil smudges!)
+    im = Image.new("RGB", (512, 512), (42, 96, 174))
+    d = ImageDraw.Draw(im)
+    d.polygon([(176, 0), (336, 0), (256, 120)], fill=(238, 198, 42))  # inner tee collar
+    d.line([(256, 100), (256, 470)], fill=(20, 48, 92), width=10)    # zipper seam
+    for y in range(130, 460, 26):
+        d.rectangle([249, y, 263, y + 10], fill=(195, 202, 212))
+    d.rectangle([68, 152, 208, 258], fill=(32, 76, 146), outline=(18, 42, 84), width=6)
+    d.rectangle([304, 152, 444, 258], fill=(32, 76, 146), outline=(18, 42, 84), width=6)
+    d.rectangle([82, 166, 194, 198], fill=(246, 214, 72))  # name patch
+    d.text((138, 182), "MECH", fill=(28, 34, 48), font=_load_font(22), anchor="mm")
+    d.rectangle([42, 416, 470, 480], fill=(78, 52, 28))    # utility belt
+    d.rectangle([216, 422, 296, 474], fill=(228, 190, 62), outline=(92, 68, 18), width=4)
+    for ox, oy, rr in ((360, 320, 26), (118, 346, 18), (390, 360, 14)):
+        d.ellipse([ox - rr, oy - rr, ox + rr, oy + rr], fill=(28, 46, 74))
+    im.save(out / "uniform_mechanic.png")
+
+    # 2. Scientist (lab coat lapels + shirt + tie + pens + glowing ID card!)
+    im = Image.new("RGB", (512, 512), (240, 244, 248))
+    d = ImageDraw.Draw(im)
+    d.polygon([(176, 0), (336, 0), (256, 230)], fill=(64, 128, 188))
+    d.polygon([(242, 24), (270, 24), (282, 196), (256, 232), (230, 196)], fill=(208, 44, 38))
+    d.line([(176, 0), (242, 230), (242, 512)], fill=(182, 190, 200), width=6)
+    d.line([(336, 0), (270, 230), (270, 512)], fill=(182, 190, 200), width=6)
+    d.rectangle([72, 182, 186, 286], fill=(226, 232, 238), outline=(146, 158, 172), width=5)
+    d.rectangle([90, 146, 108, 190], fill=(38, 174, 218))  # pens
+    d.rectangle([120, 152, 136, 190], fill=(226, 62, 54))
+    d.rectangle([318, 180, 424, 244], fill=(42, 202, 236), outline=(24, 72, 96), width=5)
+    d.text((371, 212), "LAB", fill=(16, 32, 48), font=_load_font(28), anchor="mm")
+    for by in (290, 360, 430):
+        d.ellipse([246, by - 10, 266, by + 10], fill=(120, 128, 138))
+    im.save(out / "uniform_scientist.png")
+
+    # 3. Explorer (olive safari jacket + pockets + straps + compass!)
+    im = Image.new("RGB", (512, 512), (88, 110, 60))
+    d = ImageDraw.Draw(im)
+    d.polygon([(188, 0), (324, 0), (256, 130)], fill=(212, 188, 142))
+    d.line([(86, 0), (426, 480)], fill=(116, 76, 42), width=30)
+    d.rectangle([64, 172, 194, 294], fill=(74, 94, 48), outline=(44, 56, 28), width=6)
+    d.rectangle([318, 172, 448, 294], fill=(74, 94, 48), outline=(44, 56, 28), width=6)
+    d.ellipse([348, 92, 412, 156], fill=(230, 196, 78), outline=(92, 70, 22), width=5)
+    d.rectangle([0, 408, 512, 476], fill=(92, 60, 32))
+    d.rectangle([216, 416, 296, 468], fill=(226, 188, 66))
+    im.save(out / "uniform_explorer.png")
+
+    # 4. Chef (double-breasted jacket + crimson scarf + buttons + apron pocket!)
+    im = Image.new("RGB", (512, 512), (246, 246, 244))
+    d = ImageDraw.Draw(im)
+    d.polygon([(156, 0), (356, 0), (256, 146)], fill=(198, 36, 32))
+    for bx in (202, 310):
+        for by in (176, 244, 312, 380):
+            d.ellipse([bx - 12, by - 12, bx + 12, by + 12], fill=(42, 42, 48))
+    d.rectangle([64, 250, 448, 496], fill=(236, 236, 232), outline=(188, 188, 182), width=6)
+    d.rectangle([176, 326, 336, 426], fill=(226, 226, 220), outline=(168, 168, 160), width=5)
+    im.save(out / "uniform_chef.png")
 
 
 def stage1_grade_hook(spec: dict) -> None:
@@ -151,10 +212,11 @@ def stage2_build_audio(spec: dict) -> dict:
                 from google import genai
                 from google.genai import types
                 client = genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
-                prompt = (
+                prompt = spec.get("voice_style_prompt") or (
                     "Bacakan cerita pendek komedi orang pertama (gaya anak muda santai tapi ekspresif, "
-                    "seperti storyteller viral Shorts, cepat, hidup, tanpa jeda diam panjang):\n\n" + full_text
+                    "seperti storyteller viral Shorts, cepat, hidup, tanpa jeda diam panjang):"
                 )
+                prompt = f"{prompt}\n\n{full_text}"
                 for mid in ("gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"):
                     try:
                         resp = client.models.generate_content(
@@ -185,7 +247,7 @@ def stage2_build_audio(spec: dict) -> dict:
             import edge_tts
 
             async def _run(mp3_p: Path) -> None:
-                comm = edge_tts.Communicate(full_text, voice="id-ID-ArdiNeural", rate="+15%", pitch="+3Hz")
+                comm = edge_tts.Communicate(full_text, voice="id-ID-ArdiNeural", rate=spec.get("tts_rate", "+14%"), pitch="+3Hz")
                 await comm.save(str(mp3_p))
 
             with tempfile.TemporaryDirectory() as td:
@@ -263,13 +325,15 @@ def stage2_build_audio(spec: dict) -> dict:
         bgm_raw = bgm_raw.T
     bgm = bgm_raw[:n_total] if len(bgm_raw) >= n_total else np.pad(bgm_raw, ((0, n_total - len(bgm_raw)), (0, 0)))
 
-    # Dynamic BGM envelope: crisp music dip before twist/fire blast -> unlocks healthy LRA 2.5-5.0 LU!
-    env = np.ones(n_total, dtype=np.float32) * 0.14
+    # Dynamic BGM envelope tailored to episode's creative `bgm_mood`!
+    mood_gains = {"noir_mystery": 0.10, "spy_stealth": 0.09, "playful_cooking": 0.15, "arcade_race": 0.18, "action_comedy": 0.17}
+    base_gain = mood_gains.get(spec.get("bgm_mood", ""), 0.14)
+    env = np.ones(n_total, dtype=np.float32) * base_gain
     for sh in shots:
-        if sh["pose"] in ("sambal_reveal", "bite_snap", "steam_build"):
-            env[int(sh["start_s"] * SR):min(n_total, int(sh["end_s"] * SR))] *= 0.25
-        elif sh["pose"] in ("fire_blast", "blue_flee"):
-            env[int(sh["start_s"] * SR):min(n_total, int(sh["end_s"] * SR))] *= 1.35
+        if sh["pose"] in ("sambal_reveal", "bite_snap", "steam_build", "magma_pop"):
+            env[int(sh["start_s"] * SR):min(n_total, int(sh["end_s"] * SR))] *= 0.28
+        elif sh["pose"] in ("fire_blast", "blue_flee", "lava_blast", "rival_flee"):
+            env[int(sh["start_s"] * SR):min(n_total, int(sh["end_s"] * SR))] *= 1.38
 
     sfx = np.zeros((n_total, 2), dtype=np.float32)
     rng = np.random.default_rng(101)
@@ -370,7 +434,7 @@ def main() -> None:
     # Auto-adapt render settings to current hardware & AI model profile!
     from tools.detect_env import detect_environment
     from tools.model_profile import resolve_model_profile
-    from tools.youtube_viral_studio import audit_anti_slop, build_story_spec, generate_youtube_kit, pick_fresh_concept, record_episode_diversity
+    from tools.youtube_viral_studio import audit_anti_slop, audit_story_freshness, build_story_spec, generate_youtube_kit, pick_fresh_concept, record_episode_diversity
 
     env_info = detect_environment()
     mp = resolve_model_profile(args.model)
@@ -386,20 +450,24 @@ def main() -> None:
         spec = build_story_spec(concept)
         spec_out = PROJECT_ROOT / "stories" / f"{spec['slug']}.json"
         spec_out.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        record_episode_diversity(spec)
         print(f"[AUTOPILOT FRESH] {spec_out} cast={spec['lead_dino']} vs {spec['rival_dino']} + {spec['side_char']} | env={spec['environment']} | prop={spec['prop_theme']}", flush=True)
     else:
         spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
 
     slug = spec["slug"]
-    is_v12 = str(spec.get("version", "")).startswith("12") or spec.get("engine") == "v12"
+    is_v12 = str(spec.get("version", ""))[:2] in ("12", "13") or spec.get("engine") == "v12"
     slop = audit_anti_slop(" ".join(b["text"] for b in spec.get("beats", [])), spec.get("opening_line", ""))
+    fresh = audit_story_freshness(spec)
     print(f"[AUTOPILOT ANTI-SLOP] pass={slop['pass']} issues={len(slop['issues'])}", flush=True)
+    print(f"[AUTOPILOT FRESHNESS] pass={fresh['pass']} archetype={spec.get('story_archetype','custom')} voice={spec.get('voice_persona','default')} bgm={spec.get('bgm_mood','warm')}", flush=True)
     if not is_v12:
         _ensure_bakso_menu_texture()
     else:
         _ensure_v12_sign_textures()
+        _ensure_v13_uniform_textures()
     stage1_grade_hook(spec)
+    if args.auto_fresh or not args.spec:
+        record_episode_diversity(spec)
     tl = stage2_build_audio(spec)
     yt_kit = generate_youtube_kit(spec, timeline=tl)
     print(f"[AUTOPILOT YOUTUBE KIT] {yt_kit}", flush=True)

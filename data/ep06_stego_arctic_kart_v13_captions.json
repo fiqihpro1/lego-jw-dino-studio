@@ -1,0 +1,686 @@
+[
+  {
+    "text": "BELUM",
+    "f0": 0,
+    "f1": 7,
+    "is_hi": false
+  },
+  {
+    "text": "JUGA",
+    "f0": 7,
+    "f1": 12,
+    "is_hi": false
+  },
+  {
+    "text": "ABA-ABA",
+    "f0": 12,
+    "f1": 20,
+    "is_hi": false
+  },
+  {
+    "text": "HIJAU,",
+    "f0": 20,
+    "f1": 27,
+    "is_hi": false
+  },
+  {
+    "text": "BANKU",
+    "f0": 27,
+    "f1": 34,
+    "is_hi": false
+  },
+  {
+    "text": "SUDAH",
+    "f0": 34,
+    "f1": 41,
+    "is_hi": false
+  },
+  {
+    "text": "MEMBEKU!",
+    "f0": 41,
+    "f1": 50,
+    "is_hi": true
+  },
+  {
+    "text": "ANKYLO",
+    "f0": 50,
+    "f1": 58,
+    "is_hi": false
+  },
+  {
+    "text": "NGAKAK",
+    "f0": 58,
+    "f1": 66,
+    "is_hi": false
+  },
+  {
+    "text": "DI",
+    "f0": 66,
+    "f1": 70,
+    "is_hi": false
+  },
+  {
+    "text": "GARIS",
+    "f0": 70,
+    "f1": 77,
+    "is_hi": false
+  },
+  {
+    "text": "SAMPING,",
+    "f0": 77,
+    "f1": 86,
+    "is_hi": false
+  },
+  {
+    "text": "YAKIN",
+    "f0": 86,
+    "f1": 93,
+    "is_hi": false
+  },
+  {
+    "text": "MENANG",
+    "f0": 93,
+    "f1": 101,
+    "is_hi": true
+  },
+  {
+    "text": "MUDAH!",
+    "f0": 101,
+    "f1": 106,
+    "is_hi": true
+  },
+  {
+    "text": "ILMUWAN",
+    "f0": 106,
+    "f1": 115,
+    "is_hi": false
+  },
+  {
+    "text": "PASANG",
+    "f0": 115,
+    "f1": 123,
+    "is_hi": false
+  },
+  {
+    "text": "BOTOL",
+    "f0": 123,
+    "f1": 129,
+    "is_hi": false
+  },
+  {
+    "text": "TURBO",
+    "f0": 129,
+    "f1": 135,
+    "is_hi": true
+  },
+  {
+    "text": "BIRU",
+    "f0": 135,
+    "f1": 140,
+    "is_hi": true
+  },
+  {
+    "text": "DI",
+    "f0": 140,
+    "f1": 144,
+    "is_hi": false
+  },
+  {
+    "text": "MEJA",
+    "f0": 144,
+    "f1": 149,
+    "is_hi": false
+  },
+  {
+    "text": "PIT.",
+    "f0": 149,
+    "f1": 151,
+    "is_hi": false
+  },
+  {
+    "text": "AKU",
+    "f0": 151,
+    "f1": 155,
+    "is_hi": false
+  },
+  {
+    "text": "GAS",
+    "f0": 155,
+    "f1": 159,
+    "is_hi": false
+  },
+  {
+    "text": "KENCANG,",
+    "f0": 159,
+    "f1": 169,
+    "is_hi": false
+  },
+  {
+    "text": "CUMA",
+    "f0": 169,
+    "f1": 174,
+    "is_hi": false
+  },
+  {
+    "text": "ESNYA",
+    "f0": 174,
+    "f1": 181,
+    "is_hi": false
+  },
+  {
+    "text": "DOANG",
+    "f0": 181,
+    "f1": 188,
+    "is_hi": false
+  },
+  {
+    "text": "YANG",
+    "f0": 188,
+    "f1": 193,
+    "is_hi": false
+  },
+  {
+    "text": "MENCAIR!",
+    "f0": 193,
+    "f1": 203,
+    "is_hi": true
+  },
+  {
+    "text": "RAMBU",
+    "f0": 203,
+    "f1": 209,
+    "is_hi": false
+  },
+  {
+    "text": "FINISNYA",
+    "f0": 209,
+    "f1": 218,
+    "is_hi": false
+  },
+  {
+    "text": "MALAH",
+    "f0": 218,
+    "f1": 224,
+    "is_hi": false
+  },
+  {
+    "text": "MENTAL",
+    "f0": 224,
+    "f1": 231,
+    "is_hi": true
+  },
+  {
+    "text": "DITERJANG",
+    "f0": 231,
+    "f1": 241,
+    "is_hi": false
+  },
+  {
+    "text": "ANGIN",
+    "f0": 241,
+    "f1": 247,
+    "is_hi": false
+  },
+  {
+    "text": "KUTUB!",
+    "f0": 247,
+    "f1": 252,
+    "is_hi": false
+  },
+  {
+    "text": "DENGAR",
+    "f0": 252,
+    "f1": 259,
+    "is_hi": false
+  },
+  {
+    "text": "YA",
+    "f0": 259,
+    "f1": 263,
+    "is_hi": false
+  },
+  {
+    "text": "ANKYLO,",
+    "f0": 263,
+    "f1": 270,
+    "is_hi": false
+  },
+  {
+    "text": "KURA-KURA",
+    "f0": 270,
+    "f1": 279,
+    "is_hi": false
+  },
+  {
+    "text": "BAJA",
+    "f0": 279,
+    "f1": 284,
+    "is_hi": false
+  },
+  {
+    "text": "RAWAN",
+    "f0": 284,
+    "f1": 290,
+    "is_hi": true
+  },
+  {
+    "text": "SELIP!",
+    "f0": 290,
+    "f1": 294,
+    "is_hi": true
+  },
+  {
+    "text": "DIA",
+    "f0": 294,
+    "f1": 298,
+    "is_hi": false
+  },
+  {
+    "text": "NEKAT",
+    "f0": 298,
+    "f1": 304,
+    "is_hi": false
+  },
+  {
+    "text": "MENYAPU",
+    "f0": 304,
+    "f1": 313,
+    "is_hi": false
+  },
+  {
+    "text": "SALJU",
+    "f0": 313,
+    "f1": 319,
+    "is_hi": false
+  },
+  {
+    "text": "PAKAI",
+    "f0": 319,
+    "f1": 325,
+    "is_hi": false
+  },
+  {
+    "text": "GADA",
+    "f0": 325,
+    "f1": 330,
+    "is_hi": true
+  },
+  {
+    "text": "EKORNYA!",
+    "f0": 330,
+    "f1": 339,
+    "is_hi": true
+  },
+  {
+    "text": "ILMUWAN",
+    "f0": 339,
+    "f1": 347,
+    "is_hi": false
+  },
+  {
+    "text": "MENEKAN",
+    "f0": 347,
+    "f1": 355,
+    "is_hi": false
+  },
+  {
+    "text": "TUAS",
+    "f0": 355,
+    "f1": 359,
+    "is_hi": false
+  },
+  {
+    "text": "PENDORONG",
+    "f0": 359,
+    "f1": 369,
+    "is_hi": false
+  },
+  {
+    "text": "DINGIN",
+    "f0": 369,
+    "f1": 375,
+    "is_hi": false
+  },
+  {
+    "text": "MAKSIMUM.",
+    "f0": 375,
+    "f1": 383,
+    "is_hi": true
+  },
+  {
+    "text": "PELAT",
+    "f0": 383,
+    "f1": 390,
+    "is_hi": false
+  },
+  {
+    "text": "PUNGGUNGKU",
+    "f0": 390,
+    "f1": 405,
+    "is_hi": false
+  },
+  {
+    "text": "MEMBELAH",
+    "f0": 405,
+    "f1": 417,
+    "is_hi": false
+  },
+  {
+    "text": "ANGIN",
+    "f0": 417,
+    "f1": 424,
+    "is_hi": false
+  },
+  {
+    "text": "SECEPAT",
+    "f0": 424,
+    "f1": 434,
+    "is_hi": false
+  },
+  {
+    "text": "PELURU!",
+    "f0": 434,
+    "f1": 444,
+    "is_hi": true
+  },
+  {
+    "text": "LINTASAN",
+    "f0": 444,
+    "f1": 455,
+    "is_hi": false
+  },
+  {
+    "text": "MELENGKUNG",
+    "f0": 455,
+    "f1": 469,
+    "is_hi": false
+  },
+  {
+    "text": "MENEMBUS",
+    "f0": 469,
+    "f1": 480,
+    "is_hi": false
+  },
+  {
+    "text": "SELA",
+    "f0": 480,
+    "f1": 485,
+    "is_hi": false
+  },
+  {
+    "text": "GUNUNG",
+    "f0": 485,
+    "f1": 493,
+    "is_hi": true
+  },
+  {
+    "text": "ES!",
+    "f0": 493,
+    "f1": 496,
+    "is_hi": true
+  },
+  {
+    "text": "GILIRAN",
+    "f0": 496,
+    "f1": 504,
+    "is_hi": false
+  },
+  {
+    "text": "ANKYLO",
+    "f0": 504,
+    "f1": 511,
+    "is_hi": false
+  },
+  {
+    "text": "MENGEREM,",
+    "f0": 511,
+    "f1": 520,
+    "is_hi": false
+  },
+  {
+    "text": "BADANNYA",
+    "f0": 520,
+    "f1": 529,
+    "is_hi": false
+  },
+  {
+    "text": "MALAH",
+    "f0": 529,
+    "f1": 534,
+    "is_hi": false
+  },
+  {
+    "text": "MELUNCUR",
+    "f0": 534,
+    "f1": 543,
+    "is_hi": true
+  },
+  {
+    "text": "BALIK!",
+    "f0": 543,
+    "f1": 547,
+    "is_hi": false
+  },
+  {
+    "text": "ILMUWAN",
+    "f0": 547,
+    "f1": 554,
+    "is_hi": false
+  },
+  {
+    "text": "HANYA",
+    "f0": 554,
+    "f1": 559,
+    "is_hi": false
+  },
+  {
+    "text": "MELAMBAIKAN",
+    "f0": 559,
+    "f1": 570,
+    "is_hi": false
+  },
+  {
+    "text": "BENDERA",
+    "f0": 570,
+    "f1": 577,
+    "is_hi": true
+  },
+  {
+    "text": "KUNING",
+    "f0": 577,
+    "f1": 583,
+    "is_hi": false
+  },
+  {
+    "text": "BINGUNG.",
+    "f0": 583,
+    "f1": 591,
+    "is_hi": false
+  },
+  {
+    "text": "GARIS",
+    "f0": 591,
+    "f1": 597,
+    "is_hi": false
+  },
+  {
+    "text": "FINISNYA",
+    "f0": 597,
+    "f1": 607,
+    "is_hi": false
+  },
+  {
+    "text": "TERNYATA",
+    "f0": 607,
+    "f1": 617,
+    "is_hi": false
+  },
+  {
+    "text": "TEPAT",
+    "f0": 617,
+    "f1": 623,
+    "is_hi": false
+  },
+  {
+    "text": "DI",
+    "f0": 623,
+    "f1": 627,
+    "is_hi": false
+  },
+  {
+    "text": "ATAS",
+    "f0": 627,
+    "f1": 632,
+    "is_hi": false
+  },
+  {
+    "text": "BALOK",
+    "f0": 632,
+    "f1": 638,
+    "is_hi": false
+  },
+  {
+    "text": "RAPUH!",
+    "f0": 638,
+    "f1": 644,
+    "is_hi": true
+  },
+  {
+    "text": "BLESS!",
+    "f0": 644,
+    "f1": 650,
+    "is_hi": false
+  },
+  {
+    "text": "SELURUH",
+    "f0": 650,
+    "f1": 659,
+    "is_hi": false
+  },
+  {
+    "text": "LINTASAN",
+    "f0": 659,
+    "f1": 669,
+    "is_hi": false
+  },
+  {
+    "text": "BERUBAH",
+    "f0": 669,
+    "f1": 678,
+    "is_hi": false
+  },
+  {
+    "text": "JADI",
+    "f0": 678,
+    "f1": 683,
+    "is_hi": false
+  },
+  {
+    "text": "KOLAM",
+    "f0": 683,
+    "f1": 689,
+    "is_hi": false
+  },
+  {
+    "text": "BADAI",
+    "f0": 689,
+    "f1": 695,
+    "is_hi": true
+  },
+  {
+    "text": "SALJU!",
+    "f0": 695,
+    "f1": 702,
+    "is_hi": true
+  },
+  {
+    "text": "KAMI",
+    "f0": 702,
+    "f1": 707,
+    "is_hi": false
+  },
+  {
+    "text": "BERDUA",
+    "f0": 707,
+    "f1": 715,
+    "is_hi": false
+  },
+  {
+    "text": "SELUNCUR",
+    "f0": 715,
+    "f1": 726,
+    "is_hi": true
+  },
+  {
+    "text": "BEBAS",
+    "f0": 726,
+    "f1": 733,
+    "is_hi": false
+  },
+  {
+    "text": "MELEWATI",
+    "f0": 733,
+    "f1": 744,
+    "is_hi": false
+  },
+  {
+    "text": "SEMUA",
+    "f0": 744,
+    "f1": 751,
+    "is_hi": false
+  },
+  {
+    "text": "PAPAN.",
+    "f0": 751,
+    "f1": 756,
+    "is_hi": false
+  },
+  {
+    "text": "PIALANYA",
+    "f0": 756,
+    "f1": 767,
+    "is_hi": false
+  },
+  {
+    "text": "HILANG,",
+    "f0": 767,
+    "f1": 775,
+    "is_hi": false
+  },
+  {
+    "text": "TAPI",
+    "f0": 775,
+    "f1": 780,
+    "is_hi": false
+  },
+  {
+    "text": "JUARA",
+    "f0": 780,
+    "f1": 787,
+    "is_hi": false
+  },
+  {
+    "text": "SELUNCUR",
+    "f0": 787,
+    "f1": 798,
+    "is_hi": false
+  },
+  {
+    "text": "TERCEPAT",
+    "f0": 798,
+    "f1": 809,
+    "is_hi": true
+  },
+  {
+    "text": "JELAS",
+    "f0": 809,
+    "f1": 816,
+    "is_hi": false
+  },
+  {
+    "text": "AKU!",
+    "f0": 816,
+    "f1": 819,
+    "is_hi": false
+  }
+]

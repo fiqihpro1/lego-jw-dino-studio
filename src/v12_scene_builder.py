@@ -195,6 +195,15 @@ def main() -> None:
     lp, rp, sp = 0.0, 0.0, 0.0
     prev_l, prev_r, prev_s = (-1.65, -0.68), (1.72, -0.60), (0.86, 0.22)
 
+    # Gentle ambient cloud drift (when biome provides faceted sky clouds!)
+    cl_x0 = [float(cl.location.x) for cl in env.get("clouds", [])]
+    if cl_x0:
+        for f in range(0, total_frames, 4):
+            t_s = f / float(FPS)
+            for ci, cl in enumerate(env["clouds"]):
+                cl.location.x = cl_x0[ci] + 0.055 * t_s * (1.0 if ci % 2 == 0 else -0.8)
+                cl.keyframe_insert(data_path="location", frame=f)
+
     for sh in shots:
         f0, f1 = sh["start_frame"], sh["end_frame"]
         pose = sh["pose"]
@@ -254,8 +263,8 @@ def main() -> None:
                 s_xy = _lerp2((0.98, -0.10), (0.76, -0.22), su); s_walk = True
             elif pose == "side_help":
                 l_xy = _lerp2((-0.78, -0.36), (-0.64, -0.26), su)
-                r_xy = _lerp2((0.36, -0.60), (1.18, -0.36), su)
-                s_xy = _lerp2((0.76, -0.22), (0.48, -0.44), su); s_walk = True
+                r_xy = (1.28, -0.36); r_walk = False
+                s_xy = _lerp2((0.76, -0.22), (0.46, -0.46), su); s_walk = True
             elif pose == "lead_power":
                 l_xy = _lerp2((-0.64, -0.26), (-0.56, -0.22), su)
                 l_arch = -16.0 * su

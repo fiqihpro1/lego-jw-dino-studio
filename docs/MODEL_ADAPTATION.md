@@ -1,4 +1,4 @@
-# Multi-Model & Cross-Device Adaptation Guide (V12.0)
+# Multi-Model & Cross-Device Adaptation Guide (V13.0)
 
 `lego-jw-dino-studio` adapts cleanly to **any device/GPU/OS** and **any AI agent or model family**, including future/custom model names.
 

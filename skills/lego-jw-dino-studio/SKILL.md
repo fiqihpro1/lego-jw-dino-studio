@@ -1,11 +1,11 @@
 ---
 name: lego-jw-dino-studio
-description: Build viral zero-slop 9:16 V12 LEGO Jurassic World-style 3D Dinosaur Shorts with automatic diversity rotation (6 dinosaurs, 5 side characters, 6 environments, 6 prop themes), full YouTube packaging kit, RicksClips-grade continuous structured cameras, curved-spine free locomotion, adaptive cross-device Blender Cycles rendering, and multi-model compatibility (Antigravity, Claude, GPT/Codex, Muse, Cursor, Gemini CLI, Helium, Neon, Carbon, Argon, Sonnet 5.6, Opus 5.6, Fable 5.2, Astra 6.3, local LLMs).
+description: Build viral zero-slop 9:16 V13 LEGO Jurassic World-style 3D Dinosaur Shorts with 5 distinct creative story archetypes/voice personas/BGM moods, zero-plain-surface procedural shaders & UV-printed uniforms, automatic diversity rotation (6 dinosaurs, 5 side characters, 6 environments, 6 prop themes), full YouTube packaging kit, RicksClips-grade continuous structured cameras, curved-spine free locomotion, adaptive cross-device Blender Cycles rendering, and multi-model compatibility (Antigravity, Claude, GPT/Codex, Muse, Cursor, Gemini CLI, Helium, Neon, Carbon, Argon, Sonnet 5.6, Opus 5.6, Fable 5.2, Astra 6.3, local LLMs).
 ---
 
-# LEGO JW Dino Studio V12.0 — Universal Viral Autopilot Skill
+# LEGO JW Dino Studio V13.0 — Universal Viral Autopilot Skill
 
-Use this skill whenever the user wants to create, research, script, modify, debug, or render a **LEGO Jurassic World-style 3D Dinosaur YouTube Short** (`dino v12`, `dino fresh`, `bikin dino lego`, `lego jurassic short`, `dino autopilot`).
+Use this skill whenever the user wants to create, research, script, modify, debug, or render a **LEGO Jurassic World-style 3D Dinosaur YouTube Short** (`dino v13`, `dino v12`, `dino fresh`, `bikin dino lego`, `lego jurassic short`, `dino autopilot`).
 
 ## 1. Adapt to Device & AI Model First
 
@@ -32,13 +32,17 @@ Optional viral research query:
 python tools/youtube_viral_studio.py --scout "lego jurassic world funny short"
 ```
 
-## 3. Non-Negotiable V12 Quality Gates
+## 3. Non-Negotiable V13 Quality Gates
+
+0. **Zero-Plain-Surface World, Dino & Character Detail (`src/v13_detail_materials.py`, `textures_v13/`)**:
+   - Procedural Voronoi dino micro-scales + wave stripes + AO crevices + armor plates, UV-printed minifig uniforms (`textures_v13/uniform_<role>.png`), displaced ground + stratified rocks/boulders (90+ scattered 3D rocks), 360° mountain rings + faceted clouds/embers/aurora, multi-tier trees/arches/containers/brick ovens.
 
 1. **Zero-Repeat Cast / World Diversity (`plans/diversity_registry.json`)**:
    - Rotate across **6 dinosaurs** (`rexy`, `blue`, `trike`, `spino`, `stego`, `ankylo`), **5 side characters** (`chef`, `ranger`, `scientist`, `mechanic`, `explorer`), **6 environments** (`jungle_gate`, `volcano_lava`, `arctic_glacier`, `desert_canyon`, `harbor_dock`, `dino_lab`), and **6 prop themes** (`bakso_cart`, `pizza_stand`, `fossil_dig`, `racing_kart`, `meteor_crate`, `ice_cream_truck`).
    - NEVER reuse the same lead dino, side character, environment, or prop station back-to-back!
-2. **Strong Zero-Slop Storytelling + 3-Second Opening Wall (`tools/youtube_viral_studio.py` & `tools/grade_opening_3s.py`)**:
-   - Must pass `audit_anti_slop()` (zero AI clichés, zero em-dashes, zero textbook openers, zero wrap-up morals, sentences `<= 16` words) AND `ABOVE_THE_WALL` (`>= 73.4%` empirical benchmark — mid-action Frame 0, close face, doubter/laughter in `0–3s`, sharp twist/loop in final 2–3s!).
+2. **Creative Non-Template Storytelling + 3-Second Opening Wall (`tools/youtube_viral_studio.py` & `tools/grade_opening_3s.py`)**:
+   - Rotate distinct `story_archetype` (`cooking_show_disaster`, `sports_commentary_race`, `noir_mystery_heist`, `rescue_domino_comedy`, `spy_button_sitcom`), `voice_persona`, `voice_style_prompt`, `tts_rate`, `bgm_mood`, and beat counts (`15–17`).
+   - Must pass `audit_story_freshness()`, `audit_anti_slop()` (zero AI clichés, zero em-dashes, zero recycled template phrases, zero textbook openers, zero wrap-up morals, sentences `<= 16` words) AND `ABOVE_THE_WALL` (`>= 73.4%` empirical benchmark — mid-action Frame 0, close face, doubter/laughter in `0–3s`, sharp twist/loop in final 2–3s!).
 3. **Complete YouTube Packaging Kit (`out/<slug>_youtube_kit/`)**:
    - Always emit `script.md`, `title_options.json` (`<= 45` chars, zero thumbnail word duplication), `description.txt` (`>= 3` chapters starting at `00:00`), `tags.txt`, `pinned_comment.txt`, `thumbnail_brief.json`, and `retention_checklist.md`.
 4. **RicksClips Structured Continuous Cameras (`src/camera_choreo_v12.py`)**:

@@ -125,7 +125,7 @@ def main() -> None:
         if bad:
             raise SystemExit(f"Unknown target(s): {bad}. Valid: {', '.join(tmap.keys())}")
 
-    print(f"=== LEGO JW Dino Studio V12.0 Installer | targets={chosen} | dry_run={args.dry_run} ===")
+    print(f"=== LEGO JW Dino Studio V13.0 Installer | targets={chosen} | dry_run={args.dry_run} ===")
     for name in chosen:
         print(f"[{name}]")
         for kind, src, dst in tmap[name]:

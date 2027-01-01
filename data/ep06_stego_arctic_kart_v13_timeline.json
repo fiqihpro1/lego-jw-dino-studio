@@ -1,0 +1,258 @@
+{
+  "slug": "ep06_stego_arctic_kart_v13",
+  "fps": 24,
+  "total_frames": 819,
+  "total_duration_s": 34.125,
+  "engine_used": "gemini_gemini-2.5-flash-preview-tts_charon",
+  "speech_coverage_ratio": 0.8886,
+  "max_internal_gap_s": 0.18,
+  "shots": [
+    {
+      "shot_id": "S01_FalseStart",
+      "text": "Belum juga aba-aba hijau, banku sudah membeku!",
+      "preset": "hook_wide",
+      "pose": "hook_slam",
+      "sfx": "boom",
+      "hi": [
+        "MEMBEKU!"
+      ],
+      "start_frame": 0,
+      "end_frame": 50,
+      "start_s": 0.0,
+      "end_s": 2.0833,
+      "duration_s": 2.0833
+    },
+    {
+      "shot_id": "S02_AnkyloSmirk",
+      "text": "Ankylo ngakak di garis samping, yakin menang mudah!",
+      "preset": "rival_mcu",
+      "pose": "rival_laugh",
+      "sfx": "pop",
+      "hi": [
+        "MENANG",
+        "MUDAH!"
+      ],
+      "start_frame": 50,
+      "end_frame": 106,
+      "start_s": 2.0833,
+      "end_s": 4.4167,
+      "duration_s": 2.3333
+    },
+    {
+      "shot_id": "S03_NitroGear",
+      "text": "Ilmuwan pasang botol turbo biru di meja pit.",
+      "preset": "prop_ecu",
+      "pose": "prop_show",
+      "sfx": "ding",
+      "hi": [
+        "TURBO",
+        "BIRU!"
+      ],
+      "start_frame": 106,
+      "end_frame": 151,
+      "start_s": 4.4167,
+      "end_s": 6.2917,
+      "duration_s": 1.875
+    },
+    {
+      "shot_id": "S04_WheelSpin",
+      "text": "Aku gas kencang, cuma esnya doang yang mencair!",
+      "preset": "lead_cu",
+      "pose": "lead_panic",
+      "sfx": "boing",
+      "hi": [
+        "MENCAIR!"
+      ],
+      "start_frame": 151,
+      "end_frame": 203,
+      "start_s": 6.2917,
+      "end_s": 8.4583,
+      "duration_s": 2.1667
+    },
+    {
+      "shot_id": "S05_SignLaunch",
+      "text": "Rambu finisnya malah mental diterjang angin kutub!",
+      "preset": "mid_action",
+      "pose": "prop_launch",
+      "sfx": "slide",
+      "hi": [
+        "MENTAL!"
+      ],
+      "start_frame": 203,
+      "end_frame": 252,
+      "start_s": 8.4583,
+      "end_s": 10.5,
+      "duration_s": 2.0417
+    },
+    {
+      "shot_id": "S06_PitCall",
+      "text": "Dengar ya Ankylo, kura-kura baja rawan selip!",
+      "preset": "ots_showdown",
+      "pose": "lead_taunt",
+      "sfx": "click",
+      "hi": [
+        "RAWAN",
+        "SELIP!"
+      ],
+      "start_frame": 252,
+      "end_frame": 294,
+      "start_s": 10.5,
+      "end_s": 12.25,
+      "duration_s": 1.75
+    },
+    {
+      "shot_id": "S07_ClubDrift",
+      "text": "Dia nekat menyapu salju pakai gada ekornya!",
+      "preset": "low_hero",
+      "pose": "rival_charge",
+      "sfx": "stomp",
+      "hi": [
+        "GADA",
+        "EKORNYA!"
+      ],
+      "start_frame": 294,
+      "end_frame": 339,
+      "start_s": 12.25,
+      "end_s": 14.125,
+      "duration_s": 1.875
+    },
+    {
+      "shot_id": "S08_SciBoost",
+      "text": "Ilmuwan menekan tuas pendorong dingin maksimum.",
+      "preset": "side_mcu",
+      "pose": "side_help",
+      "sfx": "whoosh",
+      "hi": [
+        "MAKSIMUM."
+      ],
+      "start_frame": 339,
+      "end_frame": 383,
+      "start_s": 14.125,
+      "end_s": 15.9583,
+      "duration_s": 1.8333
+    },
+    {
+      "shot_id": "S09_PlateCut",
+      "text": "Pelat punggungku membelah angin secepat peluru!",
+      "preset": "hero_push",
+      "pose": "lead_power",
+      "sfx": "mecha",
+      "hi": [
+        "PELURU!"
+      ],
+      "start_frame": 383,
+      "end_frame": 444,
+      "start_s": 15.9583,
+      "end_s": 18.5,
+      "duration_s": 2.5417
+    },
+    {
+      "shot_id": "S10_IceJump",
+      "text": "Lintasan melengkung menembus sela gunung es!",
+      "preset": "bird_high",
+      "pose": "prop_lift",
+      "sfx": "whoosh",
+      "hi": [
+        "GUNUNG",
+        "ES!"
+      ],
+      "start_frame": 444,
+      "end_frame": 496,
+      "start_s": 18.5,
+      "end_s": 20.6667,
+      "duration_s": 2.1667
+    },
+    {
+      "shot_id": "S11_RivalSlip",
+      "text": "Giliran Ankylo mengerem, badannya malah meluncur balik!",
+      "preset": "rival_shock_cu",
+      "pose": "rival_shock",
+      "sfx": "pop",
+      "hi": [
+        "MELUNCUR!"
+      ],
+      "start_frame": 496,
+      "end_frame": 547,
+      "start_s": 20.6667,
+      "end_s": 22.7917,
+      "duration_s": 2.125
+    },
+    {
+      "shot_id": "S12_SciWave",
+      "text": "Ilmuwan hanya melambaikan bendera kuning bingung.",
+      "preset": "side_react",
+      "pose": "side_smirk",
+      "sfx": "ding",
+      "hi": [
+        "BENDERA."
+      ],
+      "start_frame": 547,
+      "end_frame": 591,
+      "start_s": 22.7917,
+      "end_s": 24.625,
+      "duration_s": 1.8333
+    },
+    {
+      "shot_id": "S13_FinishPop",
+      "text": "Garis finisnya ternyata tepat di atas balok rapuh!",
+      "preset": "prop_ecu_tight",
+      "pose": "magma_pop",
+      "sfx": "vine_boom",
+      "hi": [
+        "RAPUH!"
+      ],
+      "start_frame": 591,
+      "end_frame": 644,
+      "start_s": 24.625,
+      "end_s": 26.8333,
+      "duration_s": 2.2083
+    },
+    {
+      "shot_id": "S14_SnowSplash",
+      "text": "BLESS! Seluruh lintasan berubah jadi kolam badai salju!",
+      "preset": "action_wide",
+      "pose": "lava_blast",
+      "sfx": "fire",
+      "hi": [
+        "BADAI",
+        "SALJU!"
+      ],
+      "start_frame": 644,
+      "end_frame": 702,
+      "start_s": 26.8333,
+      "end_s": 29.25,
+      "duration_s": 2.4167
+    },
+    {
+      "shot_id": "S15_ChaseLine",
+      "text": "Kami berdua seluncur bebas melewati semua papan.",
+      "preset": "chase_track",
+      "pose": "rival_flee",
+      "sfx": "boom",
+      "hi": [
+        "SELUNCUR!"
+      ],
+      "start_frame": 702,
+      "end_frame": 756,
+      "start_s": 29.25,
+      "end_s": 31.5,
+      "duration_s": 2.25
+    },
+    {
+      "shot_id": "S16_TrophyJoke",
+      "text": "Pialanya hilang, tapi juara seluncur tercepat jelas aku!",
+      "preset": "dutch_finale",
+      "pose": "finale_ask",
+      "sfx": "pop",
+      "hi": [
+        "TERCEPAT!"
+      ],
+      "start_frame": 756,
+      "end_frame": 819,
+      "start_s": 31.5,
+      "end_s": 34.125,
+      "duration_s": 2.625
+    }
+  ],
+  "audio_wav": "C:\\Users\\WINDOWS 11\\Downloads\\Praktikum Database\\lego-roblox-dino-short\\audio\\ep06_stego_arctic_kart_v13_master.wav"
+}

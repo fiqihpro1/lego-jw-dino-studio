@@ -19,9 +19,12 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.camera_choreo_v12 import audit_camera_sequence, keep_actor_clear_of_macro_cone
+from tools.grade_opening_3s import grade_opening_and_script
 from tools.model_profile import resolve_model_profile
 from tools.youtube_viral_studio import (
+    SEED_CONCEPTS,
     audit_anti_slop,
+    audit_story_freshness,
     build_story_spec,
     generate_youtube_kit,
     load_diversity_registry,
@@ -91,7 +94,31 @@ def main() -> None:
         got = resolve_model_profile(m)
         assert got["tier"] == tier, f"{m}: expected {tier}, got {got['tier']}"
     print(f"[PASS] Model profile resolver verified across {len(expectations)} model/agent aliases!")
-    print("ALL V12 STUDIO TESTS PASSED!")
+
+    # 6. V13 Creative Storytelling & Zero-Plain-Template Freshness Check
+    archs = {c["story_archetype"] for c in SEED_CONCEPTS}
+    personas = {c["voice_persona"] for c in SEED_CONCEPTS}
+    moods = {c["bgm_mood"] for c in SEED_CONCEPTS}
+    beat_counts = {len(c["beats_template"]) for c in SEED_CONCEPTS}
+    assert len(archs) == len(SEED_CONCEPTS), f"Duplicate story_archetype: {archs}"
+    assert len(personas) == len(SEED_CONCEPTS), f"Duplicate voice_persona: {personas}"
+    assert len(moods) == len(SEED_CONCEPTS), f"Duplicate bgm_mood: {moods}"
+    assert len(beat_counts) >= 3, f"Beat counts look too uniform: {beat_counts}"
+    for c in SEED_CONCEPTS:
+        sp = build_story_spec({**c, "slug": f"test_{c['slug_base']}"})
+        sl = audit_anti_slop(" ".join(b["text"] for b in sp["beats"]), sp["opening_line"])
+        assert sl["pass"], f"{c['slug_base']} failed anti-slop: {sl['issues']}"
+        fr = audit_story_freshness(sp, history=[])
+        assert fr["pass"], f"{c['slug_base']} failed freshness: {fr['issues']}"
+        cm = audit_camera_sequence([b["preset"] for b in sp["beats"]], n_frames_per_shot=30, table_top_z=0.72)
+        assert cm["pass"], f"{c['slug_base']} failed camera audit: {cm}"
+        hk = grade_opening_and_script(sp["opening_line"], sp["frame0_desc"], " ".join(b["text"] for b in sp["beats"]), recent_devices=[])
+        assert hk["verdict"] == "ABOVE_THE_WALL", f"{c['slug_base']} failed 3s wall: {hk}"
+    cliche_spec = {**spec1, "beats": [{"text": "Tiga, dua, satu! Aturannya simpel banget."}]}
+    cliche_chk = audit_story_freshness(cliche_spec, history=[{"story_archetype": spec1["story_archetype"], "bgm_mood": spec1["bgm_mood"]}])
+    assert not cliche_chk["pass"] and len(cliche_chk["issues"]) >= 2, f"Freshness check missed template repeats: {cliche_chk}"
+    print(f"[PASS] V13 creative freshness verified across {len(SEED_CONCEPTS)} distinct archetypes (beats={sorted(beat_counts)})!")
+    print("ALL V13 STUDIO TESTS PASSED!")
 
 
 if __name__ == "__main__":

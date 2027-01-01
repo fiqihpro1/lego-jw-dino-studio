@@ -1,4 +1,4 @@
-# GEMINI.md — LEGO JW Dino Studio V12.0
+# GEMINI.md — LEGO JW Dino Studio V13.0
 
 @AGENTS.md
 

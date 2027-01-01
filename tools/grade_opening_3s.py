@@ -51,7 +51,7 @@ EMPIRICAL_BENCHMARKS: list[dict[str, Any]] = [
 
 DOUBTER_PATTERNS = re.compile(
     r"\b(laugh|laughed|laughs|smirk|smirked|mock|mocked|mocking|scoff|jeer|sneer|doubted|doubt|bet|wager|"
-    r"ketawa|tertawa|menertawakan|ngejek|mengejek|nyinyir|meremehkan|senyum\s*sinis|taruhan|tantang|menantang|"
+    r"ketawa|tertawa|menertawakan|ngakak|ngetawain|ngejek|mengejek|ledek|meledek|cibir|mencibir|nyinyir|meremehkan|senyum\s*sinis|taruhan|tantang|menantang|"
     r"bosnya|inspektur|rival|polisi|pejabat|raja|kaisar|sheriff|officer|boss|crowd|kerumunan|sombong|konyol|gila)\b",
     re.IGNORECASE,
 )

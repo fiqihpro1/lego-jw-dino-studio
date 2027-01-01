@@ -1,19 +1,12 @@
-"""V12 YouTube Viral Research, Zero-Slop Script Engine, Diversity Picker & Complete Packaging Kit (`tools/youtube_viral_studio.py`).
+"""V13 Creative Viral YouTube Storytelling Engine, Anti-Slop/Anti-Template Checker & Full Packaging Kit.
 
-Guarantees EVERY episode is:
-  1. FRESH & NON-REPEATED (`plans/diversity_registry.json`): rotates Lead Dino, Rival Dino,
-     Side Character, Environment, Prop Theme, and Opening Device so back-to-back videos NEVER reuse the same cast/world!
-  2. VIRAL-RESEARCHED & ZERO-SLOP: optional live YouTube viral topic scan via `yt-dlp` (gracefully falls back
-     to curated conflict-driven seed bank when offline!), plus strict Anti-Slop Linter (bans AI buzzwords,
-     em-dashes, textbook openers, wrap-up morals, and sentences > 16 words!).
-  3. COMPLETE YOUTUBE PACKAGING (`out/<slug>_youtube_kit/`):
-     - `script.md` (retention-beat annotated spoken script)
-     - `title_options.json` (linted <= 45 chars, zero thumb duplication!)
-     - `description.txt` (SEO query-first + >=3 YouTube chapters starting at 00:00)
-     - `tags.txt`
-     - `pinned_comment.txt`
-     - `thumbnail_brief.json`
-     - `retention_checklist.md`
+Every single episode now differs in **STORY ARCHETYPE, VOICE PERSONA, PACING, BGM MOOD, BEAT COUNT,
+OPENING DEVICE, TWIST STRUCTURE, AND ENDING PUNCHLINE** — NOT just reskinned props/colors!
+  - `spino_volcano_pizza`   : Cooking-Show Disaster Mockumentary (17 beats, smug_chef_panic, playful_cooking)
+  - `stego_arctic_kart`     : Underground Sports-Commentator Race (16 beats, hype_announcer, arcade_race)
+  - `trike_desert_fossil`   : Noir Detective Mystery Heist (16 beats, deadpan_detective, noir_mystery)
+  - `ankylo_harbor_icecream`: Domino Rescue Action Comedy (17 beats, frantic_courier, action_comedy)
+  - `blue_lab_meteor`       : Forbidden-Button Spy Sitcom (15 beats, sneaky_spy, spy_stealth)
 """
 from __future__ import annotations
 
@@ -40,13 +33,6 @@ DINOSAURS = ("rexy", "blue", "trike", "spino", "stego", "ankylo")
 SIDE_CHARS = ("chef", "ranger", "scientist", "mechanic", "explorer")
 ENVIRONMENTS = ("jungle_gate", "volcano_lava", "arctic_glacier", "desert_canyon", "harbor_dock", "dino_lab")
 PROP_THEMES = ("bakso_cart", "pizza_stand", "fossil_dig", "racing_kart", "meteor_crate", "ice_cream_truck")
-OPENING_DEVICES = (
-    "immediate_mockery_conflict",
-    "high_stakes_bet",
-    "absurd_volunteer_stakes",
-    "rule_break_dare",
-    "equipment_sabotage_twist",
-)
 
 DINO_LABELS = {
     "rexy": "Rexy (T-Rex)",
@@ -54,7 +40,7 @@ DINO_LABELS = {
     "trike": "Trike (Triceratops)",
     "spino": "Spino (Spinosaurus)",
     "stego": "Stego (Stegosaurus)",
-    "ankylo": "Ankylo (Bukit-Titan)",
+    "ankylo": "Ankylo (Ankylosaurus)",
 }
 ENV_LABELS = {
     "jungle_gate": "Gerbang Hutan Isla Nublar",
@@ -65,7 +51,6 @@ ENV_LABELS = {
     "dino_lab": "Laboratorium Kaca Dino",
 }
 
-# Strict Anti-Slop patterns (Indonesian + English AI cliché killers!)
 SLOP_PHRASES_RE = re.compile(
     r"(—|--|\b("
     r"bone[\s-]?chilling|haunting|delves?|testament|tapestry|game[\s-]?changer|unbelievable|mind[\s-]?blowing|"
@@ -77,186 +62,200 @@ SLOP_PHRASES_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Fresh high-conflict Kid-POV Comedy Story Bank (used offline or when no --url/--topic passed!)
+# Recycled template catchphrases banned from repeating across episodes!
+TEMPLATE_CLICHES = ("aturannya simpel", "aturannya jelas", "tiga, dua, satu", "bang, yang nggak", "cuma sejengkal")
+
+# 5 GENUINELY DIFFERENT CREATIVE STORY ARCHETYPES (unique beat count, tone, voice, twist, ending!)
 SEED_CONCEPTS: list[dict[str, Any]] = [
     {
         "slug_base": "spino_volcano_pizza",
-        "title": "Spino Panggang Pizza di Lava!",
-        "thumb_text": "PIZZA LAVA?!",
+        "story_archetype": "cooking_show_disaster",
+        "voice_persona": "smug_chef_panic",
+        "voice_style_prompt": "Bacakan dengan gaya pembawa acara masak sok keren tapi cepat berubah panik lucu, penuh ekspresi, tempo cepat dan tanpa jeda diam panjang:",
+        "tts_rate": "+10%",
+        "bgm_mood": "playful_cooking",
+        "title": "Spino Sok Chef di Kawah Lava!",
+        "thumb_text": "GOSONG TOTAL!",
         "lead_dino": "spino",
         "rival_dino": "trike",
         "side_char": "mechanic",
         "environment": "volcano_lava",
         "prop_theme": "pizza_stand",
         "opening_device": "high_stakes_bet",
-        "topic_keywords": ["spino", "pizza", "lava", "gunung", "berapi", "trike", "mechanic"],
-        "pinned_comment": "Kalau kamu jadi aku, berani makan pizza panggang lava atau lari duluan?",
-        "opening_line": "Aku taruhan nekat panggang pizza di pinggir lava, tapi Trike malah ngakak menertawakan layar punggungku kepanasan!",
-        "frame0_desc": "Close-up of Spinosaurus leaning over a sizzling volcanic pizza oven while Triceratops smirks laughing across molten lava cracks",
+        "topic_keywords": ["spino", "pizza", "lava", "chef", "kawah", "trike", "mechanic"],
+        "pinned_comment": "Rating pizza panggang magma ini berapa dari satu sampai sepuluh?",
+        "opening_line": "Aku lempar pizza ke bibir lava sambil taruhan, sampai Trike ketawa menunggu loyangku terbakar!",
+        "frame0_desc": "Close-up of smug Spinosaurus flipping glowing lava pizza while Triceratops smirks laughing over crackling basalt rocks",
         "beats_template": [
-            ("S01_HookBet", "Aku taruhan nekat panggang pizza di pinggir lava!", ["TARUHAN", "LAVA!"], "hook_wide", "hook_slam", "boom"),
-            ("S02_TrikeMock", "Tapi Trike ngakak mengejek layar punggungku berasap!", ["NGAKAK", "BERASAP!"], "rival_mcu", "rival_laugh", "pop"),
-            ("S03_RuleOven", "Aturannya jelas: pizza matang pas sepuluh detik!", ["SEPULUH", "DETIK!"], "prop_ecu", "prop_show", "ding"),
-            ("S04_TooHot", "Baru tiga detik, papan mejaku malah ikut meleleh!", ["MELELEH!"], "lead_cu", "lead_panic", "boing"),
-            ("S05_SliceFly", "Satu potongan pizza malah terbang ke kawah!", ["TERBANG", "KAWAH!"], "mid_action", "prop_launch", "slide"),
-            ("S06_Challenge", "Aku bilang, bro, tandukmu aja nggak kuat panas!", ["BRO,", "TANDUKMU"], "ots_showdown", "lead_taunt", "click"),
-            ("S07_TrikeCharge", "Eh, Trike malah seruduk tuas oven sampai full!", ["SERUDUK", "FULL!"], "low_hero", "rival_charge", "stomp"),
-            ("S08_MechanicPlan", "Mekanik langsung lempar kipas turbo baja!", ["KIPAS", "TURBO!"], "side_mcu", "side_help", "whoosh"),
-            ("S09_TurboGear", "Baling-baling raksasa nyala sekuat jet!", ["RAKSASA", "JET!"], "hero_push", "lead_power", "mecha"),
-            ("S10_CrustSpin", "Pizza raksasa berputar naik ke langit!", ["BERPUTAR", "LANGIT!"], "bird_high", "prop_lift", "whoosh"),
-            ("S11_TrikeShock", "Trike langsung mengerem sambil melongo!", ["MELONGO!"], "rival_shock_cu", "rival_shock", "pop"),
-            ("S12_CheeseTrap", "Keju lelehnya justru mendarat lurus ke bawah.", ["KEJU", "LELEH"], "side_react", "side_smirk", "ding"),
-            ("S13_LavaBurst", "Tiga, dua, satu, kawahnya meletus!", ["MELETUS!"], "prop_ecu_tight", "magma_pop", "vine_boom"),
-            ("S14_SnapCatch", "Hap! Pizza mendarat tepat di atas tanduk Trike!", ["HAP!", "TANDUK"], "lead_snap_cu", "catch_snap", "pop"),
-            ("S15_Sizzle", "Topingnya langsung matang kriuk berbunyi!", ["KRIUK"], "rival_cu_tight", "steam_build", "steam"),
-            ("S16_BlastRun", "BLAAAR! Bola keju panas meledak ke udara!", ["BLAAAR!", "KEJU"], "action_wide", "lava_blast", "fire"),
-            ("S17_TrikeFlee", "Trike kabur muter pulau dikejar bau keju!", ["KABUR", "MUTER"], "chase_track", "rival_flee", "boom"),
-            ("S18_PullReveal", "Mekanik buka tutup kotak rahasia di belakang,", ["RAHASIA"], "wide_pull", "world_reveal", "rumble"),
-            ("S19_LoopPunch", "Bang, ongkos ovennya bayar pakai lava?", ["BAYAR", "LAVA?"], "dutch_finale", "finale_ask", "pop"),
+            ("S01_HookArrogant", "Aku sesumbar buka restoran bintang lima di pinggir lava!", ["BINTANG", "LIMA"], "hook_wide", "hook_slam", "boom"),
+            ("S02_TrikeJeer", "Trike langsung ngakak taruhan loyangku gosong duluan.", ["NGAKAK", "GOSONG"], "rival_mcu", "rival_laugh", "pop"),
+            ("S03_CrustFlex", "Suhu kawahnya mantap, cocok buat pinggiran krispi!", ["KRISPI!"], "prop_ecu", "prop_show", "ding"),
+            ("S04_SizzleFail", "Baru dilempar sekali, spatula bajaku bengkok parah!", ["BENGKOK!"], "lead_cu", "lead_panic", "boing"),
+            ("S05_DoughFlight", "Adonannya kabur nempel di tiang papan nama!", ["KABUR!"], "mid_action", "prop_launch", "slide"),
+            ("S06_RoastBack", "Tenang Trike, ini teknik rahasia dari Italia!", ["RAHASIA", "ITALIA!"], "ots_showdown", "lead_taunt", "click"),
+            ("S07_TrikeSabotage", "Dia iseng geser saluran magma jadi mode penuh!", ["MODE", "PENUH!"], "low_hero", "rival_charge", "stomp"),
+            ("S08_MechSave", "Mekanik melempar kipas pendingin dari samping meja.", ["PENDINGIN"], "side_mcu", "side_help", "whoosh"),
+            ("S09_SpinOven", "Aku putar cepat pakai tenaga layar punggungku!", ["LAYAR", "PUNGGUNG!"], "hero_push", "lead_power", "mecha"),
+            ("S10_AirBake", "Pizzanya melayang berputar di atas retakan bara!", ["MELAYANG!"], "bird_high", "prop_lift", "whoosh"),
+            ("S11_JudgeFreeze", "Mulut Trike berhenti ketawa, matanya ikut muter.", ["BERHENTI!"], "rival_shock_cu", "rival_shock", "pop"),
+            ("S12_MechTaste", "Mekanik mencium aromanya sambil angkat jempol.", ["JEMPOL."], "side_react", "side_smirk", "ding"),
+            ("S13_CheeseCrackle", "Keju mozarela meleleh sampai meletup emas!", ["MELETUP", "EMAS!"], "prop_ecu_tight", "magma_pop", "vine_boom"),
+            ("S14_SliceCatch", "Wup! Satu potong mendarat pas di ujung tanduknya!", ["TANDUKNYA!"], "lead_snap_cu", "catch_snap", "pop"),
+            ("S15_VolcanoPop", "Dinding lava menyemburkan percikan oranye tinggi!", ["PERCIKAN!"], "action_wide", "lava_blast", "fire"),
+            ("S16_TrikeOrder", "Trike lari ngejar sambil teriak minta nambah.", ["NAMBAH."], "chase_track", "rival_flee", "boom"),
+            ("S17_TwistPay", "Harga dua potong? Tolong angkut ember magma ini!", ["EMBER", "MAGMA!"], "dutch_finale", "finale_ask", "pop"),
         ],
     },
     {
         "slug_base": "stego_arctic_kart",
-        "title": "Stego Balapan Kart di Es Licin!",
-        "thumb_text": "REM BLONG?!",
+        "story_archetype": "sports_commentary_race",
+        "voice_persona": "hype_announcer",
+        "voice_style_prompt": "Bacakan cepat penuh semangat seperti komentator balapan seru dan heboh, ritme naik-turun hidup, tanpa jeda diam panjang:",
+        "tts_rate": "+14%",
+        "bgm_mood": "arcade_race",
+        "title": "Stego Balapan Liar di Gletser!",
+        "thumb_text": "LICIN PARAH!",
         "lead_dino": "stego",
         "rival_dino": "ankylo",
         "side_char": "scientist",
         "environment": "arctic_glacier",
         "prop_theme": "racing_kart",
         "opening_device": "rule_break_dare",
-        "topic_keywords": ["stego", "balapan", "kart", "es", "licin", "ankylo", "scientist"],
-        "pinned_comment": "Tim Stego pelat baja atau tim Ankylo pentungan es?",
-        "opening_line": "Aku nekat tancap gas kart di es licin, tapi Ankylo malah ngakak menertawakan ekorku muter kayak gasing!",
-        "frame0_desc": "Close-up of Stegosaurus gripping a sliding racing kart on bright glacier ice while Ankylosaurus smirks laughing beside him",
+        "topic_keywords": ["stego", "balapan", "gletser", "es", "ankylo", "scientist", "kart"],
+        "pinned_comment": "Siapa juara sejati: Stego pemakai jalur es atau Ankylo si drift berat?",
+        "opening_line": "Aku tabrak palang es demi balapan, sementara Ankylo ketawa mengejek banku yang pecah membeku!",
+        "frame0_desc": "Close-up of Stegosaurus straining against frozen racing tires on bright glacier ice while Ankylosaurus smirks laughing beside him",
         "beats_template": [
-            ("S01_HookSlide", "Aku nekat tancap gas kart di es licin!", ["TANCAP", "LICIN!"], "hook_wide", "hook_slam", "boom"),
-            ("S02_AnkyloMock", "Tapi Ankylo ngakak mengejek ekorku berputar!", ["NGAKAK", "BERPUTAR!"], "rival_mcu", "rival_laugh", "pop"),
-            ("S03_IceRule", "Aturannya simpel: lewati gerbang tanpa nabrak!", ["TANPA", "NABRAK!"], "prop_ecu", "prop_show", "ding"),
-            ("S04_NoGrip", "Baru belok dikit, ban belakangku selip parah!", ["SELIP", "PARAH!"], "lead_cu", "lead_panic", "boing"),
-            ("S05_ConeFly", "Kerucut saljunya malah mental ke awan!", ["MENTAL", "AWAN!"], "mid_action", "prop_launch", "slide"),
-            ("S06_Taunt", "Aku bilang, bro, beratmu pasti bikin macet!", ["BRO,", "MACET!"], "ots_showdown", "lead_taunt", "click"),
-            ("S07_AnkyloDrift", "Eh, dia malah nge-drift pakai bola ekor!", ["NGE-DRIFT", "EKOR!"], "low_hero", "rival_charge", "stomp"),
-            ("S08_SciButton", "Ilmuwan langsung tekan tombol pendorong biru!", ["TOMBOL", "BIRU!"], "side_mcu", "side_help", "whoosh"),
-            ("S09_IceBoost", "Roda berduri baja keluar secepat kilat!", ["BERDURI", "KILAT!"], "hero_push", "lead_power", "mecha"),
-            ("S10_RampJump", "Kartku melesat tinggi melewati balok es!", ["MELESAT", "TINGGI!"], "bird_high", "prop_lift", "whoosh"),
-            ("S11_AnkyloShock", "Ankylo langsung kaget sampai terpeleset!", ["TERPELESET!"], "rival_shock_cu", "rival_shock", "pop"),
-            ("S12_BrakeGone", "Ilmuwan cuma meringis pegang pedal rem.", ["PEDAL", "REM."], "side_react", "side_smirk", "ding"),
-            ("S13_ZeroBrake", "Remnya copot di jalur menurun!", ["COPOT!"], "prop_ecu_tight", "magma_pop", "vine_boom"),
-            ("S14_BoostSnap", "Wuuush! Kecepatan naik dua kali lipat!", ["WUUUSH!", "LIPAT!"], "lead_snap_cu", "catch_snap", "pop"),
-            ("S15_Countdown", "Tiga, dua, satu, belok tajam!", ["TAJAM!"], "rival_cu_tight", "steam_build", "steam"),
-            ("S16_SnowBoom", "BLAAAR! Tembok salju hancur berkeping!", ["BLAAAR!", "HANCUR!"], "action_wide", "lava_blast", "fire"),
-            ("S17_AnkyloFlee", "Ankylo lari ngebut dikejar bola salju!", ["NGEBUT", "SALJU!"], "chase_track", "rival_flee", "boom"),
-            ("S18_GlacierPull", "Ternyata garis finisnya di tepi jurang es,", ["JURANG", "ES,"], "wide_pull", "world_reveal", "rumble"),
-            ("S19_LoopPunch", "Bang, remnya ada di paket mana?", ["REMNYA", "MANA?"], "dutch_finale", "finale_ask", "pop"),
+            ("S01_FalseStart", "Belum juga aba-aba hijau, banku sudah membeku!", ["MEMBEKU!"], "hook_wide", "hook_slam", "boom"),
+            ("S02_AnkyloSmirk", "Ankylo ngakak di garis samping, yakin menang mudah!", ["MENANG", "MUDAH!"], "rival_mcu", "rival_laugh", "pop"),
+            ("S03_NitroGear", "Ilmuwan pasang botol turbo biru di meja pit.", ["TURBO", "BIRU!"], "prop_ecu", "prop_show", "ding"),
+            ("S04_WheelSpin", "Aku gas kencang, cuma esnya doang yang mencair!", ["MENCAIR!"], "lead_cu", "lead_panic", "boing"),
+            ("S05_SignLaunch", "Rambu finisnya malah mental diterjang angin kutub!", ["MENTAL!"], "mid_action", "prop_launch", "slide"),
+            ("S06_PitCall", "Dengar ya Ankylo, kura-kura baja rawan selip!", ["RAWAN", "SELIP!"], "ots_showdown", "lead_taunt", "click"),
+            ("S07_ClubDrift", "Dia nekat menyapu salju pakai gada ekornya!", ["GADA", "EKORNYA!"], "low_hero", "rival_charge", "stomp"),
+            ("S08_SciBoost", "Ilmuwan menekan tuas pendorong dingin maksimum.", ["MAKSIMUM."], "side_mcu", "side_help", "whoosh"),
+            ("S09_PlateCut", "Pelat punggungku membelah angin secepat peluru!", ["PELURU!"], "hero_push", "lead_power", "mecha"),
+            ("S10_IceJump", "Lintasan melengkung menembus sela gunung es!", ["GUNUNG", "ES!"], "bird_high", "prop_lift", "whoosh"),
+            ("S11_RivalSlip", "Giliran Ankylo mengerem, badannya malah meluncur balik!", ["MELUNCUR!"], "rival_shock_cu", "rival_shock", "pop"),
+            ("S12_SciWave", "Ilmuwan hanya melambaikan bendera kuning bingung.", ["BENDERA."], "side_react", "side_smirk", "ding"),
+            ("S13_FinishPop", "Garis finisnya ternyata tepat di atas balok rapuh!", ["RAPUH!"], "prop_ecu_tight", "magma_pop", "vine_boom"),
+            ("S14_SnowSplash", "BLESS! Seluruh lintasan berubah jadi kolam badai salju!", ["BADAI", "SALJU!"], "action_wide", "lava_blast", "fire"),
+            ("S15_ChaseLine", "Kami berdua seluncur bebas melewati semua papan.", ["SELUNCUR!"], "chase_track", "rival_flee", "boom"),
+            ("S16_TrophyJoke", "Pialanya hilang, tapi juara seluncur tercepat jelas aku!", ["TERCEPAT!"], "dutch_finale", "finale_ask", "pop"),
         ],
     },
     {
         "slug_base": "trike_desert_fossil",
-        "title": "Trike Gali Fosil Malah Dapet Es!",
-        "thumb_text": "BUKAN FOSIL?!",
+        "story_archetype": "noir_mystery_heist",
+        "voice_persona": "deadpan_detective",
+        "voice_style_prompt": "Bacakan dengan gaya detektif misteri yang tenang, sedikit sarkastik dan lucu, jeda sangat singkat, intonasi penuh rasa ingin tahu:",
+        "tts_rate": "+5%",
+        "bgm_mood": "noir_mystery",
+        "title": "Misteri Peti Terkubur di Gurun!",
+        "thumb_text": "ISINYA ANEH!",
         "lead_dino": "trike",
         "rival_dino": "blue",
         "side_char": "explorer",
         "environment": "desert_canyon",
         "prop_theme": "fossil_dig",
         "opening_device": "absurd_volunteer_stakes",
-        "topic_keywords": ["trike", "gali", "fosil", "gurun", "ngarai", "blue", "explorer"],
-        "pinned_comment": "Kira-kira kotak emas di dalam pasir isinya apa ya?",
-        "opening_line": "Aku relawan gali fosil raksasa di tengah gurun, tapi Raptor Blue ngakak menertawakan tandukku nyangkut di batu!",
-        "frame0_desc": "Close-up of Triceratops pushing a sandstone dig crate in red-rock canyon while Raptor Blue smirks laughing on top",
+        "topic_keywords": ["trike", "fosil", "misteri", "gurun", "blue", "explorer", "peti"],
+        "pinned_comment": "Kalau kamu gali gurun dan ketemu peti ini, bakal dibuka atau dikubur lagi?",
+        "opening_line": "Aku banting peti terkubur ini di gurun, sementara Blue ketawa mengejekku salah menggali!",
+        "frame0_desc": "Close-up of serious Triceratops examining a buried fossil crate in red canyon while Raptor Blue smirks laughing above",
         "beats_template": [
-            ("S01_HookDig", "Aku relawan gali fosil di tengah gurun panas!", ["GALI", "FOSIL"], "hook_wide", "hook_slam", "boom"),
-            ("S02_BlueMock", "Tapi Blue ngakak mengejek tandukku nyangkut!", ["NGAKAK", "NYANGKUT!"], "rival_mcu", "rival_laugh", "pop"),
-            ("S03_DigRule", "Petunjuknya cuma satu: angkat peti tanpa pecah!", ["PETI", "PECAH!"], "prop_ecu", "prop_show", "ding"),
-            ("S04_StuckHorn", "Masalahnya, pasir merahnya sekeras beton!", ["SEKERAS", "BETON!"], "lead_cu", "lead_panic", "boing"),
-            ("S05_ShovelFly", "Sekopnya malah patah mental ke atas!", ["PATAH", "MENTAL!"], "mid_action", "prop_launch", "slide"),
-            ("S06_Comeback", "Aku bilang, bro, cakar kecilmu bisa apa?", ["BRO,", "CUMA"], "ots_showdown", "lead_taunt", "click"),
-            ("S07_BlueFlex", "Eh, dia malah congkel pakai kuku sabit!", ["KUKU", "SABIT!"], "low_hero", "rival_charge", "stomp"),
-            ("S08_ExpMap", "Penjelajah buka gulungan peta rahasia kuno!", ["PETA", "KUNO!"], "side_mcu", "side_help", "whoosh"),
-            ("S09_RamReady", "Aku mundur kencang pasang posisi tanduk!", ["POSISI", "TANDUK!"], "hero_push", "lead_power", "mecha"),
-            ("S10_CrateLift", "Batu retaknya terangkat di ujung perisai!", ["TERANGKAT!"], "bird_high", "prop_lift", "whoosh"),
-            ("S11_BlueShock", "Blue langsung loncat kaget melongo!", ["MELONGO!"], "rival_shock_cu", "rival_shock", "pop"),
-            ("S12_ExpWink", "Penjelajah cuma senyum nunjuk tombol emas.", ["TOMBOL", "EMAS."], "side_react", "side_smirk", "ding"),
-            ("S13_TrapPop", "Bukan fosil, ini truk es krim kuno!", ["ES", "KRIM"], "prop_ecu_tight", "magma_pop", "vine_boom"),
-            ("S14_SnapTaste", "Hap! Aku jilat rasa cokelat dingin!", ["HAP!", "DINGIN!"], "lead_snap_cu", "catch_snap", "pop"),
-            ("S15_BrainFreeze", "Tiga, dua, satu, otakku beku!", ["BEKU!"], "rival_cu_tight", "steam_build", "steam"),
-            ("S16_SandBlast", "BLAAAR! Badai debu merah nyembur kencang!", ["BLAAAR!", "BADAI"], "action_wide", "lava_blast", "fire"),
-            ("S17_BlueSprint", "Blue lari terbirit melewati ngarai batu!", ["TERBIRIT", "NGARAI!"], "chase_track", "rival_flee", "boom"),
-            ("S18_MesaPull", "Ternyata satu gunung batu ikut terbuka,", ["TERBUKA,"], "wide_pull", "world_reveal", "rumble"),
-            ("S19_LoopPunch", "Bang, rasa stroberinya masih ada?", ["STROBERI"], "dutch_finale", "finale_ask", "pop"),
+            ("S01_NoirOpen", "Catatan kasus gurun: peti terkubur ini terus bergetar.", ["BERGETAR."], "hook_wide", "hook_slam", "boom"),
+            ("S02_BlueDoubt", "Blue ngakak di samping, bilang ini cuma batu biasa.", ["BATU", "BIASA."], "rival_mcu", "rival_laugh", "pop"),
+            ("S03_ClueSand", "Anehnya, permukaan pasirnya rapi seperti baru disapu.", ["BARU", "DISAPU."], "prop_ecu", "prop_show", "ding"),
+            ("S04_HornJam", "Aku cungkil sedikit, tandukku malah terdorong mundur.", ["MUNDUR."], "lead_cu", "lead_panic", "boing"),
+            ("S05_BrushFly", "Kuas arkeologi penjelajah terbang menembus badai debu.", ["DEBU."], "mid_action", "prop_launch", "slide"),
+            ("S06_SuspectLine", "Aku curiga, Blue, jejak kukumu persis di tutupnya.", ["JEJAK", "KUKUMU!"], "ots_showdown", "lead_taunt", "click"),
+            ("S07_BlueDeny", "Dia langsung mundur cepat berpura-pura menyisir pasir.", ["PURAPURA"], "low_hero", "rival_charge", "stomp"),
+            ("S08_MapCheck", "Penjelajah membuka peta kuno bertanda silang merah.", ["SILANG", "MERAH."], "side_mcu", "side_help", "whoosh"),
+            ("S09_DigPush", "Aku dorong keras pakai perisai kepalaku sendiri!", ["PERISAI!"], "hero_push", "lead_power", "mecha"),
+            ("S10_LidRise", "Tutup kayunya terangkat membuka cahaya keemasan.", ["KEEMASAN."], "bird_high", "prop_lift", "whoosh"),
+            ("S11_BlueGasp", "Seketika mulut Blue terbuka lebar tanpa suara.", ["TANPA", "SUARA."], "rival_shock_cu", "rival_shock", "pop"),
+            ("S12_ExpNod", "Penjelajah hanya tersenyum sambil menulis satu kata.", ["SATU", "KATA."], "side_react", "side_smirk", "ding"),
+            ("S13_BigReveal", "Bukan tulang purba, ini bekal makan siang Blue!", ["BEKAL!"], "prop_ecu_tight", "magma_pop", "vine_boom"),
+            ("S14_SandBurst", "Gembok pasir meledak menerbangkan debu merah tinggi!", ["MELEDAK!"], "action_wide", "lava_blast", "fire"),
+            ("S15_ThiefFlee", "Blue lari kencang menyelamatkan rotinya melintasi ngarai.", ["ROTINYA!"], "chase_track", "rival_flee", "boom"),
+            ("S16_CaseClose", "Kasus selesai, pelakunya cuma lupa tempat naruh sarapan.", ["SARAPAN."], "dutch_finale", "finale_ask", "pop"),
         ],
     },
     {
         "slug_base": "ankylo_harbor_icecream",
-        "title": "Ankylo Antar Es Krim di Dermaga!",
-        "thumb_text": "JATUH KE LAUT?!",
+        "story_archetype": "rescue_domino_comedy",
+        "voice_persona": "frantic_courier",
+        "voice_style_prompt": "Bacakan lincah dan panik kocak seperti kurir yang sedang dikejar waktu menyelamatkan pesanan es krim, cepat dan ekspresif:",
+        "tts_rate": "+12%",
+        "bgm_mood": "action_comedy",
+        "title": "Ankylo Selamatkan Es Krim Laut!",
+        "thumb_text": "NYARIS NYEBUR!",
         "lead_dino": "ankylo",
         "rival_dino": "spino",
         "side_char": "ranger",
         "environment": "harbor_dock",
         "prop_theme": "ice_cream_truck",
         "opening_device": "equipment_sabotage_twist",
-        "topic_keywords": ["ankylo", "es", "krim", "dermaga", "laut", "spino", "ranger"],
-        "pinned_comment": "Siapa yang salah: ombak dermaga atau ayunan ekor Ankylo?",
-        "opening_line": "Aku janji antar es krim utuh di dermaga, tapi Spino ngakak menertawakan truknya nyaris nyemplung laut!",
-        "frame0_desc": "Close-up of Ankylosaurus bracing an ice cream cart on a harbor pier while Spinosaurus smirks laughing above turquoise waves",
+        "topic_keywords": ["ankylo", "es", "krim", "dermaga", "spino", "ranger", "laut"],
+        "pinned_comment": "Kalau ombak datang, kamu pilih selamatkan es krim atau lari?",
+        "opening_line": "Aku selamatkan gerobak es krim yang nyaris tenggelam, tapi Spino malah ketawa melempar ombak!",
+        "frame0_desc": "Close-up of Ankylosaurus bracing a sliding ice cream cart at the harbor pier edge while Spinosaurus smirks laughing in the waves",
         "beats_template": [
-            ("S01_HookDock", "Aku janji antar es krim utuh di dermaga!", ["ANTAR", "DERMAGA!"], "hook_wide", "hook_slam", "boom"),
-            ("S02_SpinoMock", "Tapi Spino ngakak mengejek badanku pendek!", ["NGAKAK", "PENDEK!"], "rival_mcu", "rival_laugh", "pop"),
-            ("S03_PierRule", "Aturannya tegas: cone nggak boleh jatuh!", ["NGGAK", "JATUH!"], "prop_ecu", "prop_show", "ding"),
-            ("S04_SwayDock", "Papan kayunya malah goyang kena ombak!", ["GOYANG", "OMBAK!"], "lead_cu", "lead_panic", "boing"),
-            ("S05_ConeFly", "Satu scoop vanila melayang ke air!", ["MELAYANG", "AIR!"], "mid_action", "prop_launch", "slide"),
-            ("S06_Taunt", "Aku bilang, bro, siripmu bikin ombak gede!", ["BRO,", "OMBAK"], "ots_showdown", "lead_taunt", "click"),
-            ("S07_SpinoSplash", "Eh, dia malah kibas ekor nyiprat dermaga!", ["KIBAS", "NYIPRAT!"], "low_hero", "rival_charge", "stomp"),
-            ("S08_RangerSignal", "Ranger langsung lempar kait jangkar besi!", ["JANGKAR", "BESI!"], "side_mcu", "side_help", "whoosh"),
-            ("S09_ClubClamp", "Bola ekorku terkunci mantap di lantai!", ["TERKUNCI", "MANTAP!"], "hero_push", "lead_power", "mecha"),
-            ("S10_TruckSave", "Truk es krim terangkat tinggi ke udara!", ["TERANGKAT", "UDARA!"], "bird_high", "prop_lift", "whoosh"),
-            ("S11_SpinoShock", "Spino langsung berhenti tertawa melongo!", ["MELONGO!"], "rival_shock_cu", "rival_shock", "pop"),
-            ("S12_RangerPoint", "Ranger cuma nunjuk tombol sirup turbo.", ["SIRUP", "TURBO."], "side_react", "side_smirk", "ding"),
-            ("S13_TurboShake", "Blender raksasa bergetar kencang banget!", ["RAKSASA", "KENCANG!"], "prop_ecu_tight", "magma_pop", "vine_boom"),
-            ("S14_SnapScoop", "Hap! Scoop terakhir tertangkap mulutku!", ["HAP!", "MULUTKU!"], "lead_snap_cu", "catch_snap", "pop"),
-            ("S15_Countdown", "Tiga, dua, satu, tekanan penuh!", ["PENUH!"], "rival_cu_tight", "steam_build", "steam"),
-            ("S16_FoamBlast", "BLAAAR! Busa es krim nutup satu dermaga!", ["BLAAAR!", "BUSA"], "action_wide", "lava_blast", "fire"),
-            ("S17_SpinoRun", "Spino kabur lengket ketempelan meses!", ["KABUR", "MESES!"], "chase_track", "rival_flee", "boom"),
-            ("S18_HarborPull", "Ternyata satu kontainer penuh cone terbuka,", ["TERBUKA,"], "wide_pull", "world_reveal", "rumble"),
-            ("S19_LoopPunch", "Bang, tambah topping cokelat bisa?", ["TOPPING", "BISA?"], "dutch_finale", "finale_ask", "pop"),
+            ("S01_TimerOpen", "Gerobak es krimku tinggal sejengkal dari bibir laut!", ["BIBIR", "LAUT!"], "hook_wide", "hook_slam", "boom"),
+            ("S02_SpinoLaugh", "Spino malah ngakak menonton rodaku goyang kencang.", ["GOYANG!"], "rival_mcu", "rival_laugh", "pop"),
+            ("S03_ConeStack", "Tumpukan es krim stroberinya sudah miring parah.", ["MIRING!"], "prop_ecu", "prop_show", "ding"),
+            ("S04_TailSlip", "Kukuku ikut selip di papan kayu basah ini!", ["SELIP!"], "lead_cu", "lead_panic", "boing"),
+            ("S05_ScoopArc", "Satu bola vanila terbang melewati kontainer biru.", ["TERBANG!"], "mid_action", "prop_launch", "slide"),
+            ("S06_BlameBack", "Hey Spino, sirip punggungmu bikin tsunami kecil!", ["TSUNAMI!"], "ots_showdown", "lead_taunt", "click"),
+            ("S07_TailSplash", "Malah disengaja, dia kibaskan ekor makin kencang.", ["DISENGAJA!"], "low_hero", "rival_charge", "stomp"),
+            ("S08_RangerRope", "Ranger buru-buru melempar jangkar pengait dari kanan.", ["JANGKAR!"], "side_mcu", "side_help", "whoosh"),
+            ("S09_ArmorLock", "Cangkang bajaku kupasang sebagai rem darurat!", ["DARURAT!"], "hero_push", "lead_power", "mecha"),
+            ("S10_CartHover", "Gerobaknya terangkat lurus seimbang di atas papan.", ["SEIMBANG!"], "bird_high", "prop_lift", "whoosh"),
+            ("S11_SpinoMute", "Spino langsung diam melihat misi penyelamatan berhasil.", ["BERHASIL!"], "rival_shock_cu", "rival_shock", "pop"),
+            ("S12_RangerWink", "Ranger tertawa lega lalu menyalakan tombol kocok.", ["TOMBOL."], "side_react", "side_smirk", "ding"),
+            ("S13_WhipRise", "Mesin krim bergetar mengeluarkan menara busa manis!", ["MENARA", "BUSA!"], "prop_ecu_tight", "magma_pop", "vine_boom"),
+            ("S14_FoamWave", "BYUR! Busa putih raksasa membanjiri seluruh dermaga!", ["MEMBANJIRI!"], "action_wide", "lava_blast", "fire"),
+            ("S15_SpinoSlip", "Spino terpeleset kabur membawa topi krim tinggi.", ["TOPI", "KRIM!"], "chase_track", "rival_flee", "boom"),
+            ("S16_DockPull", "Pelabuhan mendadak berubah jadi pesta es raksasa!", ["PESTA!"], "wide_pull", "world_reveal", "rumble"),
+            ("S17_SavePunch", "Pesanan selamat seratus persen, tinggal cari sendoknya.", ["SENDOKNYA."], "dutch_finale", "finale_ask", "pop"),
         ],
     },
     {
         "slug_base": "blue_lab_meteor",
-        "title": "Blue Buka Peti Meteor di Lab!",
-        "thumb_text": "ALARM MERAH!",
+        "story_archetype": "spy_button_sitcom",
+        "voice_persona": "sneaky_spy",
+        "voice_style_prompt": "Bacakan awalnya seperti mata-mata berbisik rahasia penuh ketegangan lucu, lalu pecah jadi heboh kocak saat kejutan keluar:",
+        "tts_rate": "+8%",
+        "bgm_mood": "spy_stealth",
+        "title": "Misi Rahasia Blue di Lab Kaca!",
+        "thumb_text": "SALAH PENCET!",
         "lead_dino": "blue",
         "rival_dino": "rexy",
         "side_char": "scientist",
         "environment": "dino_lab",
         "prop_theme": "meteor_crate",
-        "opening_device": "high_stakes_bet",
-        "topic_keywords": ["blue", "peti", "meteor", "lab", "alarm", "rexy", "scientist"],
-        "pinned_comment": "Kalau ada tombol merah di lab dino, pencet atau tinggalin?",
-        "opening_line": "Aku taruhan berani buka peti meteor di lab, tapi Rexy ngakak menertawakan tombol alarm menyala merah!",
-        "frame0_desc": "Close-up of Raptor Blue prying open a glowing meteor crate in a glass dino lab while Rexy smirks laughing behind her",
+        "opening_device": "equipment_sabotage_twist",
+        "topic_keywords": ["blue", "lab", "rahasia", "meteor", "rexy", "scientist", "tombol"],
+        "pinned_comment": "Kalau kamu di lab rahasia, berani buka kotak bercahaya itu nggak?",
+        "opening_line": "Aku cabut kabel peti meteor rahasia ini, tapi Rexy malah ketawa melihat alarm meledak!",
+        "frame0_desc": "Close-up of sneaking Raptor Blue next to a glowing containment box in a cyan glass lab while Rexy smirks laughing",
         "beats_template": [
-            ("S01_HookLab", "Aku taruhan nekat buka peti meteor di lab!", ["PETI", "METEOR"], "hook_wide", "hook_slam", "boom"),
-            ("S02_RexyMock", "Tapi Rexy ngakak mengejek alarm menyala!", ["NGAKAK", "ALARM!"], "rival_mcu", "rival_laugh", "pop"),
-            ("S03_LabRule", "Aturannya jelas: jangan pencet tombol merah!", ["TOMBOL", "MERAH!"], "prop_ecu", "prop_show", "ding"),
-            ("S04_SlipClaw", "Kukuku malah kepeleset nempel ke kaca!", ["KEPELESET", "KACA!"], "lead_cu", "lead_panic", "boing"),
-            ("S05_CrateBounce", "Tutup petinya mental memukul lampu atas!", ["MENTAL", "LAMPU!"], "mid_action", "prop_launch", "slide"),
-            ("S06_Taunt", "Aku bilang, bro, kepalamu nggak muat pintu!", ["BRO,", "PINTU!"], "ots_showdown", "lead_taunt", "click"),
-            ("S07_RexyPeek", "Eh, Rexy malah nyundul kaca sambil pamer!", ["NYUNDUL", "PAMER!"], "low_hero", "rival_charge", "stomp"),
-            ("S08_SciAlert", "Ilmuwan buru-buru geser tuas pengaman!", ["PENGAMAN!"], "side_mcu", "side_help", "whoosh"),
-            ("S09_MagnetOn", "Magnet biru menyala menarik peti naik!", ["MAGNET", "BIRU"], "hero_push", "lead_power", "mecha"),
-            ("S10_MeteorFloat", "Batu meteor bersinar melayang di tengah!", ["MELAYANG!"], "bird_high", "prop_lift", "whoosh"),
-            ("S11_RexyShock", "Rexy langsung mundur diam melongo!", ["MELONGO!"], "rival_shock_cu", "rival_shock", "pop"),
-            ("S12_SciSmile", "Ilmuwan cuma ketawa kecil lihat isinya.", ["LIHAT", "ISINYA."], "side_react", "side_smirk", "ding"),
-            ("S13_InsideJoke", "Isinya cuma kue ulang tahun mini!", ["ULANG", "TAHUN!"], "prop_ecu_tight", "magma_pop", "vine_boom"),
-            ("S14_SnapCake", "Hap! Aku langsung caplok lilin krimnya!", ["HAP!", "CAPLOK"], "lead_snap_cu", "catch_snap", "pop"),
-            ("S15_Countdown", "Tiga, dua, satu, alarm berhenti!", ["BERHENTI!"], "rival_cu_tight", "steam_build", "steam"),
-            ("S16_ConfettiBoom", "BLAAAR! Meriam konfeti meledak ke mana!", ["BLAAAR!", "KONFETI"], "action_wide", "lava_blast", "fire"),
-            ("S17_RexyRun", "Rexy lari kencang ketutupan pita emas!", ["LARI", "PITA!"], "chase_track", "rival_flee", "boom"),
-            ("S18_LabPull", "Satu aula kaca ikut menyala meriah,", ["MENYALA"], "wide_pull", "world_reveal", "rumble"),
-            ("S19_LoopPunch", "Bang, kuenya nggak ada rasa meteor?", ["RASA", "METEOR?"], "dutch_finale", "finale_ask", "pop"),
+            ("S01_SpySneak", "Misi malam: ambil kode meteor tanpa suara sedikitpun!", ["MISI", "MALAM!"], "hook_wide", "hook_slam", "boom"),
+            ("S02_RexyMock", "Rexy malah ngakak berbisik, kakimu bunyi berdecit!", ["BERDECIT!"], "rival_mcu", "rival_laugh", "pop"),
+            ("S03_LaserBox", "Peti bajanya dijaga cahaya biru di atas meja.", ["CAHAYA", "BIRU."], "prop_ecu", "prop_show", "ding"),
+            ("S04_ClawSlide", "Cakarku menyentuh kaca, langsung tersengat geli!", ["GELI!"], "lead_cu", "lead_panic", "boing"),
+            ("S05_KeyBounce", "Kartu akses ilmuwan mental tinggi kena langit!", ["MENTAL!"], "mid_action", "prop_launch", "slide"),
+            ("S06_SpyArgue", "Sst Rexy, hidungmu terlalu dekat ke sensor pintu!", ["SENSOR!"], "ots_showdown", "lead_taunt", "click"),
+            ("S07_RexyBump", "Belum selesai ngomong, kepalanya sudah menyundul kaca.", ["MENYUNDUL!"], "low_hero", "rival_charge", "stomp"),
+            ("S08_SciReveal", "Lampu lab menyala terang, ilmuwan berdiri santai.", ["SANTAI."], "side_mcu", "side_help", "whoosh"),
+            ("S09_CodeUnlock", "Aku tekan cepat dua tombol hijau bersamaan!", ["HIJAU!"], "hero_push", "lead_power", "mecha"),
+            ("S10_CoreFloat", "Inti kotak terangkat perlahan memancarkan warna hangat.", ["HANGAT."], "bird_high", "prop_lift", "whoosh"),
+            ("S11_RexyFreeze", "Tiba-tiba Rexy menghentikan tawanya, menatap serius.", ["SERIUS."], "rival_shock_cu", "rival_shock", "pop"),
+            ("S12_SciGrin", "Ilmuwan menahan tawa memegang garpu plastik kecil.", ["GARPU"], "side_react", "side_smirk", "ding"),
+            ("S13_CakePop", "Bukan senjata ruang angkasa, ini kue kejutan ulang tahun!", ["KEJUTAN!"], "prop_ecu_tight", "magma_pop", "vine_boom"),
+            ("S14_PartyBoom", "DAR! Meriam konfeti menyembur warna ke seluruh kaca!", ["KONFETI!"], "action_wide", "lava_blast", "fire"),
+            ("S15_EndLine", "Rexy kabur dikalungi pita, padahal ini pestanya sendiri!", ["PESTANYA!"], "dutch_finale", "finale_ask", "pop"),
         ],
     },
 ]
@@ -268,7 +267,7 @@ def load_diversity_registry() -> dict[str, Any]:
             return json.loads(DIVERSITY_JSON.read_text(encoding="utf-8"))
         except Exception:
             pass
-    return {"schema_version": "12.0", "cooldown_window": 3, "history": []}
+    return {"schema_version": "13.0", "cooldown_window": 3, "history": []}
 
 
 def save_diversity_registry(data: dict[str, Any]) -> None:
@@ -277,11 +276,11 @@ def save_diversity_registry(data: dict[str, Any]) -> None:
 
 
 def audit_anti_slop(text: str, opening_line: str = "") -> dict[str, Any]:
-    """Strict zero-slop linter checking cliché phrases, em-dashes, sentence length & textbook openers."""
     issues: list[str] = []
     if opening_line:
-        if SLOP_PHRASES_RE.search(opening_line):
-            issues.append(f"Slop/cliché detected in opening line: {SLOP_PHRASES_RE.search(opening_line).group(0)}")
+        m = SLOP_PHRASES_RE.search(opening_line)
+        if m:
+            issues.append(f"Slop/cliché detected in opening line: {m.group(0)}")
         if len(opening_line.split()) > 22:
             issues.append(f"Opening line too long ({len(opening_line.split())} words; aim <= 20).")
     for sent in re.split(r"(?<=[.!?])\s+", text.strip()):
@@ -295,8 +294,24 @@ def audit_anti_slop(text: str, opening_line: str = "") -> dict[str, Any]:
     return {"pass": len(issues) == 0, "issues": issues}
 
 
+def audit_story_freshness(spec: dict[str, Any], history: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Anti-template check: bans recycled catchphrases AND repeated archetypes/moods/personas!"""
+    full_low = " ".join(b["text"].lower() for b in spec.get("beats", []))
+    cliches_hit = [c for c in TEMPLATE_CLICHES if c in full_low]
+    recent = (history if history is not None else load_diversity_registry().get("history", []))[:3]
+    repeated_arch = spec.get("story_archetype") in {r.get("story_archetype") for r in recent if r.get("story_archetype")}
+    repeated_bgm = spec.get("bgm_mood") in {r.get("bgm_mood") for r in recent if r.get("bgm_mood")}
+    issues = []
+    if cliches_hit:
+        issues.append(f"Recycled template phrase(s): {cliches_hit}")
+    if repeated_arch:
+        issues.append(f"Repeated story_archetype: {spec.get('story_archetype')}")
+    if repeated_bgm:
+        issues.append(f"Repeated bgm_mood: {spec.get('bgm_mood')}")
+    return {"pass": len(issues) == 0, "issues": issues}
+
+
 def pick_fresh_concept(registry: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Choose the concept that shares the FEWEST recent cast/world/prop/device items (zero repeat!)."""
     reg = registry if registry is not None else load_diversity_registry()
     window = int(reg.get("cooldown_window", 3))
     recent = list(reg.get("history") or [])[:window]
@@ -306,11 +321,13 @@ def pick_fresh_concept(registry: dict[str, Any] | None = None) -> dict[str, Any]
     rec_envs = {r.get("environment") for r in recent}
     rec_props = {r.get("prop_theme") for r in recent}
     rec_devs = {r.get("opening_device") for r in recent}
+    rec_archs = {r.get("story_archetype") for r in recent}
     rec_slugs = {r.get("slug", "") for r in reg.get("history") or []}
 
     def _score(c: dict[str, Any]) -> tuple[int, int]:
         penalty = (
-            (3 if c["environment"] in rec_envs else 0)
+            (4 if c["story_archetype"] in rec_archs else 0)
+            + (3 if c["environment"] in rec_envs else 0)
             + (3 if c["prop_theme"] in rec_props else 0)
             + (2 if c["lead_dino"] in rec_leads else 0)
             + (2 if c["side_char"] in rec_sides else 0)
@@ -321,13 +338,12 @@ def pick_fresh_concept(registry: dict[str, Any] | None = None) -> dict[str, Any]
         return (penalty, -len(c["topic_keywords"]))
 
     best = sorted(SEED_CONCEPTS, key=_score)[0]
-    ep_num = len(reg.get("history") or []) + 3  # continues after ep04 -> ep05, ep06...
-    slug = f"ep{ep_num:02d}_{best['slug_base']}_v12"
+    ep_num = len(reg.get("history") or []) + 3
+    slug = f"ep{ep_num:02d}_{best['slug_base']}_v13"
     return {**best, "slug": slug}
 
 
 def scout_live_youtube_trends(query: str = "lego jurassic world funny short", limit: int = 5) -> list[dict[str, str]]:
-    """Optional live viral research via `yt-dlp` (returns empty list cleanly if offline or not installed)."""
     ytdlp = shutil.which("yt-dlp")
     if not ytdlp:
         return []
@@ -341,28 +357,25 @@ def scout_live_youtube_trends(query: str = "lego jurassic world funny short", li
             if not ln.strip():
                 continue
             d = json.loads(ln)
-            rows.append({
-                "title": str(d.get("title", "")),
-                "url": str(d.get("url") or d.get("webpage_url") or ""),
-                "views": str(d.get("view_count") or ""),
-                "channel": str(d.get("channel") or d.get("uploader") or ""),
-            })
+            rows.append({"title": str(d.get("title", "")), "url": str(d.get("url") or d.get("webpage_url") or ""), "views": str(d.get("view_count") or ""), "channel": str(d.get("channel") or d.get("uploader") or "")})
         return rows
     except Exception:
         return []
 
 
 def build_story_spec(concept: dict[str, Any]) -> dict[str, Any]:
-    beats = [
-        {"id": bid, "text": txt, "hi": hi, "preset": pre, "pose": pose, "sfx": sfx}
-        for (bid, txt, hi, pre, pose, sfx) in concept["beats_template"]
-    ]
+    beats = [{"id": bid, "text": txt, "hi": hi, "preset": pre, "pose": pose, "sfx": sfx} for (bid, txt, hi, pre, pose, sfx) in concept["beats_template"]]
     return {
-        "version": "12.0",
+        "version": "13.0",
         "engine": "v12",
         "slug": concept["slug"],
         "title": concept["title"],
         "thumb_text": concept["thumb_text"],
+        "story_archetype": concept["story_archetype"],
+        "voice_persona": concept["voice_persona"],
+        "voice_style_prompt": concept["voice_style_prompt"],
+        "tts_rate": concept["tts_rate"],
+        "bgm_mood": concept["bgm_mood"],
         "lead_dino": concept["lead_dino"],
         "rival_dino": concept["rival_dino"],
         "side_char": concept["side_char"],
@@ -384,6 +397,9 @@ def record_episode_diversity(spec: dict[str, Any]) -> None:
     hist.insert(0, {
         "slug": spec["slug"],
         "date": dt.date.today().isoformat(),
+        "story_archetype": spec.get("story_archetype", ""),
+        "voice_persona": spec.get("voice_persona", ""),
+        "bgm_mood": spec.get("bgm_mood", ""),
         "lead_dino": spec["lead_dino"],
         "rival_dino": spec["rival_dino"],
         "side_char": spec["side_char"],
@@ -402,18 +418,15 @@ def _format_mmss(sec: float) -> str:
 
 
 def generate_youtube_kit(spec: dict[str, Any], timeline: dict[str, Any] | None = None, out_dir: Path | None = None) -> Path:
-    """Emit the complete 7-file YouTube Packaging Kit (script, titles, SEO description + chapters,
-    tags, pinned comment, thumbnail brief, and 2-number retention checklist)."""
     slug = spec["slug"]
     kit_dir = out_dir or (OUT_DIR / f"{slug}_youtube_kit")
     kit_dir.mkdir(parents=True, exist_ok=True)
-
     beats = spec.get("beats", [])
-    dur_s = float(timeline["total_duration_s"]) if timeline else float(len(beats) * 2.0)
+    dur_s = float(timeline["total_duration_s"]) if timeline else float(len(beats) * 2.1)
     full_script = " ".join(b["text"] for b in beats)
     slop = audit_anti_slop(full_script, spec.get("opening_line", ""))
+    fresh = audit_story_freshness(spec)
 
-    # 1. Retention-annotated script.md
     lead_lbl = DINO_LABELS.get(spec.get("lead_dino", ""), spec.get("lead_dino", ""))
     rival_lbl = DINO_LABELS.get(spec.get("rival_dino", ""), spec.get("rival_dino", ""))
     env_lbl = ENV_LABELS.get(spec.get("environment", ""), spec.get("environment", ""))
@@ -421,127 +434,94 @@ def generate_youtube_kit(spec: dict[str, Any], timeline: dict[str, Any] | None =
         f"# Naskah YouTube Short — {spec['title']}",
         "",
         f"- **Slug:** `{slug}`",
+        f"- **Arketipe Cerita:** `{spec.get('story_archetype', 'custom')}` | **Pembawaan Suara:** `{spec.get('voice_persona', 'default')}` (`{spec.get('tts_rate', '+12%')}`) | **BGM Mood:** `{spec.get('bgm_mood', 'warm')}`",
         f"- **Karakter:** {lead_lbl} vs {rival_lbl} + `{spec.get('side_char', '')}`",
-        f"- **Latar:** {env_lbl}",
-        f"- **Tema Properti:** `{spec.get('prop_theme', '')}`",
-        f"- **Anti-Slop Audit:** `{'PASS' if slop['pass'] else 'WARN'}` ({len(slop['issues'])} catatan)",
-        f"- **Estimasi Durasi:** `{dur_s:.1f}s` ({len(full_script.split())} kata)",
+        f"- **Latar:** {env_lbl} | **Properti:** `{spec.get('prop_theme', '')}`",
+        f"- **Anti-Slop:** `{'PASS' if slop['pass'] else 'WARN'}` | **Anti-Template Freshness:** `{'PASS' if fresh['pass'] else 'WARN'}`",
+        f"- **Durasi / Kata:** `{dur_s:.1f}s` / `{len(full_script.split())}` kata / `{len(beats)}` beat",
         "",
         "## Beat-by-Beat Spoken Script & Staging",
         "",
     ]
+    n_b = len(beats)
     for i, b in enumerate(beats):
-        tag = "[0-3s HOOK]" if i == 0 else ("[ESCALATION]" if i < 12 else ("[TWIST/CLIMAX]" if i < 17 else "[LOOP ENDING]"))
+        tag = "[0-3s HOOK]" if i == 0 else ("[ESCALATION]" if i < int(n_b * 0.65) else ("[TWIST/CLIMAX]" if i < n_b - 2 else "[LOOP ENDING]"))
         lines.append(f"{i+1:02d}. **{tag}** `{b['id']}` (`{b['preset']}` / SFX: `{b['sfx']}`)")
         lines.append(f"    > {b['text']}")
-    if slop["issues"]:
-        lines.extend(["", "## Catatan Anti-Slop", *[f"- {x}" for x in slop["issues"]]])
     (kit_dir / "script.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # 2. Linted title options (<= 45 chars, zero thumb word duplication!)
     thumb_txt = str(spec.get("thumb_text", "GOKIL?!")).upper()
     thumb_words = {re.sub(r"[^A-Z0-9]", "", w) for w in thumb_txt.split() if len(w) >= 4}
-    base_t = spec["title"].strip()[:45]
-    alt_titles = [
-        base_t,
-        f"Aku {lead_lbl.split()[0]} vs {rival_lbl.split()[0]}!"[:45],
-        f"Tantangan Gila di {env_lbl.split()[0]}!"[:45],
-    ]
-    title_rows = []
-    for t in alt_titles:
+    opts = []
+    for t in (spec["title"].strip()[:45], f"{lead_lbl.split()[0]} vs {rival_lbl.split()[0]}!"[:45], f"Drama Baru di {env_lbl.split()[0]}!"[:45]):
         tws = {re.sub(r"[^A-Z0-9]", "", w.upper()) for w in t.split() if len(w) >= 4}
-        dup = sorted(thumb_words & tws)
-        title_rows.append({"title": t, "length": len(t), "len_ok": len(t) <= 45, "thumb_dup_words": dup})
-    (kit_dir / "title_options.json").write_text(json.dumps({"thumb_text": thumb_txt, "options": title_rows}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        opts.append({"title": t, "length": len(t), "len_ok": len(t) <= 45, "thumb_dup_words": sorted(thumb_words & tws)})
+    (kit_dir / "title_options.json").write_text(json.dumps({"thumb_text": thumb_txt, "options": opts}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # 3. SEO description with >= 3 chapters starting at 00:00
-    ch1 = 0.0
-    ch2 = round(dur_s * 0.35, 1)
-    ch3 = round(dur_s * 0.72, 1)
     desc = "\n".join([
         spec.get("opening_line", spec["title"]),
         "",
-        f"Petualangan baru {lead_lbl} dan {rival_lbl} di {env_lbl}! Tonton sampai akhir buat twist tak terduganya.",
+        f"Cerita baru ({spec.get('story_archetype', 'komedi')}) menampilkan {lead_lbl} dan {rival_lbl} di {env_lbl}.",
         "",
         "Chapters:",
-        f"{_format_mmss(ch1)} Tantangan Dimulai",
-        f"{_format_mmss(ch2)} Aksi & Senjata Rahasia",
-        f"{_format_mmss(ch3)} Klimaks & Twist Akhir",
+        f"{_format_mmss(0)} Pembuka & Konflik",
+        f"{_format_mmss(dur_s * 0.36)} Kekacauan Memuncak",
+        f"{_format_mmss(dur_s * 0.72)} Klimaks & Plot Twist",
         "",
         "#Lego #Dinosaurus #Animasi3D #Storytelling #Komedi #Shorts",
     ])
     (kit_dir / "description.txt").write_text(desc + "\n", encoding="utf-8")
-
-    # 4. Tags & 5. Pinned comment
     (kit_dir / "tags.txt").write_text(", ".join(spec.get("tags", [])) + "\n", encoding="utf-8")
     (kit_dir / "pinned_comment.txt").write_text(spec.get("pinned_comment", "Kamu pilih tim mana?") + "\n", encoding="utf-8")
-
-    # 6. Thumbnail brief
-    thumb_brief = {
-        "aspect_ratio": "9:16",
-        "size_px": [1080, 1920],
-        "headline_text": thumb_txt,
-        "max_words": 3,
-        "composition": "Dynamic wide-action shot from climax beat with expressive close hero face, clear safe top header band, unobstructed center action, bottom UI zone clear.",
-        "frame0_concept": spec.get("frame0_desc", ""),
-        "contrast_palette": f"Environment={spec.get('environment')}, high-contrast white/yellow outlined text.",
-    }
-    (kit_dir / "thumbnail_brief.json").write_text(json.dumps(thumb_brief, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-    # 7. Two-number retention checklist
-    ret_md = "\n".join([
+    (kit_dir / "thumbnail_brief.json").write_text(json.dumps({
+        "aspect_ratio": "9:16", "size_px": [1080, 1920], "headline_text": thumb_txt, "max_words": 3,
+        "composition": "Dynamic climax shot with expressive hero face, uncluttered upper header zone, bottom UI clear.",
+        "story_archetype": spec.get("story_archetype", ""), "frame0_concept": spec.get("frame0_desc", ""),
+    }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (kit_dir / "retention_checklist.md").write_text("\n".join([
         "# Checklist Evaluasi Retensi (Aturan 2 Angka)",
         "",
-        "Diagnosa performa setelah upload hanya dari 2 metrik utama (ubah 1 variabel tiap iterasi):",
-        "1. **Stayed-to-Watch (target >= 75%)** -> Perbaiki **Frame 0 (0-1s)** & **teks/komposisi thumbnail** jika swipe-away tinggi.",
-        "2. **AVD / Average Percentage Viewed (target >= 90-100%)** -> Potong detik mati di tengah & tajamkan loop 2 detik terakhir.",
+        "1. **Stayed-to-Watch (target >= 75%)** -> Perbaiki Frame 0 (0-1s) & thumbnail bila swipe-away tinggi.",
+        "2. **AVD (target >= 90-100%)** -> Potong detik mati di tengah & tajamkan twist/loop 2 detik terakhir.",
         "",
-        f"- Opening device episode ini: `{spec.get('opening_device', '')}`",
-        f"- Anti-slop pass: `{slop['pass']}`",
-    ])
-    (kit_dir / "retention_checklist.md").write_text(ret_md + "\n", encoding="utf-8")
+        f"- Arketipe: `{spec.get('story_archetype', '')}` | Voice: `{spec.get('voice_persona', '')}` | BGM: `{spec.get('bgm_mood', '')}`",
+        f"- Anti-Slop: `{slop['pass']}` | Anti-Template Freshness: `{fresh['pass']}`",
+    ]) + "\n", encoding="utf-8")
     return kit_dir
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--scaffold-fresh", action="store_true", help="Pick a non-repeated cast/world/prop episode spec + YouTube kit")
-    ap.add_argument("--scout", default="", help="Optional YouTube trend search query via yt-dlp")
-    ap.add_argument("--spec", default="", help="Generate YouTube kit from an existing story JSON")
-    ap.add_argument("--record", action="store_true", help="Record picked episode in plans/diversity_registry.json")
+    ap.add_argument("--scaffold-fresh", action="store_true")
+    ap.add_argument("--scout", default="")
+    ap.add_argument("--spec", default="")
+    ap.add_argument("--record", action="store_true")
     ap.add_argument("--audit-slop", action="store_true")
     args = ap.parse_args()
-
     if args.scout:
         rows = scout_live_youtube_trends(args.scout, limit=6)
-        if not rows:
-            print("[VIRAL SCOUT] yt-dlp offline/unavailable; using curated conflict-driven seed bank.")
-        else:
-            print(json.dumps(rows, indent=2, ensure_ascii=False))
+        print("[VIRAL SCOUT] yt-dlp offline/unavailable; using curated multi-archetype seed bank." if not rows else json.dumps(rows, indent=2, ensure_ascii=False))
         return
-
     if args.spec:
         spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
-        full_txt = " ".join(b["text"] for b in spec.get("beats", []))
-        res = audit_anti_slop(full_txt, spec.get("opening_line", ""))
-        print(f"[ANTI-SLOP] pass={res['pass']} issues={len(res['issues'])}")
-        for x in res["issues"]:
-            print("  ->", x)
+        slop = audit_anti_slop(" ".join(b["text"] for b in spec.get("beats", [])), spec.get("opening_line", ""))
+        fresh = audit_story_freshness(spec)
+        print(f"[ANTI-SLOP] pass={slop['pass']} issues={slop['issues']}")
+        print(f"[ANTI-TEMPLATE] pass={fresh['pass']} issues={fresh['issues']}")
         if not args.audit_slop:
-            kdir = generate_youtube_kit(spec)
-            print(f"[YOUTUBE KIT] {kdir}")
-        sys.exit(0 if res["pass"] or not args.audit_slop else 1)
-
+            print(f"[YOUTUBE KIT] {generate_youtube_kit(spec)}")
+        sys.exit(0 if (slop["pass"] and fresh["pass"]) or not args.audit_slop else 1)
     if args.scaffold_fresh:
-        concept = pick_fresh_concept()
-        spec = build_story_spec(concept)
+        c = pick_fresh_concept()
+        spec = build_story_spec(c)
         STORIES_DIR.mkdir(parents=True, exist_ok=True)
         out_spec = STORIES_DIR / f"{spec['slug']}.json"
         out_spec.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         if args.record:
             record_episode_diversity(spec)
         kdir = generate_youtube_kit(spec)
-        print(f"[FRESH EPISODE] {out_spec}")
+        print(f"[FRESH V13 EPISODE] {out_spec}")
+        print(f"  archetype={spec['story_archetype']} voice={spec['voice_persona']} bgm={spec['bgm_mood']}")
         print(f"  cast={spec['lead_dino']} vs {spec['rival_dino']} + {spec['side_char']} | env={spec['environment']} | prop={spec['prop_theme']}")
         print(f"[YOUTUBE KIT] {kdir}")
 
