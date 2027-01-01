@@ -1,4 +1,4 @@
-"""Cross-Platform, Multi-Agent Installer for LEGO JW Dino Studio V11 (`scripts/install.py`).
+"""Cross-Platform, Multi-Agent Installer for Dino Studio V14 (`scripts/install.py`).
 
 Installs the `lego-jw-dino-studio` skill and rules cleanly into any detected AI coding agent:
   - Antigravity   (`~/.gemini/config/plugins/lego-jw-dino-studio/` + `~/.gemini/config/skills/`)
@@ -125,7 +125,7 @@ def main() -> None:
         if bad:
             raise SystemExit(f"Unknown target(s): {bad}. Valid: {', '.join(tmap.keys())}")
 
-    print(f"=== LEGO JW Dino Studio V13.0 Installer | targets={chosen} | dry_run={args.dry_run} ===")
+    print(f"=== Dino Studio V14 Installer | targets={chosen} | dry_run={args.dry_run} ===")
     for name in chosen:
         print(f"[{name}]")
         for kind, src, dst in tmap[name]:
@@ -151,10 +151,10 @@ def main() -> None:
         cmd = [sys.executable, str(det)] + ([] if args.dry_run else ["--save"])
         subprocess.run(cmd, check=False)
 
-    print("\nDone! Next steps (V12.0 fresh zero-repeat episode):")
-    print("  1. python src/dino_autopilot.py --auto-fresh --model auto --stage2-only --device auto --samples auto --res-pct auto")
-    print("  2. Inspect renders/qa/<slug>_stage2_grid.jpg and out/<slug>_youtube_kit/")
-    print("  3. python src/dino_autopilot.py --spec stories/<slug>.json --model auto --device auto --samples auto --res-pct auto")
+    print("\nDone! Next steps:")
+    print("  1. python studio.py daftar")
+    print("  2. python studio.py lembar stories/v14/piko_angka_satu.json   (then open out/v14/piko_angka_satu/lembar.jpg)")
+    print("  3. python studio.py render stories/v14/piko_angka_satu.json")
 
 
 if __name__ == "__main__":

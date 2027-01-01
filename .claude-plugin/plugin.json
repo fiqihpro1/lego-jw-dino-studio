@@ -1,7 +1,7 @@
 {
   "name": "lego-jw-dino-studio",
-  "version": "13.0.0",
-  "description": "Cross-device, all-AI V13 LEGO Jurassic World 3D Dinosaur Shorts studio with creative story archetypes, zero-plain-surface shaders/scatter/uniforms, diversity rotation, RicksClips cameras & adaptive Cycles.",
+  "version": "14.0.0",
+  "description": "V14 original brick-toy 3D dinosaur story studio for Blender: 30+ characters, 9 locations, 9:16 shorts and 16:9 episodes from one story JSON, a voice per character, word-timed cuts, acting and camera engine that never stands still, synthesized score, captions and YouTube kit.",
   "author": {
     "name": "fiqihpro1"
   },

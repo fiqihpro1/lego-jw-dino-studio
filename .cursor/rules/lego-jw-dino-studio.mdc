@@ -1,10 +1,10 @@
 ---
-description: LEGO JW Dino Studio V13 cross-device Blender animation autopilot rules (Cursor / Muse compatible)
-globs: ["src/**/*.py", "stories/**/*.json", "tools/**/*.py", "skills/**/*"]
+description: Dino Studio V14 story-to-video rules (Blender, short and long)
+globs: ["src/**/*.py", "stories/**/*.json", "studio.py", "tools/**/*.py", "skills/**/*"]
 alwaysApply: false
 ---
 
 Follow `AGENTS.md` and `skills/lego-jw-dino-studio/SKILL.md`.
-- Run `python tools/detect_env.py` before rendering to pick the right Cycles backend (`OPTIX`/`CUDA`/`METAL`/`HIP`/`ONEAPI`/`CPU`) and samples/res-pct.
-- Always run `python src/dino_autopilot.py --auto-fresh --model auto --stage2-only --device auto --samples auto --res-pct auto` first and verify V13 freshness, zero-plain-surface Stage 2 grid, locomotion spans, `CAM3D peaks <= 1`, and macro-cone clearance.
-- Keep Blender output redirected to `logs/*.log` and never commit rendered media or secrets.
+- New videos are story files in `stories/v14/`, built with `studio.py cek`, `lembar`, `render`.
+- Do not edit `src/v14/bl_*.py` while a render is running.
+- Never commit rendered media or secrets.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-command macOS / Linux installer for LEGO JW Dino Studio V11.
+# One-command macOS / Linux installer for Dino Studio V14.
 # Usage: ./install.sh [--target auto|all|claude,codex,antigravity,gemini,cursor,muse] [--dry-run] [--skip-pip] [--uninstall]
 set -euo pipefail
 

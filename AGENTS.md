@@ -1,20 +1,22 @@
-# AGENTS.md — LEGO JW Dino Studio V13.0
+# AGENTS.md — Dino Studio V14 (Pulau Brik)
 
-Universal agent instructions for **Antigravity** (`Helium`, `Neon`, `Carbon`, `Argon`), **Claude Code** (`Opus 5.6`, `Sonnet 5.6`/`Seonet 5.6`, `Haiku`), **Muse** (`Fable 5.2`), **GPT / Codex** (`Astra 6.3`, `GPT-5`, `o3`, `mini`), **Cursor**, **Gemini CLI**, and local LLMs.
+Universal agent instructions for Claude Code, Antigravity, Codex/GPT, Gemini CLI, Cursor, Muse and local LLMs.
 
-## Core V13 Architecture
-- **1-Command Autopilot:** `src/dino_autopilot.py` (`--auto-fresh`, `--model`, `--device`, `--samples`, `--res-pct`, `--stage2-only`, `--skip-build`)
-- **Viral Research, Anti-Slop, Diversity & 7-File YouTube Kit:** `tools/youtube_viral_studio.py` + `plans/diversity_registry.json`
-- **Model & Device Profiles:** `tools/model_profile.py` + `tools/detect_env.py`
-- **RicksClips Structured Continuous Cameras:** `src/camera_choreo_v12.py` (zero dead cameras, scale cycling, macro-cone clearance)
-- **Zero-Plain-Surface Shaders, Terrain, Scatter & Sky:** `src/v13_detail_materials.py` + `textures_v13/` (host-generated UV-printed minifig uniforms)
-- **Modular Cast, Side Chars, Biomes & Props:** `src/cast_world_catalog_v12.py` (6 dinos, 5 side chars, 6 environments, 6 prop stations)
-- **Universal Scene Builder & Rig:** `src/v12_scene_builder.py` + `src/dino_rig_v10.py` (legacy V11 bakso kept in `src/v10_scene_builder.py`)
-- **Full Skill & Adaptation Matrix:** `skills/lego-jw-dino-studio/SKILL.md` and `docs/MODEL_ADAPTATION.md`
+## Use V14 for every new video
+- **CLI:** `studio.py` (`daftar`, `baru`, `cek`, `lembar`, `render`). One story JSON in `stories/v14/` becomes one finished video, short 9:16 or long 16:9.
+- **Story reference:** `docs/v14/FORMAT_CERITA.md`. Write stories only through this format; do not write per-video Blender scripts.
+- **Engine (`src/v14/`):**
+  - Plain Python: `spec.py` (story to shot plan), `audio.py` (voices, score, effects, mix), `tex.py` (prints, faces, skies), `assemble.py` (grade, captions, encode), `kit.py`, `pipeline.py`, `cast_db.py` (all characters).
+  - Blender side: `bl_core.py` (meshes, rig, keyframes), `bl_mats.py`, `bl_dinos.py`, `bl_people.py`, `bl_kit.py`, `bl_sets.py` (locations), `bl_anim.py` (acting), `bl_cam.py` (camera director), `bl_fx.py`, `bl_build.py` (entry point).
+- **Extend it:** new character = one entry in `cast_db.py`; new location = one function in `bl_sets.py` plus `SETS`; new action = one branch in `bl_anim.py` plus `spec.ACTIONS`.
 
 ## Rules
-1. Always adapt to device (`python tools/detect_env.py`) and model (`python tools/model_profile.py`).
-2. Never reuse recent cast/environment/prop themes back-to-back; use `--auto-fresh` or `tools/youtube_viral_studio.py --scaffold-fresh`.
-3. Never deliver template/slop scripts or static cameras; pass `audit_story_freshness()`, `audit_anti_slop()`, `grade_opening_3s.py`, `CAM3D`, and `LOCOMOTION` gates.
-4. Always run `--stage2-only` and inspect Stage 2 grid before full render; redirect Blender output to `logs/*.log`.
-5. Never commit `renders/`, `out/`, `scenes/`, `audio/`, `logs/`, or `.env*` secrets. Do not auto-upload without user approval.
+1. Order of work: `cek` until only intended notes remain, then `lembar` and look at the sheet, then `render`.
+2. Nothing stands still. The audit reports frozen cameras and idle characters; fix the story or the engine, never skip the audit.
+3. Use original characters, names and logos only. Never add LEGO, Jurassic World or Roblox characters, logos or plots.
+4. Do not edit `src/v14/bl_*.py` or `cast_db.py` while a render is running: every render chunk starts a new Blender that loads them again.
+5. Run `python tests/test_v14_studio.py` and `blender -b --factory-startup -P tests/blender_v14_checks.py` after engine changes.
+6. Never commit `renders/`, `out/`, `scenes/`, `audio/`, `logs/` or `.env*`. Never upload a video without the user's approval.
+
+## Legacy V13
+`src/dino_autopilot.py` with `tools/youtube_viral_studio.py`, `src/v12_scene_builder.py`, `src/v13_detail_materials.py` and `plans/diversity_registry.json` still works for single-location, three-character shorts. Details are at the end of `skills/lego-jw-dino-studio/SKILL.md` and in `docs/MODEL_ADAPTATION.md`.
