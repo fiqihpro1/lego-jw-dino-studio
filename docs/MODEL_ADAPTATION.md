@@ -1,5 +1,7 @@
 # Multi-Model & Cross-Device Adaptation Guide (V13.0)
 
+> This guide covers the legacy V13 autopilot. V14 (`studio.py`) needs no model flags: every AI writes the same story JSON, and the graphics card is detected by Blender at render time. See `docs/v14/FORMAT_CERITA.md`.
+
 `lego-jw-dino-studio` adapts cleanly to **any device/GPU/OS** and **any AI agent or model family**, including future/custom model names.
 
 > **Transparency note:** Named model entries map to practical orchestration profiles (`frontier_deep`, `balanced_studio`, `fast_compact`, `text_only_safe`) controlling batch size, visual QA mode, and rewrite passes (`tools/model_profile.py`). No proprietary vendor benchmark numbers are assumed.

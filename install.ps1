@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  One-command Windows installer for LEGO JW Dino Studio V11 (auto-detects agents & GPU).
+  One-command Windows installer for Dino Studio V14 (auto-detects agents & GPU).
 .EXAMPLE
   .\install.ps1
   .\install.ps1 -Target all

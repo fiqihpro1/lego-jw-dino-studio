@@ -172,7 +172,7 @@ def main() -> None:
         print(json.dumps(info, indent=2, ensure_ascii=False))
         return
     r = info["recommended"]
-    print("=== LEGO JW Dino Studio V11 — Environment Report ===")
+    print("=== Dino Studio — Environment Report ===")
     print(f"OS / Arch     : {info['os']} {info['os_release']} ({info['arch']})")
     print(f"CPU / RAM     : {info['cpu_cores']} cores / {info['ram_gb']} GB RAM")
     print(f"GPU           : {info['gpu_name']}")
