@@ -1,0 +1,64 @@
+{
+  "schema_version": "12.0",
+  "cooldown_window": 3,
+  "history": [
+    {
+      "slug": "ep05_spino_volcano_pizza_v12",
+      "date": "2027-01-01",
+      "lead_dino": "spino",
+      "rival_dino": "trike",
+      "side_char": "mechanic",
+      "environment": "volcano_lava",
+      "prop_theme": "pizza_stand",
+      "opening_device": "high_stakes_bet",
+      "topic_keywords": [
+        "spino",
+        "pizza",
+        "lava",
+        "gunung",
+        "berapi",
+        "trike",
+        "mechanic"
+      ]
+    },
+    {
+      "slug": "ep03_bakso_story_v10",
+      "date": "2026-12-30",
+      "lead_dino": "rexy",
+      "rival_dino": "blue",
+      "side_char": "chef",
+      "environment": "jungle_gate",
+      "prop_theme": "bakso_cart",
+      "opening_device": "immediate_mockery_conflict",
+      "topic_keywords": [
+        "bakso",
+        "sendok",
+        "sambal",
+        "level",
+        "100",
+        "trex",
+        "blue"
+      ]
+    },
+    {
+      "slug": "ep04_bakso_free_v11",
+      "date": "2026-12-31",
+      "lead_dino": "rexy",
+      "rival_dino": "blue",
+      "side_char": "chef",
+      "environment": "jungle_gate",
+      "prop_theme": "bakso_cart",
+      "opening_device": "immediate_mockery_conflict",
+      "topic_keywords": [
+        "bakso",
+        "sendok",
+        "sambal",
+        "level",
+        "100",
+        "trex",
+        "blue",
+        "locomotion"
+      ]
+    }
+  ]
+}

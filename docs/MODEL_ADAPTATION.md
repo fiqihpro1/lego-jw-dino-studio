@@ -1,40 +1,40 @@
-# Multi-Model & Cross-Device Adaptation Guide
+# Multi-Model & Cross-Device Adaptation Guide (V12.0)
 
-`lego-jw-dino-studio` adapts automatically to **any AI agent/model** and **any computer/GPU**.
+`lego-jw-dino-studio` adapts cleanly to **any device/GPU/OS** and **any AI agent or model family**, including future/custom model names.
 
-## 1. AI Agent / Model Matrix
+> **Transparency note:** Named model entries map to practical orchestration profiles (`frontier_deep`, `balanced_studio`, `fast_compact`, `text_only_safe`) controlling batch size, visual QA mode, and rewrite passes (`tools/model_profile.py`). No proprietary vendor benchmark numbers are assumed.
 
-| Agent / Ecosystem | Instruction File Loaded | Best Workflow Strategy | Image QA Handling |
+## 1. AI Agent & Model Family Matrix
+
+| Ecosystem | Model Names / Aliases | Profile Tier | Workflow Strategy |
 | :--- | :--- | :--- | :--- |
-| **Antigravity** (`Gemini Helium / Pro / Flash`) | `plugin.json`, `rules/AGENTS.md`, `GEMINI.md`, `skills/lego-jw-dino-studio/SKILL.md` | Parallel reads & edits; redirect Blender logs to `logs/*.log` | Read `stage2_grid.jpg`, `qc.jpg`, `thumb.jpg` directly when `<150k` tokens; delegate to subagent if `>150k` |
-| **Claude Code** (`Opus / Sonnet / Haiku`) | `CLAUDE.md`, `.claude-plugin/plugin.json`, `skills/lego-jw-dino-studio/SKILL.md` | Opus/Sonnet batch full V11 edits; Haiku runs step-by-step relying on `--stage2-only` assertions | Read `stage2_grid.jpg` and `qc.jpg` before final render/delivery |
-| **GPT / Codex CLI** (`GPT-5`, `o-series`, `codex-mini`) | `AGENTS.md`, `skills/lego-jw-dino-studio/SKILL.md` | Keep diffs minimal; verify via `python tools/detect_env.py` + numeric assertions | Read image sheets if multimodal; otherwise cite numeric metrics & ask user to eyeball PNGs |
-| **Muse / Cursor** | `AGENTS.md`, `.cursor/rules/lego-jw-dino-studio.mdc`, `skills/lego-jw-dino-studio/SKILL.md` | Scoped rules attach automatically when editing `src/`, `stories/`, `tools/` | Inspect Stage 2 contact sheet prior to committing to full render |
-| **Gemini CLI** | `GEMINI.md`, `AGENTS.md`, `skills/lego-jw-dino-studio/SKILL.md` | Same cross-device CLI flags (`--device auto --samples auto --res-pct auto`) | Visual review of Stage 2 + QC sheets |
-| **Text-Only / Local LLMs** (`Llama`, `Qwen`, `DeepSeek`, etc.) | `AGENTS.md` | Never guess visual defects; rely strictly on V11 Python gates (`claw_dot`, `CAP`, `LOCOMOTION`, `SPINE`, `CAM3D`, `ebur128`) | Print exact image paths for human review |
+| **Antigravity** | `Helium` (`Hellium`), `Neon` | `frontier_deep` | Parallel edits (up to 8), direct high-res Stage 2 & QC vision audits, 2 review rounds |
+| **Antigravity** | `Carbon` | `balanced_studio` | Targeted batches (up to 5), medium-res visual QA, 2 review rounds |
+| **Antigravity** | `Argon` | `fast_compact` | Step-by-step small batches (2 edits), contact-sheet/delegated QA, strict numeric gates |
+| **Claude Code** | `Opus 5.6` / `Claude Opus` | `frontier_deep` | Full parallel pipeline edits + deep story rewrite & visual QA |
+| **Claude Code** | `Sonnet 5.6` (`Seonet 5.6`) / `Claude Sonnet` | `balanced_studio` | Clean balanced builds, Stage 2 inspection, fast iteration |
+| **Claude Code** | `Haiku` | `fast_compact` | Small step-by-step edits leaning heavily on Python assertions |
+| **Muse** | `Fable 5.2` / `Fable` | `frontier_deep` | Deep storytelling + multi-file scene & camera orchestration |
+| **Muse / Cursor** | `Muse` / `Cursor` | `balanced_studio` | Scoped `.cursor/rules/` + `MUSE.md` + `AGENTS.md` |
+| **GPT / Codex** | `Astra 6.3` / `Astra`, `GPT-5`, `o3` | `frontier_deep` | Minimal clean diffs, strong camera/diversity verification |
+| **GPT / Codex** | `GPT-mini`, `Codex-mini`, `Flash-Lite` | `fast_compact` | Stepwise `--stage2-only` workflow with strict numeric gates |
+| **Local / Open LLMs** | `Llama`, `Qwen`, `DeepSeek`, `Mistral`, `Ollama` | `text_only_safe` | Numeric gates only (`claw_dot`, `CAM3D`, `LOCOMOTION`, `ANTI-SLOP`); output image paths for human review |
+
+Run anytime:
+```bash
+python tools/model_profile.py --list
+python tools/model_profile.py --model "fable 5.2"
+python tools/model_profile.py --model "astra 6.3"
+python src/dino_autopilot.py --auto-fresh --model "opus 5.6" --stage2-only
+```
 
 ## 2. Device & GPU Matrix (`tools/detect_env.py`)
-
-Override anytime with env var `CYCLES_DEVICE=...` or CLI flags `--device`, `--samples`, `--res-pct`:
 
 | Hardware | Auto-Detected Backend | Denoiser | Default Preset |
 | :--- | :--- | :--- | :--- |
 | **NVIDIA RTX** (Windows/Linux) | `OPTIX` | `OPTIX` | `12 spp @ 75%` (`10 spp` if `<12 GB` RAM) |
 | **NVIDIA GTX / non-RTX** | `CUDA` | `OPENIMAGEDENOISE` | `10 spp @ 67%` |
-| **Apple Silicon** (M1/M2/M3/M4 macOS) | `METAL` | `OPENIMAGEDENOISE` | `10 spp @ 67%` |
+| **Apple Silicon** (M1–M4 macOS) | `METAL` | `OPENIMAGEDENOISE` | `10 spp @ 67%` |
 | **AMD Radeon** (Windows/Linux) | `HIP` | `OPENIMAGEDENOISE` | `10 spp @ 67%` |
 | **Intel Arc** | `ONEAPI` | `OPENIMAGEDENOISE` | `8 spp @ 55%` |
 | **Any CPU / Laptop / Cloud VM** | `CPU` | `OPENIMAGEDENOISE` | `6–8 spp @ 50%` |
-
-## 3. Environment Overrides
-
-```bash
-# Custom Blender path (Windows/macOS/Linux)
-export BLENDER_EXE="/path/to/blender"
-
-# Force CPU or specific GPU backend
-export CYCLES_DEVICE=CPU
-
-# Optional higher-quality Gemini TTS voice (Charon); omit to use free uniform edge-tts!
-export GEMINI_API_KEY="your-key-here"
-```

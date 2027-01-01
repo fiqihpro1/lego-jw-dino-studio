@@ -29,6 +29,7 @@ SKILL_SRC = PROJECT_ROOT / "skills" / "lego-jw-dino-studio"
 RULE_SRC = PROJECT_ROOT / "rules" / "AGENTS.md"
 CURSOR_RULE_SRC = PROJECT_ROOT / ".cursor" / "rules" / "lego-jw-dino-studio.mdc"
 PLUGIN_JSON = PROJECT_ROOT / "plugin.json"
+MUSE_MD = PROJECT_ROOT / "MUSE.md"
 
 
 def _targets_map() -> dict[str, list[tuple[str, Path, Path]]]:
@@ -55,6 +56,7 @@ def _targets_map() -> dict[str, list[tuple[str, Path, Path]]]:
         ],
         "muse": [
             ("dir", SKILL_SRC, h / ".muse" / "skills" / "lego-jw-dino-studio"),
+            ("file", MUSE_MD, h / ".muse" / "MUSE.md"),
         ],
     }
 
@@ -123,7 +125,7 @@ def main() -> None:
         if bad:
             raise SystemExit(f"Unknown target(s): {bad}. Valid: {', '.join(tmap.keys())}")
 
-    print(f"=== LEGO JW Dino Studio V11 Installer | targets={chosen} | dry_run={args.dry_run} ===")
+    print(f"=== LEGO JW Dino Studio V12.0 Installer | targets={chosen} | dry_run={args.dry_run} ===")
     for name in chosen:
         print(f"[{name}]")
         for kind, src, dst in tmap[name]:
@@ -149,10 +151,10 @@ def main() -> None:
         cmd = [sys.executable, str(det)] + ([] if args.dry_run else ["--save"])
         subprocess.run(cmd, check=False)
 
-    print("\nDone! Next steps:")
-    print("  1. python src/dino_autopilot.py --spec stories/ep04_bakso_free_v11.json --stage2-only --device auto --samples auto --res-pct auto")
-    print("  2. Inspect renders/qa/ep04_bakso_free_v11_stage2_grid.jpg")
-    print("  3. python src/dino_autopilot.py --spec stories/ep04_bakso_free_v11.json --device auto --samples auto --res-pct auto")
+    print("\nDone! Next steps (V12.0 fresh zero-repeat episode):")
+    print("  1. python src/dino_autopilot.py --auto-fresh --model auto --stage2-only --device auto --samples auto --res-pct auto")
+    print("  2. Inspect renders/qa/<slug>_stage2_grid.jpg and out/<slug>_youtube_kit/")
+    print("  3. python src/dino_autopilot.py --spec stories/<slug>.json --model auto --device auto --samples auto --res-pct auto")
 
 
 if __name__ == "__main__":

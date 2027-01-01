@@ -85,6 +85,28 @@ def _ensure_bakso_menu_texture() -> None:
     im.save(mp)
 
 
+def _ensure_v12_sign_textures() -> None:
+    """Pre-render ALL V12 prop station signboard PNGs on host Python (so Blender never needs Pillow!)."""
+    out = PROJECT_ROOT / "textures_v12"
+    out.mkdir(parents=True, exist_ok=True)
+    specs = {
+        "pizza_stand":     ("PIZZA LAVA", "PANGGANG 10 DETIK!", (128, 24, 18), (252, 214, 72), (255, 255, 255)),
+        "fossil_dig":      ("POS FOSIL", "AWAS PECAH!", (88, 56, 32), (242, 198, 96), (255, 248, 224)),
+        "racing_kart":     ("PIT STOP", "TURBO ES LICIN!", (22, 58, 118), (92, 226, 255), (255, 255, 255)),
+        "meteor_crate":    ("METEOR LAB", "JANGAN PENCET!", (28, 32, 42), (255, 86, 68), (255, 232, 92)),
+        "ice_cream_truck": ("ES KRIM", "ANTI JATUH LAUT!", (168, 52, 112), (255, 244, 178), (255, 255, 255)),
+    }
+    for slug, (top_t, bot_t, bg, bdr, fg) in specs.items():
+        p = out / f"{slug}.png"
+        im = Image.new("RGB", (1024, 340), bg)
+        d = ImageDraw.Draw(im)
+        d.rectangle([12, 12, 1012, 328], outline=bdr, width=14)
+        d.text((512, 118), top_t, fill=fg, font=_load_font(72), anchor="mm")
+        d.line([(96, 186), (928, 186)], fill=bdr, width=6)
+        d.text((512, 250), bot_t, fill=bdr, font=_load_font(44), anchor="mm")
+        im.save(p)
+
+
 def stage1_grade_hook(spec: dict) -> None:
     grader = PROJECT_ROOT / "tools" / "grade_opening_3s.py"
     if not grader.exists():
@@ -335,7 +357,9 @@ def _write_publish_pack(spec: dict, tl: dict, out_mp4: Path) -> Path:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--spec", required=True, help="Path to story JSON spec")
+    ap.add_argument("--spec", default="", help="Path to story JSON spec (omit with --auto-fresh for zero-repeat V12 episode!)")
+    ap.add_argument("--auto-fresh", action="store_true", help="Auto-pick a brand-new non-repeated cast/world/prop V12 episode + YouTube kit")
+    ap.add_argument("--model", default="auto", help="AI model/agent profile (helium, neon, carbon, argon, 'sonnet 5.6', 'opus 5.6', 'fable 5.2', 'astra 6.3', muse, claude, gpt, local)")
     ap.add_argument("--stage2-only", action="store_true", help="Build blend + run checks + Stage 2 grid without full render")
     ap.add_argument("--skip-build", action="store_true", help="Skip Blender scene rebuild if .blend already exists")
     ap.add_argument("--device", default="auto", help="AUTO | OPTIX | CUDA | METAL | HIP | ONEAPI | CPU")
@@ -343,23 +367,45 @@ def main() -> None:
     ap.add_argument("--res-pct", default="auto", help="Integer resolution percent or 'auto' for device-adaptive preset")
     args = ap.parse_args()
 
-    # Auto-adapt render settings to current hardware (Windows/macOS/Linux, GPU/CPU)!
+    # Auto-adapt render settings to current hardware & AI model profile!
     from tools.detect_env import detect_environment
+    from tools.model_profile import resolve_model_profile
+    from tools.youtube_viral_studio import audit_anti_slop, build_story_spec, generate_youtube_kit, pick_fresh_concept, record_episode_diversity
+
     env_info = detect_environment()
+    mp = resolve_model_profile(args.model)
     rec = env_info["recommended"]
     chosen_dev = rec["cycles_device"] if args.device.lower() == "auto" else args.device.upper()
     os.environ["CYCLES_DEVICE"] = chosen_dev
     samples = int(rec["samples"]) if str(args.samples).lower() == "auto" else int(args.samples)
     res_pct = int(rec["res_pct"]) if str(args.res_pct).lower() == "auto" else int(args.res_pct)
-    print(f"[AUTOPILOT ENV] os={env_info['os']}({env_info['arch']}) device={chosen_dev} samples={samples} res_pct={res_pct}% blender={BLENDER_EXE}", flush=True)
+    print(f"[AUTOPILOT ENV] os={env_info['os']}({env_info['arch']}) device={chosen_dev} samples={samples} res_pct={res_pct}% model={mp['canonical_family']}({mp['tier']}) blender={BLENDER_EXE}", flush=True)
 
-    spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+    if args.auto_fresh or not args.spec:
+        concept = pick_fresh_concept()
+        spec = build_story_spec(concept)
+        spec_out = PROJECT_ROOT / "stories" / f"{spec['slug']}.json"
+        spec_out.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        record_episode_diversity(spec)
+        print(f"[AUTOPILOT FRESH] {spec_out} cast={spec['lead_dino']} vs {spec['rival_dino']} + {spec['side_char']} | env={spec['environment']} | prop={spec['prop_theme']}", flush=True)
+    else:
+        spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+
     slug = spec["slug"]
-    _ensure_bakso_menu_texture()
+    is_v12 = str(spec.get("version", "")).startswith("12") or spec.get("engine") == "v12"
+    slop = audit_anti_slop(" ".join(b["text"] for b in spec.get("beats", [])), spec.get("opening_line", ""))
+    print(f"[AUTOPILOT ANTI-SLOP] pass={slop['pass']} issues={len(slop['issues'])}", flush=True)
+    if not is_v12:
+        _ensure_bakso_menu_texture()
+    else:
+        _ensure_v12_sign_textures()
     stage1_grade_hook(spec)
     tl = stage2_build_audio(spec)
+    yt_kit = generate_youtube_kit(spec, timeline=tl)
+    print(f"[AUTOPILOT YOUTUBE KIT] {yt_kit}", flush=True)
 
-    # Build V11 Curved-Spine & Free-Locomotion Scene + Automated Gates + Stage 2 Grid in Blender!
+    # Build V12 (universal cross-theme) OR V11 (legacy bakso) Scene + Automated Gates + Stage 2 Grid!
+    builder_script = PROJECT_ROOT / "src" / ("v12_scene_builder.py" if is_v12 else "v10_scene_builder.py")
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
     blend_p = SCENES_DIR / f"{slug}.blend"
     if not (args.skip_build and blend_p.exists()):
@@ -367,12 +413,12 @@ def main() -> None:
         with open(log_b, "wb") as lf:
             proc = subprocess.run([
                 str(BLENDER_EXE), "--background", "--factory-startup", "--python-exit-code", "1",
-                "--python", str(PROJECT_ROOT / "src" / "v10_scene_builder.py"), "--", "--slug", slug,
+                "--python", str(builder_script), "--", "--slug", slug,
             ], stdout=lf, stderr=subprocess.STDOUT)
         if proc.returncode != 0:
-            raise RuntimeError(f"V11 scene build failed:\n" + "\n".join(log_b.read_text(encoding="utf-8", errors="replace").splitlines()[-35:]))
+            raise RuntimeError(f"Scene build failed:\n" + "\n".join(log_b.read_text(encoding="utf-8", errors="replace").splitlines()[-35:]))
         for ln in log_b.read_text(encoding="utf-8", errors="replace").splitlines():
-            if any(k in ln for k in ("[V10", "[V11", "Saved as", "SPINE")):
+            if any(k in ln for k in ("[V10", "[V11", "[V12", "Saved as", "SPINE")):
                 print(ln, flush=True)
 
         # Stitch Stage 2 audit grid (up to 19 tiles -> 5x4 grid)

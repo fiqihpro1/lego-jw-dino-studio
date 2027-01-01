@@ -1,53 +1,49 @@
 ---
 name: lego-jw-dino-studio
-description: Build viral 9:16 V11 LEGO Jurassic World-style 3D Dinosaur Shorts with full-body curved-spine armatures, smooth free locomotion, aligned bone sockets, adaptive cross-device Blender Cycles rendering (OptiX/CUDA/Metal/HIP/oneAPI/CPU), Gemini/Edge-TTS uniform voice, 1-word captions, and automated QA. Works across Antigravity, Claude Code, GPT/Codex, Muse, Cursor, and Gemini CLI.
+description: Build viral zero-slop 9:16 V12 LEGO Jurassic World-style 3D Dinosaur Shorts with automatic diversity rotation (6 dinosaurs, 5 side characters, 6 environments, 6 prop themes), full YouTube packaging kit, RicksClips-grade continuous structured cameras, curved-spine free locomotion, adaptive cross-device Blender Cycles rendering, and multi-model compatibility (Antigravity, Claude, GPT/Codex, Muse, Cursor, Gemini CLI, Helium, Neon, Carbon, Argon, Sonnet 5.6, Opus 5.6, Fable 5.2, Astra 6.3, local LLMs).
 ---
 
-# LEGO JW Dino Studio V11 — Universal Autopilot Skill
+# LEGO JW Dino Studio V12.0 — Universal Viral Autopilot Skill
 
-Use this skill whenever the user wants to create, modify, debug, or render a **LEGO Jurassic World-style 3D Dinosaur YouTube Short** (`dino v11`, `bikin dino lego`, `lego jurassic short`, `dino autopilot`, or editing any `stories/*.json` / `src/v10_scene_builder.py` episode).
+Use this skill whenever the user wants to create, research, script, modify, debug, or render a **LEGO Jurassic World-style 3D Dinosaur YouTube Short** (`dino v12`, `dino fresh`, `bikin dino lego`, `lego jurassic short`, `dino autopilot`).
 
-## 1. Environment Adaptation (Always Run First!)
-
-Never assume Windows paths or an NVIDIA RTX GPU. Run:
+## 1. Adapt to Device & AI Model First
 
 ```bash
 python tools/detect_env.py
+python tools/model_profile.py --model "<active-model-name>"
 ```
 
-- Auto-detects OS (Windows / macOS / Linux), CPU cores, RAM, GPU, Blender path (`BLENDER_EXE` override), FFmpeg/ffprobe, Python packages, and `GEMINI_API_KEY` presence.
-- Respects `CYCLES_DEVICE=OPTIX|CUDA|METAL|HIP|ONEAPI|CPU` (`src/scene_setup.py` probes automatically!).
-- **Recommended CLI invocation:**
-  - Stage 2 verification (fast pre-render gate + 19-shot audit grid):
-    ```bash
-    python src/dino_autopilot.py --spec stories/<slug>.json --stage2-only --device auto --samples auto --res-pct auto
-    ```
-  - Full render + 1-word captions + thumbnail + 16-frame QC + publish pack:
-    ```bash
-    python src/dino_autopilot.py --spec stories/<slug>.json --device auto --samples auto --res-pct auto
-    ```
-  - Reuse an already-built `.blend`: add `--skip-build`.
+- Hardware auto-detection picks `OPTIX -> CUDA -> METAL -> HIP -> ONEAPI -> CPU`, Blender path (`BLENDER_EXE`), FFmpeg/FFprobe, `--samples`, and `--res-pct`.
+- Model profile resolver supports **Antigravity** (`Helium`, `Neon`, `Carbon`, `Argon`), **Claude** (`Opus 5.6`, `Sonnet 5.6`/`Seonet 5.6`, `Haiku`), **Muse** (`Fable 5.2`), **GPT/Codex** (`Astra 6.3`, `GPT-5`, `o3`, `mini`), **Gemini**, **Cursor**, and **local text-only LLMs**.
 
-## 2. Model-Adaptive Execution Strategy
+## 2. One-Command Fresh Episode (Zero Repeat, Zero Slop, Full YouTube Kit!)
 
-Adapt your workflow to the active AI model's context/vision budget (see `docs/MODEL_ADAPTATION.md`):
-- **Frontier Reasoning / Vision Models** (`Claude Opus/Sonnet`, `Gemini Helium/Pro`, `GPT-5/o-series`, `Muse Pro`): Inspect the full 19-tile `renders/qa/<slug>_stage2_grid.jpg`, final `out/<slug>_qc.jpg`, and `out/<slug>_thumb.jpg` directly; design full 19-beat locomotion arcs and multi-file edits in parallel batches.
-- **Fast / Compact Models** (`Gemini Flash`, `Claude Haiku`, `GPT-mini`, `Muse Fast`, local LLMs): Work step-by-step (1 file per edit), keep `--stage2-only` checks mandatory, rely heavily on the built-in numeric assertions in `src/v10_scene_builder.py`, and delegate visual inspection of large grids to a focused subagent if context is high.
-- **Text-Only Models (no image input)**: Never guess visual quality. Run `tests/forensic_ep03_audit.py` / `src/v10_scene_builder.py` numeric gates and report exact metrics + image paths for human visual review.
+```bash
+# Scaffold brand-new non-repeated cast/world/prop + Stage 2 checks + 19-shot grid + YouTube Kit
+python src/dino_autopilot.py --auto-fresh --model auto --stage2-only --device auto --samples auto --res-pct auto
 
-## 3. Non-Negotiable V11 Quality & Rig Gates
+# Inspect renders/qa/<slug>_stage2_grid.jpg, then run full render:
+python src/dino_autopilot.py --spec stories/<slug>.json --model auto --device auto --samples auto --res-pct auto
+```
 
-Every episode built with this studio must pass ALL of these checks before delivering:
-1. **3-Second Opening Wall (`tools/grade_opening_3s.py`)**: Must return `ABOVE_THE_WALL` (`>= 73.4%` empirical benchmark — mid-action Frame 0, close readable face, doubter/laughter within `0–3s`, fresh device).
-2. **Audio Consistency**: Uniform single voice — `Gemini 2.5 Charon` primary when `GEMINI_API_KEY` is set, otherwise uniform `edge-tts id-ID-ArdiNeural` (honest `engine_used` recorded in `tts_meta.json`). Two-pass mastered at **`-14.0 LUFS ± 1.5`**, **`TP <= -1.0 dBTP`**, `speech_coverage >= 80%`.
-3. **Aligned Bone Sockets (`src/dino_rig_v10.py`)**: ALWAYS attach rigid heads, arms, Robot Claws, and chopsticks via `_attach_via_aligned_bone_socket()` so local axes remain `Z-up, -Y forward`. Verify **`dot(claw_dir, rexy_fwd) > +0.50`**.
-4. **No Legacy Prop Leaks**: Keep Chef's red cap (`Minifig_CapDome/Visor/MF9_Cap*`) permanently hidden via `_hide_chef_red_cap()`, keep `ChefApronV9` tapered flush over `Minifig_Torso`, keep single curved talons/sickle claws (zero duplicate V5 cone claws), keep `BaksoBowl_Hero` parented to `cart["root"]`.
-5. **Bukit-Saurus Island Integrity**: All palms and fence bays must stay strictly inside the elliptical dirt clearing + shell (`hypot(x/2.95, y/2.40) <= 0.90`) so zero trunks/posts float.
-6. **True Free Smooth Locomotion**: Characters MUST genuinely walk, run, lunge, circle, and flee across the clearing using `_apply_weighted_3joint_walk()` + curved-spine S-wave (`TRex_Root spanX >= 0.90m, path >= 3.0m`, `RaptorBlue_Root spanX >= 1.25m, path >= 4.5m`, `Noob_Root spanX >= 0.55m, path >= 1.8m`), with **single-bell cameras (`peaks <= 1`)**.
-7. **SSD / Log Hygiene**: Redirect verbose Blender render stdout/stderr to `logs/*.log` rather than streaming thousands of lines to chat/terminal.
+Optional viral research query:
+```bash
+python tools/youtube_viral_studio.py --scout "lego jurassic world funny short"
+```
 
-## 4. Visual Style Lock (Official LEGO Jurassic World V5+ / V11)
+## 3. Non-Negotiable V12 Quality Gates
 
-- Use detailed sculpted molded LEGO Jurassic World silhouettes (angular brows, nasal ridges, Technic cross-pin sockets, 2x4 back studs, dorsal scutes, split-leaflet palms, compound ferns, dappled shadows) — **NOT** tiny stacked voxel bricks and **NOT** plain smooth spheres.
-- Keep `1-word ALL-CAPS` viral captions safely at `y=0.72` (`max_width <= 78%`).
-- Do **NOT** auto-upload to YouTube without explicit user confirmation.
+1. **Zero-Repeat Cast / World Diversity (`plans/diversity_registry.json`)**:
+   - Rotate across **6 dinosaurs** (`rexy`, `blue`, `trike`, `spino`, `stego`, `ankylo`), **5 side characters** (`chef`, `ranger`, `scientist`, `mechanic`, `explorer`), **6 environments** (`jungle_gate`, `volcano_lava`, `arctic_glacier`, `desert_canyon`, `harbor_dock`, `dino_lab`), and **6 prop themes** (`bakso_cart`, `pizza_stand`, `fossil_dig`, `racing_kart`, `meteor_crate`, `ice_cream_truck`).
+   - NEVER reuse the same lead dino, side character, environment, or prop station back-to-back!
+2. **Strong Zero-Slop Storytelling + 3-Second Opening Wall (`tools/youtube_viral_studio.py` & `tools/grade_opening_3s.py`)**:
+   - Must pass `audit_anti_slop()` (zero AI clichés, zero em-dashes, zero textbook openers, zero wrap-up morals, sentences `<= 16` words) AND `ABOVE_THE_WALL` (`>= 73.4%` empirical benchmark — mid-action Frame 0, close face, doubter/laughter in `0–3s`, sharp twist/loop in final 2–3s!).
+3. **Complete YouTube Packaging Kit (`out/<slug>_youtube_kit/`)**:
+   - Always emit `script.md`, `title_options.json` (`<= 45` chars, zero thumbnail word duplication), `description.txt` (`>= 3` chapters starting at `00:00`), `tags.txt`, `pinned_comment.txt`, `thumbnail_brief.json`, and `retention_checklist.md`.
+4. **RicksClips Structured Continuous Cameras (`src/camera_choreo_v12.py`)**:
+   - **Zero dead/static cameras (`min_dp >= 0.0012m/f`)** using single-bell `_bell_alive(u)` (`peaks <= 1` on non-impact shots), zero consecutive identical scales (`WS -> MCU -> ECU -> CU -> MS -> OTS -> LOW -> HIGH -> TRACK -> DUTCH`), damped impact pulses only on real slams, and macro-cone clearance so passing actors never block prop ECUs!
+5. **Curved-Spine Armatures + Aligned Bone Sockets + Free Locomotion (`src/dino_rig_v10.py`, `src/v12_scene_builder.py`)**:
+   - Authentic bipedal 3-joint walk OR quadruped diagonal-trot gait with curved-spine S-wave (`spine_bend > 0.04m`), real clearing travel spans (`LEAD >= 3.0m`, `RIVAL >= 4.0m`, `SIDE >= 1.4m`), and hidden legacy caps.
+6. **Audio & Log Hygiene**:
+   - Uniform voice (`Gemini 2.5 Charon` or `edge-tts`), `1-word ALL-CAPS` captions at `y=0.72`, `-14.0 LUFS ± 1.5 / TP <= -1.0 dBTP`. Redirect verbose Blender logs to `logs/*.log`. Never auto-upload to YouTube without explicit user confirmation.

@@ -1,9 +1,10 @@
-# CLAUDE.md — LEGO JW Dino Studio V11
+# CLAUDE.md — LEGO JW Dino Studio V12.0
 
 @AGENTS.md
 
-## Claude-Specific Tips
-- Load `skills/lego-jw-dino-studio/SKILL.md` before building or editing episodes.
-- **Claude Opus / Sonnet**: Batch related edits cleanly across `src/dino_rig_v10.py`, `src/v10_scene_builder.py`, and `src/ep02_bakso_props.py`; inspect `renders/qa/<slug>_stage2_grid.jpg` and `out/<slug>_qc.jpg` directly via image reading before signing off.
-- **Claude Haiku**: Stick to one edit per step, run `python tools/detect_env.py` and `--stage2-only`, rely on the automated Python assertions, and summarize exact printed metrics.
-- Never hardcode Windows paths or `OPTIX`; always use `src/config.py`'s `BLENDER_EXE` / `FFMPEG_EXE` and `--device auto --samples auto --res-pct auto`.
+## Claude Model Guidance (`Opus 5.6`, `Sonnet 5.6` / `Seonet 5.6`, `Haiku`)
+- Load `skills/lego-jw-dino-studio/SKILL.md` before creating or modifying episodes.
+- **`Opus 5.6` / `Opus`**: `frontier_deep` — batch edits across `src/cast_world_catalog_v12.py`, `src/v12_scene_builder.py`, and `src/camera_choreo_v12.py`; visually inspect Stage 2 + QC grids directly.
+- **`Sonnet 5.6` / `Sonnet`**: `balanced_studio` — clean targeted batches + Stage 2 verification before full render.
+- **`Haiku`**: `fast_compact` — stepwise edits leaning heavily on `tests/test_v12_studio.py` and V12 Blender assertions.
+- Run with `--auto-fresh --model "opus 5.6"` (or `"sonnet 5.6"`) and `--device auto --samples auto --res-pct auto`.

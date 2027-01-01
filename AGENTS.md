@@ -1,21 +1,19 @@
-# AGENTS.md — LEGO JW Dino Studio V11
+# AGENTS.md — LEGO JW Dino Studio V12.0
 
-Universal agent instructions for **Antigravity**, **Codex / GPT**, **Claude Code**, **Muse**, **Cursor**, **Gemini CLI**, and **OpenCode**.
+Universal agent instructions for **Antigravity** (`Helium`, `Neon`, `Carbon`, `Argon`), **Claude Code** (`Opus 5.6`, `Sonnet 5.6`/`Seonet 5.6`, `Haiku`), **Muse** (`Fable 5.2`), **GPT / Codex** (`Astra 6.3`, `GPT-5`, `o3`, `mini`), **Cursor**, **Gemini CLI**, and local LLMs.
 
-## Quick Orientation
-- **Core Pipeline:** `src/dino_autopilot.py` (1-command hook gate -> audio -> Blender scene -> Stage 2 grid -> device-adaptive Cycles render -> 1-word captions -> thumbnail -> QC -> publish pack).
-- **V11 Scene & Rig:** `src/v10_scene_builder.py` (free 3-joint locomotion + 19-shot choreography + automated gates) and `src/dino_rig_v10.py` (full-body curved-spine armatures + aligned bone sockets).
-- **Models & World:** `src/lego_jw_models_v9.py`, `src/lego_jw_world_v9.py`, `src/ep02_bakso_props.py`, `src/lego_jurassic_world.py`.
-- **Cross-Device Config:** `src/config.py` (auto-detects Blender/FFmpeg/FFprobe across Windows/macOS/Linux), `src/scene_setup.py` (auto-detects `OPTIX -> CUDA -> METAL -> HIP -> ONEAPI -> CPU`), `tools/detect_env.py`.
-- **Standalone Hook Grader:** `tools/grade_opening_3s.py`.
-- **Story Specs:** `stories/ep04_bakso_free_v11.json` (latest V11 reference).
-- **Detailed Skill & Model Guide:** `skills/lego-jw-dino-studio/SKILL.md` and `docs/MODEL_ADAPTATION.md`.
+## Core V12 Architecture
+- **1-Command Autopilot:** `src/dino_autopilot.py` (`--auto-fresh`, `--model`, `--device`, `--samples`, `--res-pct`, `--stage2-only`, `--skip-build`)
+- **Viral Research, Anti-Slop, Diversity & 7-File YouTube Kit:** `tools/youtube_viral_studio.py` + `plans/diversity_registry.json`
+- **Model & Device Profiles:** `tools/model_profile.py` + `tools/detect_env.py`
+- **RicksClips Structured Continuous Cameras:** `src/camera_choreo_v12.py` (zero dead cameras, scale cycling, macro-cone clearance)
+- **Modular Cast, Side Chars, Biomes & Props:** `src/cast_world_catalog_v12.py` (6 dinos, 5 side chars, 6 environments, 6 prop stations)
+- **Universal Scene Builder & Rig:** `src/v12_scene_builder.py` + `src/dino_rig_v10.py` (legacy V11 bakso kept in `src/v10_scene_builder.py`)
+- **Full Skill & Adaptation Matrix:** `skills/lego-jw-dino-studio/SKILL.md` and `docs/MODEL_ADAPTATION.md`
 
-## Mandatory Commands & Hygiene
-1. Run `python tools/detect_env.py` before rendering on any new device.
-2. Always run `--stage2-only` before full render:
-   `python src/dino_autopilot.py --spec stories/<slug>.json --stage2-only --device auto --samples auto --res-pct auto`
-3. Redirect verbose Blender logs to `logs/*.log` (do not flood stdout).
-4. Never commit API keys, `.env`, `renders/`, `out/`, `scenes/`, `audio/`, or `logs/`.
-5. Do not auto-upload rendered videos to YouTube unless explicitly requested.
-6. Run `pytest tests/test_v10_spine_curve.py` (or Blender `--background`) and inspect Stage 2 + QC grids before claiming visual fixes are complete.
+## Rules
+1. Always adapt to device (`python tools/detect_env.py`) and model (`python tools/model_profile.py`).
+2. Never reuse recent cast/environment/prop themes back-to-back; use `--auto-fresh` or `tools/youtube_viral_studio.py --scaffold-fresh`.
+3. Never deliver slop scripts or static cameras; pass `audit_anti_slop()`, `grade_opening_3s.py`, `CAM3D`, and `LOCOMOTION` gates.
+4. Always run `--stage2-only` and inspect Stage 2 grid before full render; redirect Blender output to `logs/*.log`.
+5. Never commit `renders/`, `out/`, `scenes/`, `audio/`, `logs/`, or `.env*` secrets. Do not auto-upload without user approval.

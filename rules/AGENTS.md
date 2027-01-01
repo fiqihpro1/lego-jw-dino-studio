@@ -1,12 +1,13 @@
-# LEGO JW Dino Studio V11 — Trigger Rule
+# LEGO JW Dino Studio V12.0 — Trigger Rule
 
 Whenever a user request contains any of these triggers (case-insensitive):
-- `dino v11` / `dino autopilot` / `bikin dino lego` / `lego jurassic short` / `buatkan video dino`
-- Or asks to modify, fix, debug, or render episodes inside `lego-jw-dino-studio` / `lego-roblox-dino-short`
+- `dino v12` / `dino fresh` / `dino v11` / `dino autopilot` / `bikin dino lego` / `lego jurassic short` / `buatkan video dino`
+- Or asks to research, script, package, modify, or render episodes inside `lego-jw-dino-studio`
 
 Read and follow `skills/lego-jw-dino-studio/SKILL.md`:
-1. Run `python tools/detect_env.py` first to adapt Blender path, Cycles backend (`OPTIX`/`CUDA`/`METAL`/`HIP`/`ONEAPI`/`CPU`), samples, and resolution to the current machine.
-2. Adapt batching and visual QA steps to the active model (`docs/MODEL_ADAPTATION.md`).
-3. Run `--stage2-only` and inspect `renders/qa/<slug>_stage2_grid.jpg` before starting any full render.
-4. Preserve all V11 regression gates (`dot(claw_dir, rexy_fwd) > +0.50`, hidden Chef red cap, true locomotion spans, `spine_bend > 0.04m`, `CAM3D peaks <= 1`, `-14.0 LUFS / <= -1.0 dBTP`).
-5. Never commit/push `renders/`, `out/`, `scenes/`, `audio/`, `logs/`, or `.env*` secrets.
+1. Run `python tools/detect_env.py` and `python tools/model_profile.py --model "<active-model>"` first.
+2. Scaffold fresh non-repeated cast/world/prop episodes via `--auto-fresh` (`plans/diversity_registry.json`).
+3. Ensure zero-slop storytelling (`audit_anti_slop`), `ABOVE_THE_WALL` 3s hook, and full 7-file `out/<slug>_youtube_kit/`.
+4. Use RicksClips continuous structured cameras (`peaks <= 1`, `min_dp >= 0.0012`) and macro-cone clearance.
+5. Run `--stage2-only` and visually inspect `renders/qa/<slug>_stage2_grid.jpg` before any full render.
+6. Never commit `renders/`, `out/`, `scenes/`, `audio/`, `logs/`, or `.env*` secrets.

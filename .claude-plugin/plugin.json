@@ -1,7 +1,7 @@
 {
   "name": "lego-jw-dino-studio",
-  "version": "11.0.0",
-  "description": "Cross-device V11 LEGO Jurassic World 3D Dinosaur Shorts autopilot skill (curved-spine rig, free locomotion, adaptive OptiX/CUDA/Metal/HIP/CPU Cycles render, automated QA).",
+  "version": "12.0.0",
+  "description": "Cross-device, all-AI V12 LEGO Jurassic World 3D Dinosaur Shorts studio with viral zero-slop YouTube kit, diversity rotation, RicksClips structured cameras & adaptive Cycles.",
   "author": {
     "name": "fiqihpro1"
   },

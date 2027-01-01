@@ -1,0 +1,244 @@
+{
+  "version": "12.0",
+  "engine": "v12",
+  "slug": "ep05_spino_volcano_pizza_v12",
+  "title": "Spino Panggang Pizza di Lava!",
+  "thumb_text": "PIZZA LAVA?!",
+  "lead_dino": "spino",
+  "rival_dino": "trike",
+  "side_char": "mechanic",
+  "environment": "volcano_lava",
+  "prop_theme": "pizza_stand",
+  "opening_device": "high_stakes_bet",
+  "topic_keywords": [
+    "spino",
+    "pizza",
+    "lava",
+    "gunung",
+    "berapi",
+    "trike",
+    "mechanic"
+  ],
+  "pinned_comment": "Kalau kamu jadi aku, berani makan pizza panggang lava atau lari duluan?",
+  "tags": [
+    "lego",
+    "dinosaurus",
+    "animasi3d",
+    "storytelling",
+    "komedi",
+    "shorts",
+    "spino",
+    "trike",
+    "pizza",
+    "lava",
+    "gunung"
+  ],
+  "opening_line": "Aku taruhan nekat panggang pizza di pinggir lava, tapi Trike malah ngakak menertawakan layar punggungku kepanasan!",
+  "frame0_desc": "Close-up of Spinosaurus leaning over a sizzling volcanic pizza oven while Triceratops smirks laughing across molten lava cracks",
+  "beats": [
+    {
+      "id": "S01_HookBet",
+      "text": "Aku taruhan nekat panggang pizza di pinggir lava!",
+      "hi": [
+        "TARUHAN",
+        "LAVA!"
+      ],
+      "preset": "hook_wide",
+      "pose": "hook_slam",
+      "sfx": "boom"
+    },
+    {
+      "id": "S02_TrikeMock",
+      "text": "Tapi Trike ngakak mengejek layar punggungku berasap!",
+      "hi": [
+        "NGAKAK",
+        "BERASAP!"
+      ],
+      "preset": "rival_mcu",
+      "pose": "rival_laugh",
+      "sfx": "pop"
+    },
+    {
+      "id": "S03_RuleOven",
+      "text": "Aturannya jelas: pizza matang pas sepuluh detik!",
+      "hi": [
+        "SEPULUH",
+        "DETIK!"
+      ],
+      "preset": "prop_ecu",
+      "pose": "prop_show",
+      "sfx": "ding"
+    },
+    {
+      "id": "S04_TooHot",
+      "text": "Baru tiga detik, papan mejaku malah ikut meleleh!",
+      "hi": [
+        "MELELEH!"
+      ],
+      "preset": "lead_cu",
+      "pose": "lead_panic",
+      "sfx": "boing"
+    },
+    {
+      "id": "S05_SliceFly",
+      "text": "Satu potongan pizza malah terbang ke kawah!",
+      "hi": [
+        "TERBANG",
+        "KAWAH!"
+      ],
+      "preset": "mid_action",
+      "pose": "prop_launch",
+      "sfx": "slide"
+    },
+    {
+      "id": "S06_Challenge",
+      "text": "Aku bilang, bro, tandukmu aja nggak kuat panas!",
+      "hi": [
+        "BRO,",
+        "TANDUKMU"
+      ],
+      "preset": "ots_showdown",
+      "pose": "lead_taunt",
+      "sfx": "click"
+    },
+    {
+      "id": "S07_TrikeCharge",
+      "text": "Eh, Trike malah seruduk tuas oven sampai full!",
+      "hi": [
+        "SERUDUK",
+        "FULL!"
+      ],
+      "preset": "low_hero",
+      "pose": "rival_charge",
+      "sfx": "stomp"
+    },
+    {
+      "id": "S08_MechanicPlan",
+      "text": "Mekanik langsung lempar kipas turbo baja!",
+      "hi": [
+        "KIPAS",
+        "TURBO!"
+      ],
+      "preset": "side_mcu",
+      "pose": "side_help",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "S09_TurboGear",
+      "text": "Baling-baling raksasa nyala sekuat jet!",
+      "hi": [
+        "RAKSASA",
+        "JET!"
+      ],
+      "preset": "hero_push",
+      "pose": "lead_power",
+      "sfx": "mecha"
+    },
+    {
+      "id": "S10_CrustSpin",
+      "text": "Pizza raksasa berputar naik ke langit!",
+      "hi": [
+        "BERPUTAR",
+        "LANGIT!"
+      ],
+      "preset": "bird_high",
+      "pose": "prop_lift",
+      "sfx": "whoosh"
+    },
+    {
+      "id": "S11_TrikeShock",
+      "text": "Trike langsung mengerem sambil melongo!",
+      "hi": [
+        "MELONGO!"
+      ],
+      "preset": "rival_shock_cu",
+      "pose": "rival_shock",
+      "sfx": "pop"
+    },
+    {
+      "id": "S12_CheeseTrap",
+      "text": "Keju lelehnya justru mendarat lurus ke bawah.",
+      "hi": [
+        "KEJU",
+        "LELEH"
+      ],
+      "preset": "side_react",
+      "pose": "side_smirk",
+      "sfx": "ding"
+    },
+    {
+      "id": "S13_LavaBurst",
+      "text": "Tiga, dua, satu, kawahnya meletus!",
+      "hi": [
+        "MELETUS!"
+      ],
+      "preset": "prop_ecu_tight",
+      "pose": "magma_pop",
+      "sfx": "vine_boom"
+    },
+    {
+      "id": "S14_SnapCatch",
+      "text": "Hap! Pizza mendarat tepat di atas tanduk Trike!",
+      "hi": [
+        "HAP!",
+        "TANDUK"
+      ],
+      "preset": "lead_snap_cu",
+      "pose": "catch_snap",
+      "sfx": "pop"
+    },
+    {
+      "id": "S15_Sizzle",
+      "text": "Topingnya langsung matang kriuk berbunyi!",
+      "hi": [
+        "KRIUK"
+      ],
+      "preset": "rival_cu_tight",
+      "pose": "steam_build",
+      "sfx": "steam"
+    },
+    {
+      "id": "S16_BlastRun",
+      "text": "BLAAAR! Bola keju panas meledak ke udara!",
+      "hi": [
+        "BLAAAR!",
+        "KEJU"
+      ],
+      "preset": "action_wide",
+      "pose": "lava_blast",
+      "sfx": "fire"
+    },
+    {
+      "id": "S17_TrikeFlee",
+      "text": "Trike kabur muter pulau dikejar bau keju!",
+      "hi": [
+        "KABUR",
+        "MUTER"
+      ],
+      "preset": "chase_track",
+      "pose": "rival_flee",
+      "sfx": "boom"
+    },
+    {
+      "id": "S18_PullReveal",
+      "text": "Mekanik buka tutup kotak rahasia di belakang,",
+      "hi": [
+        "RAHASIA"
+      ],
+      "preset": "wide_pull",
+      "pose": "world_reveal",
+      "sfx": "rumble"
+    },
+    {
+      "id": "S19_LoopPunch",
+      "text": "Bang, ongkos ovennya bayar pakai lava?",
+      "hi": [
+        "BAYAR",
+        "LAVA?"
+      ],
+      "preset": "dutch_finale",
+      "pose": "finale_ask",
+      "sfx": "pop"
+    }
+  ]
+}
